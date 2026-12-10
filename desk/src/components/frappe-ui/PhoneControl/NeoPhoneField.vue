@@ -226,6 +226,9 @@ onMounted(async () => {
     if (country) options.country = country;
     const panel = element.closest('[role="dialog"]');
     if (panel) options.fullscreen_parent = panel;
+    // The library moves the input into a box of its own, and a node that moves loses the focus: a row that its window focused as it
+    // was added (ContactInputRow) must keep it.
+    const hadFocus = document.activeElement === element;
     const phone = (window as any).neoffice?.phone_field?.attach(
       element,
       options
@@ -234,6 +237,7 @@ onMounted(async () => {
       settled.value = true;
       return;
     }
+    if (hadFocus) element.focus();
     handle.value = phone;
     phone.on(onEdit);
     element.addEventListener("open:countryselector", onListOpen);
