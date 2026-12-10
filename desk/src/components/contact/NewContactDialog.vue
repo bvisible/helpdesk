@@ -119,13 +119,19 @@ import { __ } from "@/translation";
 import { Button, Checkbox, Dialog, FormControl } from "frappe-ui";
 import LucideMail from "~icons/lucide/mail";
 import Link from "../frappe-ui/Link.vue";
-import PhoneControl from "../frappe-ui/PhoneControl/PhoneControl.vue";
+//// Neoffice — upstream's PhoneControl draws a country selector of its own and saves any text as a phone number; the design system's one
+//// phone field takes its place (PhoneControl/NeoPhoneField.vue), and the window asks phoneGuard before it saves.
+import PhoneControl from "../frappe-ui/PhoneControl/NeoPhoneField.vue";
+import { phoneNumbersAreAcceptable } from "../frappe-ui/PhoneControl/phoneGuard";
 
 const open = defineModel<boolean>({ default: false });
 
 const { state, fieldConfig, addContact, isLoading, reset } = useNewContact();
 
 function handleAdd() {
+  //// Neoffice — upstream saved any text as a phone number. The phone field of the design system refuses a number that is not one
+  //// (one red line under the field); the window must not save what the field refuses (PhoneControl/phoneGuard.ts).
+  if (!phoneNumbersAreAcceptable()) return;
   addContact();
 }
 </script>

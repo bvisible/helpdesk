@@ -128,7 +128,10 @@ import LucideGlobe from "~icons/lucide/globe";
 import LucideMail from "~icons/lucide/mail";
 import LucideMapPin from "~icons/lucide/map-pin";
 import Link from "../frappe-ui/Link.vue";
-import PhoneControl from "../frappe-ui/PhoneControl/PhoneControl.vue";
+//// Neoffice — upstream's PhoneControl draws a country selector of its own and saves any text as a phone number; the design system's one
+//// phone field takes its place (PhoneControl/NeoPhoneField.vue), and the window asks phoneGuard before it saves.
+import PhoneControl from "../frappe-ui/PhoneControl/NeoPhoneField.vue";
+import { phoneNumbersAreAcceptable } from "../frappe-ui/PhoneControl/phoneGuard";
 
 const model = defineModel<boolean>({ default: false });
 const router = useRouter();
@@ -157,6 +160,9 @@ function addCustomer() {
     toast.error(__("Name is required"));
     return;
   }
+  //// Neoffice — upstream saved any text as a phone number: the phone field of the design system refuses a number that is not one,
+  //// and the window must not save what it refuses (PhoneControl/phoneGuard.ts).
+  if (!phoneNumbersAreAcceptable()) return;
   if (!validatePrimaryContact()) return;
 
   customerResource.submit({

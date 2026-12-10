@@ -192,6 +192,9 @@ import { computed, ref } from "vue";
 import { useRouter } from "vue-router";
 import LucideExternalLink from "~icons/lucide/external-link";
 import LucidePlus from "~icons/lucide/plus";
+//// Neoffice — upstream saved any text as a phone number; the design system's one phone field refuses a number that is not one (its rows
+//// are ContactInputRow), and the window asks phoneGuard before it saves.
+import { phoneNumbersAreAcceptable } from "../frappe-ui/PhoneControl/phoneGuard";
 import TimezoneControl from "../TimezoneControl.vue";
 import ContactInputRow from "./ContactInputRow.vue";
 
@@ -269,6 +272,9 @@ function setPrimary(type: "email" | "phone", index: number) {
 }
 
 async function handleSave() {
+  //// Neoffice — upstream saved any text as a phone number: the phone field of the design system refuses a number that is not one,
+  //// and the window must not save what it refuses (PhoneControl/phoneGuard.ts).
+  if (!phoneNumbersAreAcceptable()) return;
   const tasks: Promise<unknown>[] = [];
   if (isContactDirty.value) {
     tasks.push(

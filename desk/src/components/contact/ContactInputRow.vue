@@ -66,7 +66,9 @@ import { Button, FormControl, Tooltip } from "frappe-ui";
 import { computed, nextTick, onMounted, ref } from "vue";
 import LucideStar from "~icons/lucide/star";
 import LucideX from "~icons/lucide/x";
-import PhoneControl from "../frappe-ui/PhoneControl/PhoneControl.vue";
+//// Neoffice — upstream's PhoneControl draws a country selector of its own; the design system's one phone field takes its place here
+//// and in the windows that use it (PhoneControl/NeoPhoneField.vue).
+import PhoneControl from "../frappe-ui/PhoneControl/NeoPhoneField.vue";
 
 const props = withDefaults(
   defineProps<{
