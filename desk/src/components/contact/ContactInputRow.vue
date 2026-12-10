@@ -98,7 +98,14 @@ const control = ref<any>(null);
 const isPhone = computed(() => props.type === "tel");
 
 function getInputEl(): HTMLInputElement | null {
-  return control.value?.$el?.querySelector?.("input") ?? null;
+  //// Neoffice — once the design system's phone field has drawn itself, the row's first <input> is the search line of the field's list
+  //// of countries (hidden), not the number: focusing it left the focus on the "Add phone" button and blurring it left the number focused.
+  const root = control.value?.$el;
+  return (
+    root?.querySelector?.("input[type=tel]") ??
+    root?.querySelector?.("input") ??
+    null
+  );
 }
 
 function blurInput() {
