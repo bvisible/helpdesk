@@ -2,9 +2,6 @@ import { __ } from "@/translation";
 import { isSlaMissed, twoUnitDuration } from "@helpdesk/shared/utils";
 import { dayjsLocal } from "frappe-ui";
 import { computed, type ComputedRef, type Ref } from "vue";
-//// Neoffice — added: __() import for the SLA texts below, which upstream builds as English
-//// template literals ("Overdue by ${x}") that no catalogue can reach.
-import { __ } from "@/translation";
 
 export type SLAState = "due" | "fulfilled" | "overdue" | "failed" | "hold";
 

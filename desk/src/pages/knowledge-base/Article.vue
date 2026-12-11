@@ -476,6 +476,7 @@ const toggleStatus = debounce(() => {
       onSuccess: (doc: Article) => {
         article.data.modified = doc.modified;
         article.data.published_on = doc.published_on;
+        //// Neoffice — wrapped in __(): upstream shows these two toasts in English on every non-English site.
         if (status === "Published")
           toast.success(__("Article published successfully."));
         else toast.success(__("Article unpublished successfully."));

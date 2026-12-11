@@ -95,8 +95,6 @@
 import { __ } from "@/translation";
 import { Button, type ButtonProps } from "frappe-ui";
 import { VNode, computed } from "vue";
-//// Neoffice — import added for the default description wrap below (same pass as 71a5669d9).
-import { __ } from "@/translation";
 interface Props {
   title: string;
   icon?: VNode | string;

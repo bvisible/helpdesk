@@ -38,8 +38,6 @@ import {
   TextInput,
 } from "frappe-ui";
 import { computed, h, nextTick } from "vue";
-//// Neoffice — added: __() import for the wraps below
-import { __ } from "@/translation";
 
 interface P {
   field: Field;
