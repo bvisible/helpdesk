@@ -4,7 +4,6 @@ from frappe.desk.form.assign_to import set_status
 from frappe.model import no_value_fields
 from frappe.model.document import get_controller
 from frappe.query_builder.functions import Date
-from pypika import Criterion
 
 from helpdesk.api.dashboard import COUNT_NAME
 from helpdesk.utils import (
@@ -283,8 +282,6 @@ def get_filterable_fields(
     ignore_team_restrictions: bool = False,
 ):
     check_permissions(doctype, None)
-    QBDocField = frappe.qb.DocType("DocField")
-    QBCustomField = frappe.qb.DocType("Custom Field")
     allowed_fieldtypes = [
         "Check",
         "Data",
@@ -314,64 +311,39 @@ def get_filterable_fields(
         "customer",
     ]
 
-    from_doc_fields = (
-        frappe.qb.from_(QBDocField)
-        .select(
-            QBDocField.fieldname,
-            QBDocField.fieldtype,
-            QBDocField.label,
-            QBDocField.options,
-        )
-        .where(QBDocField.parent == doctype)
-        .where(QBDocField.hidden == False)
-        .where(Criterion.any([QBDocField.fieldtype == i for i in allowed_fieldtypes]))
-    )
-
-    from_custom_fields = (
-        frappe.qb.from_(QBCustomField)
-        .select(
-            QBCustomField.fieldname,
-            QBCustomField.fieldtype,
-            QBCustomField.label,
-            QBCustomField.options,
-        )
-        .where(QBCustomField.dt == doctype)
-        .where(QBCustomField.hidden == False)
-        .where(
-            Criterion.any([QBCustomField.fieldtype == i for i in allowed_fieldtypes])
-        )
-    )
-
-    # for customer portal show only fields present in customer_portal_fields
+    # meta, not the DocField table, so options and labels from Property Setters show up
+    fields = [
+        field
+        for field in frappe.get_meta(doctype).fields
+        if not field.hidden and field.fieldtype in allowed_fieldtypes
+    ]
     if show_customer_portal_fields:
-        from_doc_fields = from_doc_fields.where(
-            QBDocField.fieldname.isin(customer_portal_fields)
-        )
-        if len(visible_custom_fields) > 0:
-            from_custom_fields = from_custom_fields.where(
-                QBCustomField.fieldname.isin(visible_custom_fields)
+        fields = [
+            field
+            for field in fields
+            if field.fieldname
+            in (
+                visible_custom_fields
+                if field.get("is_custom_field")
+                else customer_portal_fields
             )
-            from_custom_fields = from_custom_fields.run(as_dict=True)
-        else:
-            from_custom_fields = []
+        ]
 
-    if not show_customer_portal_fields:
-        from_custom_fields = from_custom_fields.run(as_dict=True)
-
-    from_doc_fields = from_doc_fields.run(as_dict=True)
-    # from hd ticket template get children with fieldname and hidden_from_customer
-
-    res = []
-    res.extend(from_doc_fields)
-    # TODO: Ritvik => till a better way we have for custom fields, just show custom fields
-
-    res.extend(from_custom_fields)
+    res = [
+        {
+            "fieldname": field.fieldname,
+            "fieldtype": field.fieldtype,
+            "label": _(field.label) if field.label else field.label,
+            "options": field.options,
+        }
+        for field in fields
+    ]
     if not show_customer_portal_fields and doctype == "HD Ticket":
         res.append(
             {
                 "fieldname": "_assign",
                 "fieldtype": "Link",
-                "label": "Assigned to",
+                "label": _("Assigned to"),
                 "options": "HD Agent",
             }
         )
@@ -379,7 +351,7 @@ def get_filterable_fields(
             {
                 "fieldname": "_user_tags",
                 "fieldtype": "Link",
-                "label": "Tags",
+                "label": _("Tags"),
                 "options": "Tag",
             }
         )
@@ -392,25 +364,34 @@ def get_filterable_fields(
             res = [r for r in res if r.get("fieldname") != "agent_group"]
 
     standard_fields = [
-        {"fieldname": "name", "fieldtype": "Link", "label": "ID", "options": doctype},
+        {
+            "fieldname": "name",
+            "fieldtype": "Link",
+            "label": _("ID"),
+            "options": doctype,
+        },
         {
             "fieldname": "owner",
             "fieldtype": "Link",
-            "label": "Created By",
+            "label": _("Created By"),
             "options": "User",
         },
         {
             "fieldname": "modified_by",
             "fieldtype": "Link",
-            "label": "Last Updated By",
+            "label": _("Last Updated By"),
             "options": "User",
         },
-        {"fieldname": "creation", "fieldtype": "Datetime", "label": "Created On"},
-        {"fieldname": "modified", "fieldtype": "Datetime", "label": "Last Updated On"},
+        {"fieldname": "creation", "fieldtype": "Datetime", "label": _("Created On")},
+        {
+            "fieldname": "modified",
+            "fieldtype": "Datetime",
+            "label": _("Last Updated On"),
+        },
         {
             "fieldname": "__assigned_on",
             "fieldtype": "Date",
-            "label": "Assigned on",
+            "label": _("Assigned on"),
         },
     ]
     for field in standard_fields:
@@ -428,7 +409,7 @@ def sort_options(doctype: str, show_customer_portal_fields: bool = False):
     fields = [field for field in fields if field.fieldtype not in no_value_fields]
     fields = [
         {
-            "label": field.label,
+            "label": _(field.label) if field.label else field.label,
             "value": field.fieldname,
         }
         for field in fields
@@ -461,10 +442,6 @@ def get_quick_filters(doctype: str, show_customer_portal_fields: bool = False):
     meta = frappe.get_meta(doctype)
     fields = [field for field in meta.fields if field.in_standard_filter]
     quick_filters = []
-    # //// Neoffice — label wrapped in _() (97629bb44 "fix(i18n): the list
-    # //// columns, sort options and filters could not be translated at all"):
-    # //// the quick filters' own ID field showed English next to an
-    # //// already-translated field label.
     name_filter = {"label": _("ID"), "name": "name", "type": "Data"}
     if doctype == "Contact":
         quick_filters.append(name_filter)

@@ -9,7 +9,7 @@ from frappe.client import get as client_get
 from frappe.client import save as client_save
 from frappe.client import set_value as client_set_value
 from frappe.desk.form.utils import add_comment as desk_add_comment
-from frappe.tests.utils import FrappeTestCase
+from frappe.tests.utils import FrappeTestCase, change_settings
 from frappe.utils import add_to_date, get_datetime, getdate, now_datetime
 
 from helpdesk.api.ticket import bulk_reply
@@ -30,6 +30,7 @@ from helpdesk.helpdesk.doctype.hd_ticket.hd_ticket import (
     permission_query,
 )
 from helpdesk.helpdesk.doctype.hd_ticket_template.api import get_one as get_ticket_form
+from helpdesk.overrides.email_account import CustomInboundMail
 from helpdesk.test_utils import (
     SLA_PRIORITY_NAME,
     add_comment,
@@ -44,6 +45,7 @@ from helpdesk.test_utils import (
     get_latest_ticket_communication,
     get_priority_response_resolution_time,
     make_agent,
+    make_email_account,
     make_form_script,
     make_notification_log,
     make_priority,
@@ -938,6 +940,63 @@ class TestHDTicket(FrappeTestCase):
             ticket2_doc.name,
         )
 
+    def test_split_needs_write_on_the_ticket(self):
+        make_team("Split Team A", members=[agent])
+        make_team("Split Team B", members=[agent2])
+        frappe.db.set_single_value("HD Settings", "restrict_tickets_by_agent_group", 1)
+        self.addCleanup(
+            frappe.db.set_single_value,
+            "HD Settings",
+            "restrict_tickets_by_agent_group",
+            0,
+        )
+
+        ticket = make_ticket(agent_group="Split Team B", raised_by=non_agent)
+        ticket.reply_via_agent(message="Reply to split")
+        email = get_latest_ticket_communication(ticket.name).name
+
+        frappe.set_user(agent)
+        with self.assertRaises(frappe.PermissionError):
+            split_ticket(subject="Split", communication_id=email)
+        frappe.set_user("Administrator")
+
+        self.assertEqual(
+            frappe.db.get_value("Communication", email, "reference_name"), ticket.name
+        )
+        self.assertFalse(
+            frappe.db.exists("HD Ticket", {"ticket_split_from": ticket.name})
+        )
+
+        frappe.set_user(agent2)
+        new_ticket = split_ticket(subject="Split", communication_id=email)
+        frappe.set_user("Administrator")
+        self.assertEqual(
+            frappe.db.get_value("Communication", email, "reference_name"), new_ticket
+        )
+
+    def test_split_rejects_an_email_outside_tickets(self):
+        ticket = make_ticket()
+        # another doctype's record that happens to share the ticket's name
+        email = frappe.get_doc(
+            {
+                "doctype": "Communication",
+                "communication_type": "Communication",
+                "subject": "Not a ticket",
+                "content": "Not a ticket",
+            }
+        ).insert(ignore_permissions=True)
+        email.db_set({"reference_doctype": "Contact", "reference_name": ticket.name})
+
+        frappe.set_user(agent)
+        with self.assertRaises(frappe.DoesNotExistError):
+            split_ticket(subject="Split", communication_id=email.name)
+        with self.assertRaises(frappe.DoesNotExistError):
+            split_ticket(subject="Split", communication_id="no-such-email")
+        frappe.set_user("Administrator")
+        self.assertFalse(
+            frappe.db.exists("HD Ticket", {"ticket_split_from": ticket.name})
+        )
+
     def test_parse_content_embeds_site_files_only(self):
         """
         Site file images must swap src for embed (so the framework inlines them
@@ -1308,7 +1367,6 @@ class TestHDTicket(FrappeTestCase):
         contact1_ticket2 = make_ticket(customer=customer2.name, save=False)
         self.assertRaises(frappe.ValidationError, contact1_ticket2.save)
 
-    # //// Neoffice — backport of upstream ac9822c88 (the two tests below), see reply_via_agent.
     def test_reply_via_agent_without_recipients_goes_to_the_customer(self):
         ticket = make_ticket(raised_by="customer@test.com")
         ticket.reply_via_agent(message="Test reply")
@@ -1550,6 +1608,103 @@ class TestHDTicket(FrappeTestCase):
             frappe.db.set_single_value(
                 "HD Settings", "enable_reply_email_via_agent", previous
             )
+
+    def test_first_agent_reply_on_a_portal_ticket_has_no_re_prefix(self):
+        """Spam filters score `Re:` without In-Reply-To as a fake reply."""
+        ticket = make_ticket()
+
+        ticket.reply_via_agent(message="First reply", to="customer@test.com")
+        first = get_latest_ticket_communication(ticket.name)
+
+        ticket.reload()
+        ticket.reply_via_agent(message="Second reply", to="customer@test.com")
+        second = get_latest_ticket_communication(ticket.name)
+
+        self.assertFalse(first.in_reply_to, "nothing emailed yet to reply to")
+        self.assertEqual(first.subject, ticket.subject)
+        self.assertEqual(second.in_reply_to, first.name)
+        self.assertEqual(second.subject, f"Re: {ticket.subject}")
+
+    def test_reply_notice_to_agents_has_no_re_prefix(self):
+        """The notice is not a reply to a mail the agents got."""
+        ticket = make_ticket()
+        ticket.assign_agent(agent)
+
+        with patch("frappe.sendmail") as sendmail:
+            ticket.send_reply_email_to_agent("Customer reply")
+
+        subject = sendmail.call_args.kwargs["subject"]
+        self.assertFalse(subject.startswith("Re:"), subject)
+        self.assertTrue(subject.endswith(f"(#{ticket.name})"), subject)
+        self.assertIsNone(sendmail.call_args.kwargs.get("in_reply_to"))
+
+    def test_headerless_reply_to_reply_notice_lands_on_the_ticket(self):
+        """With In-Reply-To lost (mail client, purged Email Queue), Frappe reads the
+        ticket from the subject's last `#`."""
+        ticket = make_ticket()
+        ticket.assign_agent(agent)
+        with patch("frappe.sendmail") as sendmail:
+            ticket.send_reply_email_to_agent("Customer reply")
+        subject = sendmail.call_args.kwargs["subject"]
+        account = frappe.get_doc(
+            "Email Account",
+            make_email_account("Sendgrid", enable_incoming=0, enable_outgoing=0),
+        )
+        # v15's InboundMail matches by subject only through the account's append_to
+        account.append_to = "HD Ticket"
+        raw = (
+            f"From: {agent}\r\nTo: {account.email_id}\r\nSubject: Re: {subject}\r\n"
+            f"Message-ID: <{frappe.generate_hash()}@example.com>\r\n\r\nOn it."
+        )
+
+        reply = CustomInboundMail(raw, account, None, None, "HD Ticket").process()
+
+        self.assertEqual(reply.reference_name, str(ticket.name))
+
+    def test_feedback_email_replies_to_an_emailed_communication(self):
+        """A portal reply has no message_id, so the feedback mail skips past it."""
+        ticket = make_ticket(raised_by="customer@test.com")
+        ticket.reply_via_agent(message="Agent reply", to="customer@test.com")
+        agent_reply = get_latest_ticket_communication(ticket.name)
+        ticket.reload()
+        ticket.create_communication_via_contact(message="Portal reply")
+
+        feedback = self._close_and_get_feedback_email(ticket.name)
+
+        self.assertEqual(feedback["in_reply_to"], agent_reply.name)
+        self.assertEqual(feedback["subject"], f"Re: {ticket.subject}")
+
+    def test_feedback_email_without_an_emailed_communication_has_no_re_prefix(self):
+        ticket = make_ticket(raised_by="customer@test.com")
+
+        feedback = self._close_and_get_feedback_email(ticket.name)
+
+        self.assertIsNone(feedback["in_reply_to"])
+        self.assertEqual(feedback["subject"], ticket.subject)
+
+    def _close_and_get_feedback_email(self, ticket_name: str) -> dict:
+        """Close an emailed ticket with feedback on and return the feedback sendmail kwargs."""
+        frappe.db.set_value("HD Ticket", ticket_name, "via_customer_portal", 0)
+        ticket = frappe.get_doc("HD Ticket", ticket_name)
+        ticket.status = "Closed"
+        settings = {
+            "enable_email_ticket_feedback": 1,
+            "send_email_feedback_on_status": "Closed",
+        }
+        with (
+            change_settings("HD Settings", settings),
+            patch("frappe.sendmail") as sendmail,
+        ):
+            ticket.save()
+
+        feedback_calls = [
+            call.kwargs
+            for call in sendmail.call_args_list
+            if (call.kwargs.get("email_headers") or {}).get("X-Auto-Generated")
+            == "hd-email-feedback"
+        ]
+        self.assertEqual(len(feedback_calls), 1, "one feedback email")
+        return feedback_calls[0]
 
     def test_security_unauthorized_reply_via_agent(self):
         ticket = make_ticket()

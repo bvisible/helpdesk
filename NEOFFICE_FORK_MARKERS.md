@@ -17,6 +17,40 @@ but nothing promises they will. `legacy` is the archived v0 line.
 | `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json` | present | `"role": "Desk User"` | 2026-11-08 and 11-13: an employee who is no agent opens a ticket (level 0) and reads it like a requester (level 7) |
 | `helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py` | present | `if self\.flags\.ignore_permissions:` | 2026-11-13: a server-side insert keeps its requester (a website message made into a ticket by an employee) |
 | `helpdesk/patches.txt` | present | `^helpdesk\.patches\.staff_read_the_protected_ticket_levels$` | 2026-11-13: Agent, Agent Manager, Admin and Desk User read the ticket's levels 7 and 8 where a custom set shadows the JSON |
+| `desk/src/translation.ts` | present | `export const translationsReady` | 2026-12-11: the app mounts once the French catalogue is in (`main.js`); without it a fresh browser paints its first screen in English |
+| `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py` | present | `reply_to=sender_id` | 2026-12-11: the feedback mail leaves from the support mailbox the ticket came from; upstream sends with no sender and the customer's answer lands in an unpolled mailbox |
+
+### Upstream merge of 2026-12-11 — `v15.3.0` (upstream `version-15`)
+
+**Merged**: `upstream/version-15` at `c7ea71d7e` (tag `v15.3.0`), 79 commits on top of `v15.1.0`. 15 conflicted
+files. The front is rebuilt by `build-frontend` from the merged sources (the compiled files are not part of the
+resolution).
+
+What upstream changed that matters to us:
+
+- v15.2.0: `split_ticket` asks the agent role only (the same rule as the other ticket actions); a new `hd_agent`
+  cron resets expired availability every 5 minutes; `sanitize_welcome_ticket_description` (patch) cleans the
+  description of the welcome ticket.
+- A `shared/` workspace: the translation catalogue (a reactive ref now), the filter components, `Icon`,
+  `ShortcutKey`, `ChangePasswordModal`, `device`, `shortcuts` and the invite helpers moved there, six of them under a
+  new path (a renamed file takes our edits with it).
+
+Decisions taken in this merge:
+
+- **Absorbed by upstream, our marker dropped**: the `__()` wraps of `EmptyState.vue` (one msgid now),
+  `TicketActivityPanel.vue` (tab labels), `useSLA.ts` (the SLA texts, array form), `Article.vue` (the publish toasts),
+  `utils.ts` (`ConfirmDelete`, `getErrorMessage`, `handleInviteUserSuccess`, now in `shared/src/utils.ts`),
+  `api/doc.py` (`_("ID")`), `ChangePasswordModal.vue` and `FilterTrigger.vue` (both moved to `shared/src`; ours
+  is deleted), and the backport of upstream `ac9822c88` (a reply that names nobody goes to the customer).
+- `desk/src/translation.ts`: upstream's catalogue is a reactive ref, so a label computed before the fetch re-runs
+  by itself. Our `translationsVersion` (read by `NeoCockpitHDSidebar.vue`) and `translationsReady` (the app mounts
+  once the catalogue is in, `main.js`) stay, built on that ref. Contract below.
+- `TicketAgent.vue`: upstream's named socket handlers; our translated "User {0} updated {1} to {2}" toast goes
+  into `onTicketUpdate`.
+- `hd_ticket.py` (feedback mail): upstream's `in_reply_to` variable, our `sender` and `reply_to`. Contract below.
+- `patches.txt`: our `staff_read_the_protected_ticket_levels`, then upstream's `sanitize_welcome_ticket_description`.
+- `.gitignore`: our un-ignore of `helpdesk/public/desk` stays; upstream's `helpdesk/public/app_builds` is added.
+- `main.pot`: merged entry by entry (`po_merge3.py`: 1 625 upstream, 542 ours only).
 
 ### Upstream merge of 2026-11-13 — `v15.1.0` (upstream `version-15`)
 

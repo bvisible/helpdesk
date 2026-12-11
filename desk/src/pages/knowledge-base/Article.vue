@@ -203,11 +203,16 @@
                 <span class="text-base text-ink-gray-5">published by </span>
                 {{ article.data.author.name }}
               </p>
-              <div class="flex items-center gap-1">
-                <span class="text-p-xs text-ink-gray-6">
-                  {{
-                    dayjsLocal(article.data.modified).format("MMM D, h:mm A")
-                  }}
+              <div class="flex flex-wrap items-center gap-1">
+                <span v-if="publishedOn" class="text-p-xs text-ink-gray-6">
+                  {{ publishedOn }}
+                </span>
+                <IconDot
+                  v-if="publishedOn && updatedOn"
+                  class="h-4 w-4 text-ink-gray-5"
+                />
+                <span v-if="updatedOn" class="text-p-xs text-ink-gray-6">
+                  {{ __("Updated on {0}", [updatedOn]) }}
                 </span>
                 <IconDot
                   v-if="!editable && !isCustomerPortal && isMobileView"
@@ -235,7 +240,7 @@
       v-if="article.loading"
       class="w-full h-screen flex items-center justify-center"
     >
-      <LoadingIndicator class="size-10" />
+      <LoadingIndicator class="size-8" />
     </div>
     <MoveToCategoryModal
       v-model="moveToModal"
@@ -363,6 +368,21 @@ const editable = ref(route.query.isEdit ?? false);
 const likes = ref(0);
 const dislikes = ref(0);
 const views = ref(0);
+const DATE_TIME_FORMAT = "MMM D, h:mm A";
+const publishedOn = computed(() => {
+  const date = article.data?.published_on;
+  return date ? dayjsLocal(date).format(DATE_TIME_FORMAT) : "";
+});
+const updatedOn = computed(() => {
+  const { modified, published_on } = article.data ?? {};
+  const edited = modified && dayjsLocal(modified);
+  if (
+    !edited ||
+    (published_on && edited.isSame(dayjsLocal(published_on), "day"))
+  )
+    return "";
+  return edited.format(DATE_TIME_FORMAT);
+});
 const content = ref("");
 const title = ref("");
 const feedback = ref<FeedbackAction>();
@@ -453,9 +473,9 @@ const toggleStatus = debounce(() => {
       value: status,
     },
     {
-      onSuccess: () => {
-        //// Neoffice — upstream wrote both toasts in plain English; wrapped so the French catalogue
-        //// reaches them (same pass as 71a5669d9). `status` stays the stored value.
+      onSuccess: (doc: Article) => {
+        article.data.modified = doc.modified;
+        article.data.published_on = doc.published_on;
         if (status === "Published")
           toast.success(__("Article published successfully."));
         else toast.success(__("Article unpublished successfully."));
@@ -667,16 +687,10 @@ const articleActions = computed(() => [
       copyToClipboard(url.toString(), __("Article link copied to clipboard"));
     },
   },
-  {
-    group: __("Danger"),
-    hideLabel: true,
-    options: [
-      ...ConfirmDelete({
-        onConfirmDelete: handleDelete,
-        isConfirmingDelete: isConfirmingDeleteArticle,
-      }),
-    ],
-  },
+  ...ConfirmDelete({
+    onConfirmDelete: handleDelete,
+    isConfirmingDelete: isConfirmingDeleteArticle,
+  }),
 ]);
 
 const breadcrumbs = computed(() => {

@@ -47,6 +47,8 @@ helpdesk/docs/current
 # See docs/COMMIT-BUILD-PATTERN.md in neoffice-devops.
 # (helpdesk writes vite output to public/desk/, not public/frontend/.)
 # helpdesk/public/desk
+# //// Neoffice — upstream's build directory (v15.3.0), ignored as upstream does; public/desk above stays committed.
+helpdesk/public/app_builds
 helpdesk/public/frontend
 helpdesk/public/node_modules
 # //// Neoffice — un-ignored (upstream ignores it). Frappe serves the SPA shell from

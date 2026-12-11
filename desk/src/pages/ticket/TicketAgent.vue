@@ -218,23 +218,8 @@ onMounted(() => {
   });
   ticketsToNavigate.reload();
 
-  $socket.on("ticket_update", (data: TicketUpdateData) => {
-    if (data.ticket_id === ticket.value?.name) {
-      // Notify the user about the update
-      //// Neoffice — upstream wrote the toast in plain English (a template literal); one msgid now,
-      //// so the French catalogue reaches it (same pass as 71a5669d9). The field arrives as the
-      //// sender's English label (TicketDetailsTab, TicketHeader), translated here for the reader.
-      toast.info(
-        __("User {0} updated {1} to {2}", data.user, __(data.field), data.value)
-      );
-    }
-  });
-
-  $socket.on("helpdesk:ticket-update", (data: { ticket_id: string }) => {
-    if (data.ticket_id == props.ticketId) {
-      reloadTicket(props.ticketId);
-    }
-  });
+  $socket.on("ticket_update", onTicketUpdate);
+  $socket.on("helpdesk:ticket-update", onHelpdeskTicketUpdate);
 });
 
 onBeforeUnmount(() => {
@@ -242,9 +227,26 @@ onBeforeUnmount(() => {
   showEmailBox.value = false;
   showCommentBox.value = false;
 
-  $socket.off("ticket_update");
-  $socket.off("helpdesk:ticket-update");
+  $socket.off("ticket_update", onTicketUpdate);
+  $socket.off("helpdesk:ticket-update", onHelpdeskTicketUpdate);
 });
+
+function onTicketUpdate(data: TicketUpdateData) {
+  if (data.ticket_id === ticket.value?.name) {
+    //// Neoffice — upstream wrote the toast in plain English (a template literal); one msgid now,
+    //// so the French catalogue reaches it (same pass as 71a5669d9). The field arrives as the
+    //// sender's English label (TicketDetailsTab, TicketHeader), translated here for the reader.
+    toast.info(
+      __("User {0} updated {1} to {2}", data.user, __(data.field), data.value)
+    );
+  }
+}
+
+function onHelpdeskTicketUpdate(data: { ticket_id: string }) {
+  if (data.ticket_id == props.ticketId) {
+    reloadTicket(props.ticketId);
+  }
+}
 usePageMeta(() => {
   if (!ticket.value?.doc?.name) {
     return { title: props.ticketId };

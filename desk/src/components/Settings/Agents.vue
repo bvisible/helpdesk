@@ -248,6 +248,7 @@ function getOptions(agent) {
       //// Neoffice — wrapped in __(): upstream showed this string in English on every non-English site
       label: __("Disable Agent"),
       icon: "lucide-x-circle",
+      theme: "red",
       onClick: async () => {
         await agentStore.updateAgent(agent.name, 0);
         agents.reload({ ...filters, search: search.value });

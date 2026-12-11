@@ -92,6 +92,7 @@
 </template>
 
 <script setup lang="ts">
+import { __ } from "@/translation";
 import { Button, type ButtonProps } from "frappe-ui";
 import { VNode, computed } from "vue";
 //// Neoffice — import added for the default description wrap below (same pass as 71a5669d9).
@@ -116,13 +117,7 @@ const props = withDefaults(defineProps<Props>(), {
 const descriptionText = computed(() =>
   props.description !== undefined && props.description !== ""
     ? props.description
-    //// Neoffice — upstream wrote this sentence in plain English (a template literal); one msgid
-    //// now, so the French catalogue reaches it (same pass as 71a5669d9). {0} is a word cut out
-    //// of the title, which the caller has usually translated already: a translation may drop it.
-    : __(
-        "Create new {0} using the Create button.",
-        props.title.split(" ")[1].toLocaleLowerCase()
-      )
+    : __("Create a new one using the Create button.")
 );
 </script>
 

@@ -2118,7 +2118,7 @@ msgstr "Poids de la description"
 
 #: desk/src/components/Apps.vue:61
 msgid "Desk"
-msgstr ""
+msgstr "Bureau"
 
 #: desk/src/pages/ticket/TicketNew.vue:90
 #: desk/src/pages/ticket/TicketNew.vue:115
@@ -10584,3 +10584,734 @@ msgstr "{0} sont masqués avec succès aux clients dans le formulaire du ticket.
 #, python-brace-format
 msgid "{0} is successfully hidden from customers in the ticket form. Raise its permission level in {1} to hide it from the API layer. Read more about permission levels {2}."
 msgstr "{0} est masqué avec succès aux clients dans le formulaire du ticket. Augmentez son niveau d'autorisation dans {1} pour le masquer aussi au niveau de l'API. En savoir plus sur les niveaux d'autorisation {2}."
+
+#: desk/src/components/SavedReplyActions/SavedReplyActions.vue:54
+#: desk/src/components/tag/Tags.vue:67
+#, python-brace-format
+msgid "+{0} more"
+msgstr "+{0} de plus"
+
+#: desk/src/components/view-controls/Filter.vue:411
+msgid "01/01/2022 to 01/31/2022"
+msgstr "01/01/2022 au 01/31/2022"
+
+#: desk/src/components/contact/EditContactDialog.vue:97
+msgid "Add Phone"
+msgstr "Ajouter un téléphone"
+
+#: desk/src/components/modals/ShortcutsModal.vue:92
+msgid "Add tags"
+msgstr "Ajouter des étiquettes"
+
+#: desk/src/components/Settings/settingsModal.ts:188
+msgid "Advanced"
+msgstr "Avancé"
+
+#: desk/src/components/ticket-agent/TicketActivityPanel.vue:114
+msgid "Analytics"
+msgstr "Analyses"
+
+#: desk/src/components/Settings/Holiday/utils.ts:24
+#: desk/src/components/conditions-filter/CFCondition.vue:31
+msgid "and"
+msgstr "et"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:102
+msgid "Any"
+msgstr "N'importe lequel"
+
+#: desk/src/components/Settings/Preferences/Preferences.vue:26
+msgid "Appearance"
+msgstr "Apparence"
+
+#: desk/src/components/ticket-agent/BulkAssignModal.vue:2
+#: desk/src/pages/ticket/Tickets.vue:143
+msgid "Assign"
+msgstr "Attribuer"
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:81
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:82
+#: desk/src/components/command-palette/ticketCommands.ts:167
+msgid "Assign to me"
+msgstr "M'attribuer"
+
+#: desk/src/pages/home/components/RecentActivity.vue:105
+msgid "Assigned"
+msgstr "Attribué"
+
+#: desk/src/components/notifications/NotificationFilters.vue:32
+msgid "Assignments"
+msgstr "Attributions"
+
+#: desk/src/components/EmailEditor.vue:164
+msgid "Attach file"
+msgstr "Joindre un fichier"
+
+#. Label of the availability (Link) field in DocType 'HD Agent'
+#: desk/src/components/Settings/Profile/Profile.vue:111
+#: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json:49
+msgid "Availability"
+msgstr "Disponibilité"
+
+#. Label of the availability_expires_on (Datetime) field in DocType 'HD Agent'
+#: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json:68
+msgid "Availability Expires On"
+msgstr "Disponibilité expire le"
+
+#. Option for the 'Category' (Select) field in DocType 'HD Agent Status'
+#: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:40
+msgid "Away"
+msgstr "Absent"
+
+#: desk/src/components/view-controls/filter/filter.ts:320
+msgid "between"
+msgstr "entre"
+
+#: desk/src/components/Settings/settingsModal.ts:173
+msgid "Billing"
+msgstr "Facturation"
+
+#: desk/src/components/BrandLogo.vue:6
+msgid "Brand Logo"
+msgstr "Logo de la marque"
+
+#. Label of the section_break_break (Section Break) field in DocType 'HD
+#. Service Day'
+#: desk/src/components/Settings/Sla/SlaWorkDaysList.vue:110
+#: desk/src/components/Settings/Sla/SlaWorkDaysListItem.vue:61
+#: helpdesk/helpdesk/doctype/hd_service_day/hd_service_day.json:52
+msgid "Break"
+msgstr "Pause"
+
+#: desk/src/components/Settings/Holiday/HolidayView.vue:146
+msgid "Calendar"
+msgstr "Calendrier"
+
+#: desk/src/components/telephony/CallUI.vue:10
+#, python-brace-format
+msgid "Call using {0}"
+msgstr "Appeler avec {0}"
+
+#: desk/src/components/layouts/TrialCard.vue:63
+#: desk/src/components/layouts/TrialCard.vue:82
+msgid "Choose a plan"
+msgstr "Choisir une offre"
+
+#: desk/src/components/layouts/TrialCard.vue:62
+msgid "Choose a plan to keep using your site."
+msgstr "Choisissez une offre pour continuer à utiliser votre site."
+
+#: desk/src/components/layouts/TrialCard.vue:81
+msgid "Choose a plan to keep your site after the trial."
+msgstr "Choisissez une offre pour conserver votre site après la période d'essai."
+
+#: shared/src/filter/Filter.vue:101
+msgid "Clear all"
+msgstr "Tout effacer"
+
+#: desk/src/components/command-palette/ticketListCommands.ts:69
+msgid "Clear filters"
+msgstr "Effacer les filtres"
+
+#: desk/src/components/AvailabilityPanel.vue:87
+#: desk/src/components/AvailabilityPanel.vue:88
+msgid "Clear now"
+msgstr "Effacer maintenant"
+
+#: desk/src/components/AvailabilityPanel.vue:98
+msgid "Clear status"
+msgstr "Effacer le statut"
+
+#: desk/src/components/EmailMultiSelect.vue:10
+msgid "Click to copy"
+msgstr "Cliquer pour copier"
+
+#: desk/src/components/editor/config.ts:85
+msgid "Code block"
+msgstr "Bloc de code"
+
+#: desk/src/components/command-palette/CommandPalette.vue:14
+msgid "Command Palette"
+msgstr "Palette de commandes"
+
+#: desk/src/pages/home/components/RecentActivity.vue:103
+msgid "Commented"
+msgstr "A commenté"
+
+#. Option for the 'Customer Type' (Select) field in DocType 'HD Customer'
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:42
+msgid "Company"
+msgstr "Entreprise"
+
+#: desk/src/composables/contact.ts:295
+msgid "Contact created"
+msgstr "Contact créé"
+
+#: desk/src/composables/contact.ts:242
+msgid "Contact updated"
+msgstr "Contact mis à jour"
+
+#: desk/src/components/view-controls/filter/filter.ts:315
+msgid "contains"
+msgstr "contient"
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue:256
+#: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:131
+msgid "Copy link"
+msgstr "Copier le lien"
+
+#: desk/src/components/command-palette/savedReplyCommands.ts:117
+#: desk/src/components/command-palette/useCommandPalette.ts:116
+#, python-brace-format
+msgid "Could not load {0}"
+msgstr "Impossible de charger {0}"
+
+#: desk/src/components/Settings/CloudSettings/CloudPanel.vue:54
+msgid "Could not open Cloud Settings"
+msgstr "Impossible d'ouvrir les paramètres Cloud"
+
+#. Label of the country (Link) field in DocType 'HD Customer'
+#: desk/src/components/customer/NewCustomerDialog.vue:35
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:109
+msgid "Country"
+msgstr "Pays"
+
+#: desk/src/components/customer/NewCustomerDialog.vue:4
+msgid "Create Customer"
+msgstr "Créer le client"
+
+#: shared/src/ViewIconField.vue:8
+msgid "Current icon"
+msgstr "Icône actuelle"
+
+#. Label of the customer_type (Select) field in DocType 'HD Customer'
+#: desk/src/components/customer/NewCustomerDialog.vue:30
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:41
+msgid "Customer Type"
+msgstr "Type de client"
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:84
+msgid "Customize Form"
+msgstr "Personnaliser le formulaire"
+
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:152
+msgid "Dark"
+msgstr "Sombre"
+
+#: desk/src/components/telephony/CallUI.vue:124
+#, python-brace-format
+msgid "Default calling medium set successfully to {0}"
+msgstr "Moyen d'appel par défaut défini avec succès sur {0}"
+
+#: desk/src/components/ticket-agent/TicketSLA.vue:127
+msgid "Delay"
+msgstr "Délai"
+
+#. Name of a role
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:622
+msgid "Desk User"
+msgstr "Utilisateur du bureau"
+
+#: desk/src/components/Settings/settingsModal.ts:183
+msgid "Domains"
+msgstr "Domaines"
+
+#: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:739
+#, python-brace-format
+msgid "due {0}"
+msgstr "échéance {0}"
+
+#: desk/src/components/customer/EditCustomerDialog.vue:14
+msgid "Edit Customer"
+msgstr "Modifier le client"
+
+#: desk/src/composables/contact.ts:285
+msgid "Email address is required"
+msgstr "L'adresse e-mail est requise"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/api.py:304
+msgid "Email is not part of a ticket"
+msgstr "L'e-mail ne fait pas partie d'un ticket"
+
+#: desk/src/components/customer/InviteContactDialog.vue:12
+msgid "Enter email address"
+msgstr "Saisissez une adresse e-mail"
+
+#. Option for the 'Visible to' (Select) field in DocType 'HD Ticket Template
+#. Field'
+#: helpdesk/helpdesk/doctype/hd_ticket_template_field/hd_ticket_template_field.json:38
+msgid "Everyone"
+msgstr "Tout le monde"
+
+#: desk/src/composables/contact.ts:224 desk/src/composables/contact.ts:282
+msgid "First name is required"
+msgstr "Le prénom est requis"
+
+#: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:567
+msgid "Follow-up"
+msgstr "Suivi"
+
+#: desk/src/components/view-controls/filter/filter.ts:238
+msgid "Greater Than"
+msgstr "Supérieur à"
+
+#: desk/src/components/view-controls/filter/filter.ts:322
+msgid "greater than"
+msgstr "supérieur à"
+
+#: desk/src/components/customer/NewCustomerDialog.vue:38
+msgid "India"
+msgstr "Inde"
+
+#. Option for the 'Customer Type' (Select) field in DocType 'HD Customer'
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:42
+msgid "Individual"
+msgstr "Particulier"
+
+#: desk/src/components/customer/NewCustomerDialog.vue:186
+msgid "Invalid email address"
+msgstr "Adresse e-mail invalide"
+
+#: desk/src/composables/contact.ts:231
+#, python-brace-format
+msgid "Invalid email address: {0}"
+msgstr "Adresse e-mail invalide : {0}"
+
+#: desk/src/pages/contact/Contact.vue:251
+msgid "Invitation Expired"
+msgstr "Invitation expirée"
+
+#: desk/src/components/customer/CustomerContactTab.vue:7
+#: desk/src/components/customer/InviteContactDialog.vue:77
+msgid "Invite"
+msgstr "Inviter"
+
+#: desk/src/components/contact/NewContactDialog.vue:97
+#: desk/src/pages/contact/Contact.vue:269
+msgid "Invite as User"
+msgstr "Inviter en tant qu'utilisateur"
+
+#: desk/src/pages/contact/Contact.vue:257
+msgid "Invited"
+msgstr "Invité"
+
+#: desk/src/components/view-controls/filter/filter.ts:313
+#: desk/src/components/view-controls/filter/filter.ts:319
+msgid "is"
+msgstr "est"
+
+#: desk/src/components/view-controls/filter/filter.ts:314
+msgid "is not"
+msgstr "n'est pas"
+
+#: desk/src/components/ticket-agent/AssignTo.vue:468
+msgid "just now"
+msgstr "à l'instant"
+
+#: desk/src/components/command-palette/commands.ts:153
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+#: desk/src/components/Settings/Preferences/Preferences.vue:36
+msgid "Language & Time"
+msgstr "Langue et heure"
+
+#: desk/src/components/customer/ContactCard.vue:126
+msgid "Last seen"
+msgstr "Dernière activité"
+
+#: desk/src/components/contact/FeedbackList.vue:119
+msgid "Latest"
+msgstr "Plus récent"
+
+#: desk/src/components/banners/SidebarBanner.vue:13
+msgid "Learn more"
+msgstr "En savoir plus"
+
+#: desk/src/components/view-controls/filter/filter.ts:237
+msgid "Less Than"
+msgstr "Inférieur à"
+
+#: desk/src/components/view-controls/filter/filter.ts:323
+msgid "less than"
+msgstr "inférieur à"
+
+#. Label of the level (Select) field in DocType 'HD Ticket Priority'
+#: helpdesk/helpdesk/doctype/hd_ticket_priority/hd_ticket_priority.json:24
+msgid "Level"
+msgstr "Niveau"
+
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:139
+msgid "Light"
+msgstr "Clair"
+
+#: desk/src/utils.ts:304
+msgid "Link copied."
+msgstr "Lien copié."
+
+#: desk/src/components/telephony/CallUI.vue:31
+#, python-brace-format
+msgid "Make {0} as default calling medium"
+msgstr "Définir {0} comme moyen d'appel par défaut"
+
+#: desk/src/components/layouts/Sidebar.vue:175
+#: desk/src/components/layouts/TrialCard.vue:74
+msgid "Manage billing"
+msgstr "Gérer la facturation"
+
+#: desk/src/components/ticket-agent/TicketHeader.vue:67
+#: shared/src/CustomActions.vue:32
+msgid "More actions"
+msgstr "Plus d'actions"
+
+#: helpdesk/helpdesk/report/ticket_search_analysis/ticket_search_analysis.js:8
+msgid "My Filter"
+msgstr "Mon filtre"
+
+#: desk/src/components/command-palette/CommandPalette.vue:146
+msgid "Navigate"
+msgstr "Naviguer"
+
+#: desk/src/components/customer/ContactCard.vue:129
+msgid "Never"
+msgstr "Jamais"
+
+#: desk/src/components/command-palette/commands.ts:111
+msgid "New article"
+msgstr "Nouvel article"
+
+#: desk/src/components/command-palette/commands.ts:103
+msgid "New ticket"
+msgstr "Nouveau ticket"
+
+#: desk/src/components/command-palette/CommandPalette.vue:246
+msgid "No commands found"
+msgstr "Aucune commande trouvée"
+
+#: desk/src/pages/dashboard/Dashboard.vue:87
+#: shared/src/filter/FilterValueEditor.vue:97
+msgid "No results"
+msgstr "Aucun résultat"
+
+#: desk/src/components/command-palette/CommandPalette.vue:244
+#, python-brace-format
+msgid "No results for \"{0}\""
+msgstr "Aucun résultat pour « {0} »"
+
+#: desk/src/pages/dashboard/Dashboard.vue:345
+#, python-brace-format
+msgid "No {0} available"
+msgstr "Aucun {0} disponible"
+
+#: desk/src/components/erpnext-integration/ERPNextIntegrationSettings.vue:14
+msgid "Not installed"
+msgstr "Non installé"
+
+#: desk/src/components/conditions-filter/CFCondition.vue:31
+msgid "or"
+msgstr "ou"
+
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:30
+msgid "Overview"
+msgstr "Aperçu"
+
+#. Option for the 'Customer Type' (Select) field in DocType 'HD Customer'
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:42
+msgid "Partnership"
+msgstr "Partenariat"
+
+#: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:312
+#: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:645
+msgid "pending"
+msgstr "en attente"
+
+#: desk/src/composables/contact.ts:460
+msgid "Phone Numbers"
+msgstr "Numéros de téléphone"
+
+#: helpdesk/helpdesk/doctype/hd_agent/hd_agent.py:82
+msgid "Pick a time in the future."
+msgstr "Choisissez une heure future."
+
+#: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:136
+#: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:208
+msgid "Pin"
+msgstr "Épingler"
+
+#: desk/src/components/Settings/Preferences/Preferences.vue:6
+msgid "Preferences"
+msgstr "Préférences"
+
+#: desk/src/components/contact/ContactInputRow.vue:20
+#: desk/src/components/customer/ContactCard.vue:29
+#: desk/src/components/customer/ContactCard.vue:32
+msgid "Primary"
+msgstr "Principal"
+
+#. Label of the primary_contact (Link) field in DocType 'HD Customer'
+#: desk/src/components/customer/NewCustomerDialog.vue:62
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json:103
+msgid "Primary Contact"
+msgstr "Contact principal"
+
+#: desk/src/components/command-palette/ticketListCommands.ts:125
+msgid "Private"
+msgstr "Privé"
+
+#: desk/src/composables/contact.ts:415
+msgid "Profile Picture"
+msgstr "Photo de profil"
+
+#. Option for the 'Color' (Select) field in DocType 'HD Ticket Status'
+#: helpdesk/helpdesk/doctype/hd_ticket_status/hd_ticket_status.json:30
+msgid "Purple"
+msgstr "Violet"
+
+#: desk/src/components/layouts/TrialCard.vue:71
+msgid "Raise the limit or choose a smaller plan to end your trial."
+msgstr "Augmentez la limite ou choisissez une offre plus petite pour terminer votre essai."
+
+#. Label of the rank (Int) field in DocType 'HD Service Level Agreement'
+#: desk/src/components/Settings/Sla/SlaPolicyView.vue:63
+#: helpdesk/helpdesk/doctype/hd_service_level_agreement/hd_service_level_agreement.json:113
+msgid "Rank"
+msgstr "Rang"
+
+#: shared/src/filter/Filter.vue:74 shared/src/filter/Filter.vue:75
+msgid "Remove filter"
+msgstr "Supprimer le filtre"
+
+#: desk/src/components/ImageAvatar.vue:25
+msgid "Remove image"
+msgstr "Supprimer l'image"
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:95
+msgid "Remove tag"
+msgstr "Supprimer l'étiquette"
+
+#: desk/src/components/SavedReplyActions/SavedReplyActionChip.vue:45
+#, python-brace-format
+msgid "Remove {0}"
+msgstr "Supprimer {0}"
+
+#: desk/src/components/ImageAvatar.vue:17
+msgid "Replace image"
+msgstr "Remplacer l'image"
+
+#: shared/src/ViewIconField.vue:17
+msgid "Replace with an icon..."
+msgstr "Remplacer par une icône..."
+
+#: desk/src/components/SavedReplyActions/SavedReplyActionComment.vue:41
+msgid "Reset to default"
+msgstr "Réinitialiser par défaut"
+
+#: desk/src/components/AvailabilityPanel.vue:55
+#: desk/src/components/AvailabilityPanel.vue:78
+msgid "Resets in"
+msgstr "Réinitialisation dans"
+
+#: desk/src/components/SavedReplyActions/SavedReplyActions.vue:233
+#: desk/src/components/ticket-agent/analytics/TicketAnalyticsTab.vue:23
+msgid "Retry"
+msgstr "Réessayer"
+
+#: desk/src/components/customer/TicketStats.vue:32
+msgid "reviews"
+msgstr "avis"
+
+#: desk/src/components/customer/ContactCard.vue:240
+msgid "Role updated successfully"
+msgstr "Rôle mis à jour avec succès"
+
+#: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:66
+msgid "Row actions"
+msgstr "Actions de la ligne"
+
+#: shared/src/filter/FilterValueEditor.vue:38
+msgid "Search..."
+msgstr "Rechercher..."
+
+#: desk/src/components/command-palette/CommandPalette.vue:243
+#: desk/src/components/command-palette/CommandPalette.vue:250
+msgid "Searching…"
+msgstr "Recherche en cours…"
+
+#: desk/src/components/command-palette/CommandPalette.vue:266
+msgid "Search…"
+msgstr "Rechercher…"
+
+#: desk/src/components/Settings/Holiday/utils.ts:14
+msgid "second"
+msgstr "seconde"
+
+#: desk/src/components/view-controls/Filter.vue:423
+msgid "Select a Value"
+msgstr "Sélectionner une valeur"
+
+#: shared/src/ViewIconField.vue:17
+msgid "Select an icon..."
+msgstr "Sélectionner une icône..."
+
+#: desk/src/components/view-controls/Filter.vue:424
+msgid "Select an Option"
+msgstr "Sélectionner une option"
+
+#: desk/src/composables/customer.ts:187
+msgid "Select Country"
+msgstr "Sélectionner un pays"
+
+#: desk/src/components/contact/EditContactDialog.vue:159
+msgid "Select Customer"
+msgstr "Sélectionner un client"
+
+#: desk/src/components/Settings/Preferences/components/LanguageTimezoneSetting.vue:18
+msgid "Select language"
+msgstr "Sélectionner la langue"
+
+#: desk/src/components/TimezoneControl.vue:9
+msgid "Select timezone"
+msgstr "Sélectionner le fuseau horaire"
+
+#: desk/src/components/SavedReplyActions/SavedReplyActionChip.vue:7
+#: desk/src/components/Settings/SavedReplies/components/ActionValue.vue:122
+#: desk/src/components/ticket-agent/BulkEditModal.vue:115
+#, python-brace-format
+msgid "Select {0}"
+msgstr "Sélectionner {0}"
+
+#: desk/src/components/customer/ContactCard.vue:148
+msgid "Set as Primary"
+msgstr "Définir comme principal"
+
+#: desk/src/components/command-palette/commands.ts:133
+msgid "Set availability"
+msgstr "Définir la disponibilité"
+
+#: desk/src/components/ticket-agent/TicketFeedback.vue:20
+msgid "Show less"
+msgstr "Afficher moins"
+
+#: desk/src/components/ticket-agent/TicketFeedback.vue:20
+msgid "Show more"
+msgstr "Afficher plus"
+
+#: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:632
+#, python-brace-format
+msgid "since {0}"
+msgstr "depuis {0}"
+
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:9
+msgid "Switch between light, dark, or system theme"
+msgstr "Basculer entre le thème clair, sombre ou celui du système"
+
+#: desk/src/components/command-palette/ticketListCommands.ts:60
+msgid "Switch view"
+msgstr "Changer de vue"
+
+#: desk/src/components/erpnext-integration/ERPNextIntegrationSettings.vue:120
+msgid "Sync now"
+msgstr "Synchroniser maintenant"
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:89
+msgid "Tag"
+msgstr "Étiquette"
+
+#: desk/src/components/Settings/SavedReplies/components/actionTypes.ts:118
+#: desk/src/components/command-palette/ticketCommands.ts:103
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:65
+msgid "Tags"
+msgstr "Étiquettes"
+
+#: helpdesk/overrides/email_account.py:151
+msgid "the customer"
+msgstr "le client"
+
+#: desk/src/components/Settings/Preferences/components/ThemeSwitcher.vue:5
+msgid "Theme"
+msgstr "Thème"
+
+#. Option for the 'Category' (Select) field in DocType 'HD Agent Status'
+#: helpdesk/helpdesk/doctype/hd_agent_status/hd_agent_status.json:40
+msgid "Unavailable"
+msgstr "Indisponible"
+
+#: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:136
+msgid "Unpin"
+msgstr "Désépingler"
+
+#: desk/src/components/notifications/NotificationFilters.vue:25
+msgid "Unread"
+msgstr "Non lu"
+
+#: desk/src/pages/knowledge-base/Article.vue:215
+#, python-brace-format
+msgid "Updated on {0}"
+msgstr "Mis à jour le {0}"
+
+#: desk/src/components/ImageAvatar.vue:39
+msgid "Upload image"
+msgstr "Importer une image"
+
+#: desk/src/composables/contact.ts:417
+msgid "Upload profile picture"
+msgstr "Importer une photo de profil"
+
+#: desk/src/components/Settings/SavedReplies/components/ActionsEditor.vue:129
+#: desk/src/components/ticket-agent/BulkEditModal.vue:114
+#: shared/src/filter/FilterValueEditor.vue:134
+msgid "Value"
+msgstr "Valeur"
+
+#: desk/src/pages/home/components/RecentActivity.vue:104
+msgid "Viewed"
+msgstr "Consulté"
+
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:58
+msgid "Visibility"
+msgstr "Visibilité"
+
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:341
+msgid "You do not have permission to access this resource"
+msgstr "Vous n'avez pas l'autorisation d'accéder à cette ressource"
+
+#: desk/src/components/layouts/TrialCard.vue:70
+msgid "Your plan is over your spending limit"
+msgstr "Votre offre dépasse votre plafond de dépenses"
+
+#: desk/src/components/layouts/TrialCard.vue:90
+#, python-brace-format
+msgid "Your trial ends in {0} days"
+msgstr "Votre essai se termine dans {0} jours"
+
+#: desk/src/components/layouts/TrialCard.vue:88
+msgid "Your trial ends today"
+msgstr "Votre essai se termine aujourd'hui"
+
+#: desk/src/components/layouts/TrialCard.vue:89
+msgid "Your trial ends tomorrow"
+msgstr "Votre essai se termine demain"
+
+#: desk/src/components/layouts/TrialCard.vue:57
+msgid "Your trial has ended"
+msgstr "Votre essai est terminé"
+
+#: desk/src/components/view-controls/filter/filter.ts:356
+#, python-brace-format
+msgid "{0} and {1} others"
+msgstr "{0} et {1} autres"
+
+#: desk/src/components/ticket-agent/analytics/TicketTimeline.vue:526
+#, python-brace-format
+msgid "{0} days"
+msgstr "{0} jours"
+
+#: helpdesk/overrides/user_invitation.py:18
+#, python-brace-format
+msgid "{0} on {1}"
+msgstr "{0} le {1}"
+
+#: desk/src/components/command-palette/CommandPalette.vue:252
+#, python-brace-format
+msgid "{0} results"
+msgstr "{0} résultats"
