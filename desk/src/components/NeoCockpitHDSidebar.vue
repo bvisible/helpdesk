@@ -141,6 +141,11 @@ const group = helpdeskGroup({
   available: () => isPaletteAvailable.value,
   hits: async (query) =>
     (await call("helpdesk.api.search.search", { query, title_only: true }))?.results ?? ([] as SearchItem[]),
+  //// Neoffice — « Go to ticket #N » only for a ticket that exists (the agent reads it: a refusal is no ticket).
+  ticketExists: async (ticketId) =>
+    Boolean(
+      (await call("frappe.client.get_value", { doctype: "HD Ticket", filters: { name: ticketId }, fieldname: "name" }))?.name
+    ),
   open: (to) => router.push(to),
   label: () => __("In Helpdesk"),
   translate: __,

@@ -18,10 +18,15 @@ interface Setup {
   available?: boolean;
   items?: SearchItem[];
   refused?: boolean;
+  /** the tickets that exist (their names), for the jump by number */
+  tickets?: string[];
+  /** the read of the ticket by its name is refused */
+  existsRefused?: boolean;
 }
 
-function setup({ available = true, items = [], refused = false }: Setup = {}) {
+function setup({ available = true, items = [], refused = false, tickets = ["0195", "234"], existsRefused = false }: Setup = {}) {
   const calls: string[] = [];
+  const existsCalls: string[] = [];
   const opened: unknown[] = [];
   const group = helpdeskGroup({
     available: () => available,
@@ -30,11 +35,16 @@ function setup({ available = true, items = [], refused = false }: Setup = {}) {
       if (refused) throw new Error("PermissionError");
       return items;
     },
+    ticketExists: async (ticketId) => {
+      existsCalls.push(ticketId);
+      if (existsRefused) throw new Error("PermissionError");
+      return tickets.includes(ticketId);
+    },
     open: (to) => opened.push(to),
     label: () => "In Helpdesk",
     translate,
   });
-  return { group, calls, opened };
+  return { group, calls, existsCalls, opened };
 }
 
 const ticket: SearchItem = {
@@ -139,6 +149,32 @@ async function main() {
 
     const named = await setup({ items: [ticket] }).group.search("fleurs 2");
     assert.ok(!named.some((row) => row.title.startsWith("Go to ticket")), "a word is not a ticket number");
+
+    const word = setup({ items: [ticket] });
+    await word.group.search("fleurs 2");
+    assert.deepEqual(word.existsCalls, [], "a word asks nothing about a ticket");
+  }
+
+  // --- a number that names no ticket leads nowhere: no jump row, so no « ticket not found » page (the tester, 20.12) ----
+  {
+    const absent = setup({ items: [], tickets: ["0195"] });
+    const rows = await absent.group.search("99999");
+    assert.deepEqual(absent.existsCalls, ["99999"], "one read of the ticket by its name");
+    assert.ok(!rows.some((row) => row.id === "jump"), "no jump to a ticket that does not exist");
+    assert.deepEqual(
+      rows.map((row) => row.id),
+      ["search", "create"],
+      "the palette's two rows stay"
+    );
+
+    // a refused read says nothing either: no jump row, no error
+    const refusedRead = setup({ items: [], existsRefused: true });
+    const stillRows = await refusedRead.group.search("0195");
+    assert.ok(!stillRows.some((row) => row.id === "jump"), "a refused read offers no jump");
+    assert.deepEqual(
+      stillRows.map((row) => row.id),
+      ["search", "create"]
+    );
   }
 
   // --- the door shows eight rows at most: five hits and the two rows fit -------------------------------------------

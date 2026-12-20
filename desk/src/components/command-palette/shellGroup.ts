@@ -24,6 +24,8 @@ export interface HelpdeskGroupDeps {
   available: () => boolean;
   /** The server's search of tickets, titles only (`helpdesk.api.search.search`), a refusal rejects. */
   hits: (query: string) => Promise<SearchItem[]>;
+  /** Whether a ticket of that name exists (read as the agent), so that « Go to ticket » never leads to a page that says « not found ». */
+  ticketExists: (ticketId: string) => Promise<boolean>;
   open: (to: RouteLocationRaw) => void;
   /** The group's name, written as a literal `__("…")` where it is passed, so the extractor of the catalogue sees it. */
   label: () => string;
@@ -41,18 +43,19 @@ export function ticketRow(item: SearchItem, open: HelpdeskGroupDeps["open"]): Ba
   };
 }
 
-/** « #234 », or the number alone: someone reaching for a ticket. The palette's first row for it, as `ticketJumpCommand` (commands.ts). */
-export function jumpRow(query: string, { open, translate }: HelpdeskGroupDeps): BarRow[] {
-  const ticketId = query.match(/^#?(\d+)$/)?.[1];
-  if (!ticketId) return [];
-  return [
-    {
-      id: "jump",
-      kind: "command",
-      title: translate("Go to ticket #{0}", [ticketId]),
-      run: () => open({ name: "TicketAgent", params: { ticketId } }),
-    },
-  ];
+/** « #234 », or the number alone: someone reaching for a ticket. Null for any other words. */
+export function ticketNumber(query: string): string | null {
+  return query.match(/^#?(\d+)$/)?.[1] ?? null;
+}
+
+/** The palette's first row for a ticket number, as `ticketJumpCommand` (commands.ts): only offered for a ticket that exists. */
+export function jumpRow(ticketId: string, { open, translate }: HelpdeskGroupDeps): BarRow {
+  return {
+    id: "jump",
+    kind: "command",
+    title: translate("Go to ticket #{0}", [ticketId]),
+    run: () => open({ name: "TicketAgent", params: { ticketId } }),
+  };
 }
 
 /** The palette's rows under the hits: the advanced search, and (not for « #123 », which names a ticket) a new ticket. */
@@ -89,9 +92,14 @@ export function helpdeskGroup(deps: HelpdeskGroupDeps) {
       const query = String(text ?? "").trim();
       if (!deps.available() || query.length < MIN_QUERY_LENGTH) return [];
       // A refusal or a missing index tells nobody: the palette's two rows stay, as they did in the field.
-      const items = await deps.hits(query).catch(() => [] as SearchItem[]);
+      // A number is also looked up as a ticket, in the same breath: the jump is offered only for a ticket that exists.
+      const ticketId = ticketNumber(query);
+      const [items, exists] = await Promise.all([
+        deps.hits(query).catch(() => [] as SearchItem[]),
+        ticketId ? deps.ticketExists(ticketId).catch(() => false) : Promise.resolve(false),
+      ]);
       return [
-        ...jumpRow(query, deps),
+        ...(ticketId && exists ? [jumpRow(ticketId, deps)] : []),
         ...items.slice(0, TICKETS_SHOWN).map((item) => ticketRow(item, deps.open)),
         ...fallbackRows(query, deps),
       ];
