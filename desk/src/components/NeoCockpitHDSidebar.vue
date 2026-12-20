@@ -46,6 +46,13 @@ import NeoCockpitBridge from "@/components/NeoCockpitBridge.vue";
 //// useCommandPalette().openPalette(). The cockpit's search box calls openPalette().
 import CommandPalette from "@/components/command-palette/CommandPalette.vue";
 import { openPalette } from "@/components/command-palette/useCommandPalette";
+//// Neoffice — the shell's search field is the desk's answering bar (20.12.2026, « one bar »), with the group « In Helpdesk » that
+//// gives it what the palette's field found (shellGroup.ts); the palette stays on its own keys and answers when the bar does not open.
+import { openSearchBar, whenShellBar } from "@/components/command-palette/shellBar";
+import { helpdeskGroup } from "@/components/command-palette/shellGroup";
+import { isPaletteAvailable } from "@/components/command-palette/useCommandPalette";
+import type { SearchItem } from "@/components/command-palette/paletteTypes";
+import { call } from "frappe-ui";
 //// Neoffice — the settings window, mounted here while the cockpit replaces Sidebar.vue (see the template)
 import SettingsModal from "@/components/Settings/SettingsModal.vue";
 import { showSettingsModal } from "@/components/Settings/settingsModal";
@@ -56,7 +63,7 @@ import {
 } from "@/components/layouts/layoutSettings";
 import { isCustomerPortal } from "@/utils";
 import { useRouter, useRoute } from "vue-router";
-import { ref, computed } from "vue";
+import { ref, computed, onMounted } from "vue";
 import { __, translationsVersion } from "@/translation";
 
 const router = useRouter();
@@ -123,7 +130,21 @@ const contextNav = computed(() => {
   ];
 });
 
+//// Neoffice — the bar first, the palette when it does not open (a customer has no bar, a failed load, an older cockpit bundle).
 function openSearch() {
-  openPalette();
+  openSearchBar(openPalette);
 }
+
+//// Neoffice — the group « In Helpdesk »: the tickets the server's search finds (what the palette's field showed), only in the agent
+//// portal, offered to the door as soon as it is on the page.
+const group = helpdeskGroup({
+  available: () => isPaletteAvailable.value,
+  hits: async (query) =>
+    (await call("helpdesk.api.search.search", { query, title_only: true }))?.results ?? ([] as SearchItem[]),
+  open: (to) => router.push(to),
+  label: () => __("In Helpdesk"),
+  translate: __,
+});
+
+onMounted(() => whenShellBar((bar) => bar.register(group)));
 </script>

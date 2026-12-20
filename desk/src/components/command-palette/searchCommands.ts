@@ -1,6 +1,9 @@
 import TicketPriority from "@/components/TicketPriority.vue";
 import { router } from "@/router";
 import { GROUP, stripTags, type Command, type SearchItem } from "./paletteTypes";
+//// Neoffice — a hit's line and where it opens now live in searchItems.ts (moved unchanged): the group « In Helpdesk » of the
+//// desk's answering bar reads a hit the same way, from one copy.
+import { routeForSearchItem, searchSubtitle } from "./searchItems";
 
 /** Server full-text hits; `rank` keeps the server's relevance order. */
 export function searchCommands(items: SearchItem[]): Command[] {
@@ -18,28 +21,4 @@ export function searchCommands(items: SearchItem[]): Command[] {
   }));
 }
 
-/** "Open · #0484" — enough to tell apart tickets sharing a subject. */
-function searchSubtitle(item: SearchItem): string {
-  const ticketId = ticketIdOf(item);
-  return [item.status, ticketId && `#${ticketId}`].filter(Boolean).join(" · ");
-}
-
-function ticketIdOf(item: SearchItem): string {
-  if (item.doctype === "HD Ticket") return item.name;
-  return item.reference_ticket || item.reference_name || "";
-}
-
-function routeForSearchItem(item: SearchItem) {
-  const ticketId = ticketIdOf(item);
-  if (item.doctype === "HD Ticket") {
-    return { name: "TicketAgent", params: { ticketId } };
-  }
-  const prefix =
-    item.doctype === "Comment" ? "comment" : "communication";
-  return {
-    name: "TicketAgent",
-    params: { ticketId },
-    hash: "#activity",
-    query: { highlight: `${prefix}-${item.name}` },
-  };
-}
+//// Neoffice — `searchSubtitle`, `ticketIdOf` and `routeForSearchItem` were here; they moved unchanged to searchItems.ts (read by shellGroup.ts too).

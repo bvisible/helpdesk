@@ -11315,3 +11315,7 @@ msgstr "{0} le {1}"
 #, python-brace-format
 msgid "{0} results"
 msgstr "{0} résultats"
+
+#: desk/src/components/NeoCockpitHDSidebar.vue:145
+msgid "In Helpdesk"
+msgstr "Dans Helpdesk"

@@ -19,6 +19,7 @@ but nothing promises they will. `legacy` is the archived v0 line.
 | `helpdesk/patches.txt` | present | `^helpdesk\.patches\.staff_read_the_protected_ticket_levels$` | 2026-11-13: Agent, Agent Manager, Admin and Desk User read the ticket's levels 7 and 8 where a custom set shadows the JSON |
 | `desk/src/translation.ts` | present | `export const translationsReady` | 2026-12-11: the app mounts once the French catalogue is in (`main.js`); without it a fresh browser paints its first screen in English |
 | `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py` | present | `reply_to=sender_id` | 2026-12-11: the feedback mail leaves from the support mailbox the ticket came from; upstream sends with no sender and the customer's answer lands in an unpolled mailbox |
+| `desk/src/components/NeoCockpitHDSidebar.vue` | present | `openSearchBar\(openPalette\)` | 2026-12-20: the shell's search field opens the desk's answering bar first (group « In Helpdesk », `command-palette/shellGroup.ts`: the tickets the server's search finds and the palette's two rows under them) and the palette answers when the bar does not open; a merge that brings back `openPalette()` alone takes the bar away from the field. ⌘K is still the palette's. The PO carries one entry of ours, « In Helpdesk » (`fr.po`, `main.pot`). |
 
 ### Upstream merge of 2026-12-11 — `v15.3.0` (upstream `version-15`)
 
