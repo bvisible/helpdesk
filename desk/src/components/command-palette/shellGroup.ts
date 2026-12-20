@@ -7,7 +7,7 @@ import { stripTags, type SearchItem } from "./paletteTypes";
 import { routeForSearchItem, searchSubtitle } from "./searchItems";
 
 const MIN_QUERY_LENGTH = 2;
-// The door shows eight rows at most: five hits and the palette's two rows under them all fit.
+// The door shows eight rows at most: the jump to a ticket number, five hits and the palette's two rows under them all fit.
 const TICKETS_SHOWN = 5;
 
 export interface BarRow {
@@ -39,6 +39,20 @@ export function ticketRow(item: SearchItem, open: HelpdeskGroupDeps["open"]): Ba
     doctype: "HD Ticket",
     run: () => open(routeForSearchItem(item)),
   };
+}
+
+/** « #234 », or the number alone: someone reaching for a ticket. The palette's first row for it, as `ticketJumpCommand` (commands.ts). */
+export function jumpRow(query: string, { open, translate }: HelpdeskGroupDeps): BarRow[] {
+  const ticketId = query.match(/^#?(\d+)$/)?.[1];
+  if (!ticketId) return [];
+  return [
+    {
+      id: "jump",
+      kind: "command",
+      title: translate("Go to ticket #{0}", [ticketId]),
+      run: () => open({ name: "TicketAgent", params: { ticketId } }),
+    },
+  ];
 }
 
 /** The palette's rows under the hits: the advanced search, and (not for « #123 », which names a ticket) a new ticket. */
@@ -77,6 +91,7 @@ export function helpdeskGroup(deps: HelpdeskGroupDeps) {
       // A refusal or a missing index tells nobody: the palette's two rows stay, as they did in the field.
       const items = await deps.hits(query).catch(() => [] as SearchItem[]);
       return [
+        ...jumpRow(query, deps),
         ...items.slice(0, TICKETS_SHOWN).map((item) => ticketRow(item, deps.open)),
         ...fallbackRows(query, deps),
       ];

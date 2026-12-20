@@ -115,6 +115,32 @@ async function main() {
     assert.equal(rows.at(-1)?.title, 'Search for "#0195"');
   }
 
+  // --- a ticket number jumps straight to the ticket, first, as the palette's field did ("#234", or the number alone) ---
+  {
+    const { group, opened } = setup({ items: [ticket] });
+    const rows = await group.search("0195");
+    assert.equal(rows[0].title, "Go to ticket #0195", "the jump comes before the hits");
+    assert.equal(rows[0].kind, "command");
+    assert.deepEqual(
+      rows.map((row) => row.id),
+      [rows[0].id, "hit:HD Ticket:0195", "search", "create"],
+      "then the hits and the two rows"
+    );
+    rows[0].run();
+    assert.deepEqual(opened, [{ name: "TicketAgent", params: { ticketId: "0195" } }]);
+
+    const hashed = await setup({ items: [] }).group.search("#234");
+    assert.equal(hashed[0].title, "Go to ticket #234", "a hash is dropped from the number");
+    assert.deepEqual(
+      hashed.map((row) => row.id).filter((id) => id === "create"),
+      [],
+      "and still no « create » for « #… »"
+    );
+
+    const named = await setup({ items: [ticket] }).group.search("fleurs 2");
+    assert.ok(!named.some((row) => row.title.startsWith("Go to ticket")), "a word is not a ticket number");
+  }
+
   // --- the door shows eight rows at most: five hits and the two rows fit -------------------------------------------
   {
     const many = Array.from({ length: 6 }, (_, at) => ({ ...ticket, name: `T${at}` }));
