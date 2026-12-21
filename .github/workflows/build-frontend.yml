@@ -4,6 +4,8 @@
 name: build-frontend
 
 on:
+  # by hand too: the carry of version-15 into version-16 starts the build of version-16 this way
+  workflow_dispatch:
   push:
     branches: [version-15]
     paths:
