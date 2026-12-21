@@ -11,8 +11,7 @@
       </div>
       <IconPicker
         v-model="pickerIcon"
-        :max-icons="1000"
-        class="flex-1"
+        field
         :placeholder="
           isEmojiIcon ? __('Replace with an icon...') : __('Select an icon...')
         "
@@ -23,18 +22,22 @@
 
 <script setup lang="ts">
 import { computed } from "vue";
-import { IconPicker } from "frappe-ui/experimental";
+import IconPicker from "./IconPicker.vue";
 import { __ } from "./translation";
 import { isEmoji } from "./utils";
 
 const icon = defineModel<string>({ default: "" });
 
-// IconPicker is lucide-only and seeds its search from the value, so an emoji
-// from an older view is kept out of it. A no-op edit keeps the emoji; picking
-// an icon replaces it.
+// Keep a legacy emoji out of the picker until replaced.
 const isEmojiIcon = computed(() => isEmoji(icon.value));
 const pickerIcon = computed({
-  get: () => (isEmojiIcon.value ? "" : icon.value),
+  get: () => {
+    if (isEmojiIcon.value || !icon.value) return "";
+    // Views saved by the old picker hold bare names, such as `ticket`.
+    return icon.value.startsWith("lucide-")
+      ? icon.value
+      : `lucide-${icon.value}`;
+  },
   set: (value) => (icon.value = value || ""),
 });
 </script>

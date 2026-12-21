@@ -42,15 +42,8 @@ export function slaTextColor(metric: SLAMetric): string {
   return metric.state === "due" ? "text-ink-gray-7" : inkClasses[metric.color];
 }
 
-/** Display text, e.g. "Fulfilled in 3h 20m", "Due in 2d 4h", "On Hold" */
-export function slaLabel(metric: SLAMetric): string {
-  if (metric.state !== "fulfilled") return metric.value;
-  //// Neoffice — wrapped in __(): one message with a hole, upstream showed it in English
-  return metric.fulfilledIn
-    ? __("Fulfilled in {0}", metric.fulfilledIn)
-    : __("Fulfilled");
-}
-
+//// Neoffice — wrapped in __(): one message with a hole, upstream showed it in English
+//// Retired by 16, which removed slaLabel(): TicketSLA.vue builds and translates these labels itself.
 export function useSLA(ticket: Ref<TicketLike | null | undefined>): {
   firstResponse: ComputedRef<SLAMetric | null>;
   resolution: ComputedRef<SLAMetric | null>;

@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import frappe
+from frappe.tests import IntegrationTestCase
 from frappe.tests.utils import FrappeTestCase
 
 from helpdesk.overrides.user_invitation import HelpdeskUserInvitation
@@ -52,7 +53,7 @@ class TestInvitationTitleOverride(FrappeTestCase):
         )
 
 
-class TestWelcomeTicket(FrappeTestCase):
+class TestWelcomeTicket(IntegrationTestCase):
     def test_agent_can_reply_to_welcome_ticket_created_on_install(self):
         with (
             patch.dict(frappe.flags, {"in_install": "helpdesk"}),

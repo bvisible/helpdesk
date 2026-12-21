@@ -1,66 +1,38 @@
 import { router } from "@/router";
 import { useAuthStore } from "@/stores/auth";
-import type { DropdownOption } from "@/types";
-import { useClipboard } from "@vueuse/core";
-import {
-  call,
-  dayjs,
-  dayjsLocal,
-  getConfig,
-  toast,
-  useFileUpload,
-} from "frappe-ui";
+import { call, dayjs, dayjsLocal, getConfig, useFileUpload } from "frappe-ui";
 import { h, ref } from "vue";
 import zod from "zod";
 import LucideBrushCleaning from "~icons/lucide/brush-cleaning";
 import { Icon } from "frappe-ui/experimental";
 import { getMeta } from "./stores/meta";
 import { __ } from "./translation";
+import { copyToClipboard, countLabel, isEmoji } from "@helpdesk/shared/utils";
 
-import { isEmoji } from "@helpdesk/shared/utils";
-
+// TODO: drop after #3846/#3847 merge; import from shared directly.
 export {
+  ConfirmDelete,
+  CUSTOMER_PORTAL_ROOT,
   getErrorMessage,
   handleInviteUserSuccess,
   isContentEmpty,
-  isEmoji,
   parseApiOptions,
   prettyDate,
-  shortDuration,
   timeAgo,
 } from "@helpdesk/shared/utils";
 
-/**
- * Wrapper to create toasts, supplied with default options.
- * https://frappeui.com/components/toast.html
- * @param options - `Toast` options
- */
+export type AgentRole = "Agent" | "Agent Manager" | "System Manager";
+export const AGENT_ROLES: AgentRole[] = [
+  "Agent",
+  "Agent Manager",
+  "System Manager",
+];
 
-/**
- * Copy a string to clipboard, and create a toast
- * @param s - String to copy
- */
-export async function copy(s: string) {
-  const { copy: c } = useClipboard();
-  c(s).then(() => toast.success(__("Copied to clipboard.")));
-}
+export const BRAND_NAME_MAX_LENGTH = 30;
 
-/**
- * Get assigned user from `_assign` string. The return value is a `string`,
- * not a `User` object.
- * @param s - `_assign` string (JSON)
- * @returns user id
- */
-export function getAssign(s: string): string | undefined {
-  const assignJson = JSON.parse(s);
-  const arr = Array.isArray(assignJson) ? assignJson : [];
-  return arr.slice(-1).pop();
-}
-
-export function validateEmail(email) {
-  const regExp =
-    /^((?:"[\p{L}\p{M}\d .,_%+-]+"|[\p{L}\d._%+-]+)\s)?<([\p{L}\d._%+-]+@[\p{L}\d.-]+\.[\p{L}]{2,})>$|^([\p{L}\d._%+-]+@[\p{L}\d.-]+\.[\p{L}]{2,})$/u;
-  return regExp.test(email);
+/** The roles `invite_by_email` grants for `role`: it and every agent role below it. */
+export function getInviteByEmailRoles(role: AgentRole): AgentRole[] {
+  return AGENT_ROLES.slice(0, AGENT_ROLES.indexOf(role) + 1);
 }
 
 export function extractEmail(input: string) {
@@ -100,16 +72,6 @@ export function serverInstant(date: string) {
   const systemTimezone = getConfig("systemTimezone");
   if (!systemTimezone) return dayjs(date);
   return dayjs(dayjs.tz(date, systemTimezone).valueOf());
-}
-
-export function getBrowserTimezone() {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone;
-}
-
-export const dateTooltipFormat = "ddd, MMM D, YYYY h:mm A";
-
-export function errorMessage(title, message) {
-  toast.error(message);
 }
 
 export function formatTime(
@@ -160,45 +122,6 @@ export function formatTime(
 
   const limited = config.maxUnits ? parts.slice(0, config.maxUnits) : parts;
   return limited.join(" ").trim();
-}
-
-export function getTimeInSeconds(time: string) {
-  // time in the format 1h 2m 3s
-  let timeParts = time.split(" ");
-  let seconds = 0;
-  timeParts.forEach((part) => {
-    if (part.endsWith("d")) {
-      seconds += parseInt(part) * 24 * 60 * 60; // days
-    } else if (part.endsWith("h")) {
-      seconds += parseInt(part) * 60 * 60; // hours
-    } else if (part.endsWith("m")) {
-      seconds += parseInt(part) * 60; // minutes
-    } else if (part.endsWith("s")) {
-      seconds += parseInt(part); // seconds
-    }
-  });
-  return seconds;
-}
-
-export const isCustomerPortal = ref(false);
-
-export async function copyToClipboard(
-  msg: string = "",
-  toastMessage: string = __("Copied to clipboard.")
-) {
-  if (navigator.clipboard && window.isSecureContext) {
-    await navigator.clipboard.writeText(msg);
-  } else {
-    let input = document.createElement("input");
-    let body = document.querySelector("body");
-    body.appendChild(input);
-    input.value = msg;
-    input.select();
-    document.execCommand("copy");
-    input.remove();
-  }
-
-  toast.success(toastMessage);
 }
 
 /**
@@ -280,8 +203,6 @@ export function isTouchScreenDevice() {
   return "ontouchstart" in document.documentElement;
 }
 
-// Lucide names are plain ASCII, so any emoji-presentation or pictographic
-// character (or a variation selector, for keycaps like 1️⃣) means a legacy emoji.
 /**
  * Resolves a stored icon value into a renderable component.
  * Supports Lucide icon names from the frappe-ui IconPicker, emojis stored by
@@ -306,26 +227,6 @@ export function getIcon(icon) {
   }
   return icon;
 }
-export function formatTimeShort(date: string) {
-  const now = dayjsLocal();
-  const inputDate = dayjsLocal(date);
-  const diffSeconds = now.diff(inputDate, "second");
-  const diffMinutes = now.diff(inputDate, "minute");
-  const diffHours = now.diff(inputDate, "hour");
-  const diffDays = now.diff(inputDate, "day");
-  const diffWeeks = now.diff(inputDate, "week");
-  const diffMonths = now.diff(inputDate, "month");
-  const diffYears = now.diff(inputDate, "year");
-
-  if (diffSeconds < 60) return `${diffSeconds} s`;
-  if (diffMinutes < 60) return `${diffMinutes} m`;
-  if (diffHours < 24) return `${diffHours} h`;
-  if (diffDays < 7) return `${diffDays} d`;
-  if (diffWeeks < 4) return `${diffWeeks} w`;
-  if (diffMonths < 12) return `${diffMonths} M`;
-  return `${diffYears}Y`;
-}
-
 function hasArabicContent(content: string) {
   const arabicRegex = /[\u0600-\u06FF]/;
   return arabicRegex.test(content);
@@ -379,41 +280,6 @@ export function getFormattedDate(date) {
   if (!dateObj.isValid()) return "";
 
   return dateObj.format(getDateFormat());
-}
-
-export function TemplateOption({ active, option, variant, icon, onClick }) {
-  return h(
-    "button",
-    {
-      class: [
-        active ? "bg-surface-gray-2" : "text-ink-gray-8",
-        "group flex w-full gap-2 items-center rounded-5 px-2 py-2 text-base hover:bg-surface-gray-3",
-        variant == "danger" ? "text-ink-red-6 hover:bg-surface-red-1" : "",
-      ],
-      onClick: onClick,
-    },
-    [renderOptionIcon(icon), h("span", { class: "whitespace-nowrap" }, option)]
-  );
-}
-
-/**
- * Renders an option icon: icon-name strings through the lucide sprite,
- * components as-is.
- */
-export function renderOptionIcon(
-  icon: string | object | null,
-  classes: string[] = ["h-4 w-4 shrink-0"]
-) {
-  if (!icon) return null;
-  // `lucide-*` renders as a Tailwind mask class; the sprite only carries
-  // canonical names, so aliases like `trash-2` exist there but not in it.
-  if (typeof icon === "string" && icon.startsWith("lucide-")) {
-    return h("span", { class: [icon, ...classes], "aria-hidden": true });
-  }
-  if (typeof icon === "string") {
-    return h(Icon, { name: icon, class: classes, "aria-hidden": true });
-  }
-  return h(icon, { class: classes, "aria-hidden": true });
 }
 
 export function getGridTemplateColumnsForTable(columns) {
@@ -635,46 +501,6 @@ export function getFieldDependencyLabel(name: string) {
   return `${parent} → ${child}`;
 }
 
-/**
- * Delete in its own red group, so the menu draws a divider above it, as
- * frappe-ui marks a danger action.
- * @param {Object} config - Configuration object
- * @param {Ref<boolean>} config.isConfirmingDelete - Ref to track confirmation state
- * @param {Function} config.onConfirmDelete - Callback when delete is confirmed
- * @returns {Array} A menu group for use in dropdowns
- */
-export function ConfirmDelete({ isConfirmingDelete, onConfirmDelete }) {
-  return [
-    {
-      group: __("Danger"),
-      hideLabel: true,
-      options: [
-        {
-          label: __("Delete"),
-          icon: "lucide-trash-2",
-          theme: "red",
-          // preventDefault keeps the menu open so the confirm row can replace this one
-          onClick: (event) => {
-            event.preventDefault();
-            isConfirmingDelete.value = true;
-          },
-          condition: () => !isConfirmingDelete.value,
-        },
-        {
-          label: __("Confirm Delete"),
-          icon: "lucide-trash-2",
-          theme: "red",
-          onClick: () => {
-            onConfirmDelete();
-            isConfirmingDelete.value = false;
-          },
-          condition: () => isConfirmingDelete.value,
-        },
-      ],
-    },
-  ];
-}
-
 export function getRandom(len = 4) {
   let text = "";
   const possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
@@ -686,58 +512,9 @@ export function getRandom(len = 4) {
   return text;
 }
 
-export function isElementInViewport(el: HTMLElement) {
-  if (!el) return false;
-  const rect = el.getBoundingClientRect();
-  return (
-    rect.top >= 0 &&
-    rect.left >= 0 &&
-    rect.bottom <= window.innerHeight &&
-    rect.right <= window.innerWidth
-  );
-}
-
 export function openContact(name: string) {
   const url = window.location.origin + "/helpdesk/contacts/" + name;
   window.open(url, "_blank");
-}
-
-const COLOR_PROPS = new Set([
-  "color",
-  "background",
-  "background-color",
-  "border-color",
-]);
-
-// Strip color-related inline styles + bgcolor/color attrs so iframe CSS controls colors.
-export function stripEmailColors(html: string): string {
-  if (!html) return html;
-  const div = document.createElement("div");
-  div.innerHTML = html;
-
-  div.querySelectorAll("[style]").forEach((el) => {
-    const styles = el.getAttribute("style") || "";
-    const filtered = styles
-      .split(";")
-      .map((s) => s.trim())
-      .filter((s) => {
-        if (!s) return false;
-        const prop = s.split(":")[0].trim().toLowerCase();
-        return !COLOR_PROPS.has(prop);
-      })
-      .join("; ");
-    if (filtered) el.setAttribute("style", filtered);
-    else el.removeAttribute("style");
-  });
-
-  div
-    .querySelectorAll("[bgcolor]")
-    .forEach((el) => el.removeAttribute("bgcolor"));
-  div
-    .querySelectorAll("font[color]")
-    .forEach((el) => el.removeAttribute("color"));
-
-  return div.innerHTML;
 }
 
 // Shared reactive mirror of <html data-theme> for JS-driven theme-aware components
@@ -756,12 +533,6 @@ if (typeof window !== "undefined") {
     attributeFilter: ["data-theme"],
   });
 }
-
-const MINUTE = 60;
-const HOUR = 60 * MINUTE;
-const DAY = 24 * HOUR;
-const MONTH = 30 * DAY;
-const YEAR = 365 * DAY;
 
 export function buildPercentageChange(
   value: number | null,
@@ -794,4 +565,17 @@ export function hasPermission() {
 export function splitPlacement(placement?: string) {
   const [side = "bottom", align = "center"] = (placement || "").split("-");
   return { side, align } as { side: any; align: any };
+}
+
+// Delete dialogs say it when a ticket links any of the articles.
+export function citedMessage(cited: number) {
+  return countLabel(
+    cited,
+    __(
+      "1 article is linked to a ticket. Archive it to keep the link, or delete it and remove it from the ticket."
+    ),
+    __(
+      "{0} articles are linked to tickets. Archive them to keep the links, or delete them and remove them from those tickets."
+    )
+  );
 }

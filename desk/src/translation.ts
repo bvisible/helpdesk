@@ -1,3 +1,4 @@
+// TODO: drop after #3846/#3847 merge; import from shared directly.
 //// Neoffice — upstream's translation.ts is a re-export of the shared catalogue; the two signals below sit on it.
 import { ref, watch } from "vue";
 import { __, translations } from "@helpdesk/shared/translation";

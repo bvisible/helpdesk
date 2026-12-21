@@ -1,9 +1,11 @@
 <template>
+  <!-- //// Neoffice — plain quotes instead of backticks: the .vue extractor only reads quoted msgids (this one reached fr.po only through the committed build); same msgid -->
+  <!-- //// Neoffice — plain quotes instead of backticks (see above); same msgid -->
+  <!-- 16 commented this whole block out; a comment cannot hold another one, so the markers sit above it. -->
   <!-- <div
     v-if="ticketsToNavigate.data?.length > 1"
     class="flex gap-1 rtl:flex-row-reverse"
   >
-    <!-- //// Neoffice — plain quotes instead of backticks: the .vue extractor only reads quoted msgids (this one reached fr.po only through the committed build); same msgid -->
     <Tooltip
       :text="
         getPreviousTicket()
@@ -22,7 +24,6 @@
         </template>
       </Button>
     </Tooltip>
-    <!-- //// Neoffice — plain quotes instead of backticks (see above); same msgid -->
     <Tooltip
       :text="
         getNextTicket()
@@ -45,7 +46,7 @@
 </template>
 
 <script setup lang="ts">
-import { useShortcut } from "@helpdesk/shared/shortcuts";
+import { useShortcut } from "@/composables/shortcuts";
 import {
   ticketsToNavigate,
   useTicketNavigation,

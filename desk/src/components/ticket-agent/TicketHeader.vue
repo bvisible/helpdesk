@@ -88,12 +88,10 @@ import { MultipleAvatar } from "@/components";
 import LayoutHeader from "@/components/LayoutHeader.vue";
 import TicketMergeModal from "@/components/ticket/TicketMergeModal.vue";
 import { showMergeModal } from "@/pages/ticket/modalStates";
-import {
-  createToast,
-  setupCustomizations,
-} from "@/composables/formCustomisation";
+import { setupCustomizations } from "@helpdesk/shared/formScripts";
 import { useNotifyTicketUpdate } from "@/composables/realtime";
 import { useShortcut } from "@helpdesk/shared/shortcuts";
+import { reloadTicketFeed } from "@/composables/useTicket";
 import { useView } from "@/composables/useView";
 import { useAuthStore } from "@/stores/auth";
 import { globalStore } from "@/stores/globalStore";
@@ -163,7 +161,10 @@ const statusDropdown = computed(() => {
     onClick: () => {
       notifyTicketUpdate("Status", o.label_agent);
       if (ticket.value.doc.status === o.label_agent) return;
-      ticket.value.setValue.submit({ status: o.label_agent });
+      ticket.value.setValue.submit(
+        { status: o.label_agent },
+        { onSuccess: () => reloadTicketFeed(ticket.value.name) }
+      );
     },
     icon: () =>
       h(IndicatorIcon, {
@@ -331,10 +332,8 @@ const customizationCtx = computed(() => ({
   doc: ticket?.value?.doc,
   call,
   router,
-  toast,
   $dialog: globalStore().$dialog,
   updateField,
-  createToast,
 }));
 
 // to manage the correct  customization context for actions, happens because of navigation between tickets using buttons

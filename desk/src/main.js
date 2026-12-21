@@ -19,7 +19,6 @@ import { createDialog } from "./components/dialogs";
 import "./index.css";
 import { router } from "./router";
 import { telemetryPlugin } from "@framework/ui";
-import { isCustomerPortal } from "@/utils";
 //// Neoffice — translationsReady added: the app mounts once the catalogue is there (see below).
 import { translationPlugin, translationsReady } from "./translation";
 import CircleAlert from "~icons/lucide/circle-alert";
@@ -43,9 +42,6 @@ setConfig("resourceFetcher", (options) =>
 );
 
 function showServerMessages(msgs) {
-  if (isCustomerPortal.value) {
-    return;
-  }
   msgs.forEach((msg) => {
     msg = JSON.parse(msg);
     // `alert` is frappe's own flag for throwaway desk chatter ("Document
@@ -84,7 +80,6 @@ const app = createApp(App);
 app.use(FrappeUI);
 app.use(spritePlugin);
 app.use(pinia);
-app.use(router);
 app.use(translationPlugin);
 app.use(telemetryPlugin, { app_name: "helpdesk" });
 
@@ -106,11 +101,14 @@ if (import.meta.env.DEV) {
     if (window.lang) document.documentElement.lang = window.lang;
     socket = initSocket();
     app.config.globalProperties.$socket = socket;
+    // The router decides the first page as it is installed, so it waits for the boot values.
+    app.use(router);
     //// Neoffice — mounted once the catalogue is there (bounded wait, translation.ts):
     //// the first screen used to render before it and keep its English.
     translationsReady.then(() => app.mount("#app"));
   });
 } else {
+  app.use(router);
   socket = initSocket();
   app.config.globalProperties.$socket = socket;
   //// Neoffice — mounted once the catalogue is there (bounded wait, translation.ts):

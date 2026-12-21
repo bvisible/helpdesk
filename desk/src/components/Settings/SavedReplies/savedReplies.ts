@@ -1,9 +1,12 @@
+import { getMeta } from "@/stores/meta";
+import { __ } from "@/translation";
+import type { FieldItem } from "@helpdesk/shared/tiptap";
 import { ref } from "vue";
 // //// Neoffice — import repositioned by the upstream merge (34afea6c1
 // //// "Merge upstream develop up to 2026-06-02"); needed for this file's
 // //// __() calls (79c105405 "feat(i18n): the TypeScript strings enter the
 // //// catalogue — 1311 / 1311").
-import { __ } from "@/translation";
+// 16 imports __ itself (first lines of this file), so our import line is gone.
 
 export const menuButtons = [
   [
@@ -101,3 +104,20 @@ export const userFields = [
 ];
 
 export const activeFilter = ref("Personal");
+
+const ticketMeta = getMeta("HD Ticket");
+
+/** The fields a saved reply can insert as `{{ field }}`. */
+export function getTemplateFields(): FieldItem[] {
+  return ticketMeta
+    .getFields()
+    .filter(
+      (f) =>
+        f.fieldtype !== "Tab Break" &&
+        f.fieldtype !== "Section Break" &&
+        Boolean(f.label)
+    )
+    .map((f) => ({ label: f.label, value: f.fieldname }))
+    .concat(userFields);
+}
+

@@ -5,12 +5,22 @@
 	"description": "Source-only helpers shared by the desk and the Studio portal",
 	"type": "module",
 	"exports": {
+		"./formScripts": "./src/formScripts.ts",
 		"./translation": "./src/translation.ts",
 		"./utils": "./src/utils.ts",
 		"./ticketCells": "./src/ticketCells.ts",
+		"./timezone": "./src/timezone.ts",
 		"./themeMenu": "./src/themeMenu.ts",
+		"./ticketStatus": "./src/ticketStatus.ts",
+		"./tiptap": "./src/tiptap.ts",
+		"./knowledgeBaseBanner": "./src/knowledgeBaseBanner.ts",
+		"./knowledgeBasePreview": "./src/knowledgeBasePreview.ts",
+		"./knowledgeBaseFooter": "./src/knowledgeBaseFooter.ts",
+		"./portalRoutes": "./src/portalRoutes.ts",
+		"./categoryIcons": "./src/categoryIcons.ts",
 		"./Icon.vue": "./src/Icon.vue",
-		"./CustomActions.vue": "./src/CustomActions.vue",
+		"./IconPicker.vue": "./src/IconPicker.vue",
+		"./CategoryIcon.vue": "./src/CategoryIcon.vue",
 		"./ViewIconField.vue": "./src/ViewIconField.vue",
 		"./filter": "./src/filter/index.ts",
 		"./shortcuts": "./src/shortcuts.ts",
@@ -18,12 +28,18 @@
 		"./ShortcutKey.vue": "./src/ShortcutKey.vue",
 		"./FilterIcon.vue": "./src/FilterIcon.vue",
 		"./ChangePasswordModal.vue": "./src/ChangePasswordModal.vue",
+		"./AvatarRow.vue": "./src/AvatarRow.vue",
+		"./ExportModal.vue": "./src/ExportModal.vue",
 		"./ListViewSkeleton.vue": "./src/ListViewSkeleton.vue",
-		"./SettingsBackButton.vue": "./src/SettingsBackButton.vue"
+		"./ArticleIcon.vue": "./src/ArticleIcon.vue",
+		"./OrganizationsIcon.vue": "./src/OrganizationsIcon.vue",
+		"./settings/*": "./src/settings/*"
 	},
 	"peerDependencies": {
+		"@tiptap/core": "*",
 		"@vueuse/core": "*",
 		"frappe-ui": "*",
+		"vuedraggable": "*",
 		"vue": "*"
 	}
 }

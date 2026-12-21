@@ -111,7 +111,7 @@
         :title="__('No team found')"
         :description="
           teamsSearchQuery.length
-            ? __('Change your search terms to find teams.')
+            ? __('Try a different search.')
             : __('Add one to get started.')
         "
       />

@@ -5,7 +5,9 @@
      //// broken/absent neoffice_theme never leaves an agent without navigation.
      //// The context nav is derived from upstream's own agentPortalSidebarOptions
      //// / customerPortalSidebarOptions, so upstream's links stay the source of
-     //// truth and a new upstream entry appears here for free. Recipe: ADR-015. -->
+     //// truth and a new upstream entry appears here for free. Recipe: ADR-015.
+     //// Frappe 16: this SPA serves agents only (customers have the Studio portal at
+     //// /help, which this chrome does not reach), so customerPortalSidebarOptions is gone. -->
 <template>
   <Sidebar v-if="failed" />
   <!-- //// Neoffice — no `search-kbd` override here on purpose. It used to say
@@ -34,7 +36,7 @@
 <script setup lang="ts">
 /**
  * Helpdesk flavor of the shared Neoffice chrome (NeoCockpit). Maps the
- * fixed agent/customer portal links into contextNav; the native Sidebar
+ * fixed agent portal links into contextNav; the native Sidebar
  * stays as an automatic fallback. Pinned/public ticket views keep working
  * through the native fallback (they drive list state, not routes).
  * Recipe: neoffice ADR-015.
@@ -50,24 +52,21 @@ import { openPalette } from "@/components/command-palette/useCommandPalette";
 //// gives it what the palette's field found (shellGroup.ts); the palette stays on its own keys and answers when the bar does not open.
 import { openSearchBar, whenShellBar } from "@/components/command-palette/shellBar";
 import { helpdeskGroup } from "@/components/command-palette/shellGroup";
-import { isPaletteAvailable } from "@/components/command-palette/useCommandPalette";
 import type { SearchItem } from "@/components/command-palette/paletteTypes";
 import { call } from "frappe-ui";
 //// Neoffice — the settings window, mounted here while the cockpit replaces Sidebar.vue (see the template)
 import SettingsModal from "@/components/Settings/SettingsModal.vue";
 import { showSettingsModal } from "@/components/Settings/settingsModal";
 
-import {
-  agentPortalSidebarOptions,
-  customerPortalSidebarOptions,
-} from "@/components/layouts/layoutSettings";
-import { isCustomerPortal } from "@/utils";
+import { agentPortalSidebarOptions } from "@/components/layouts/layoutSettings";
+import { useAuthStore } from "@/stores/auth";
 import { useRouter, useRoute } from "vue-router";
 import { ref, computed, onMounted } from "vue";
 import { __, translationsVersion } from "@/translation";
 
 const router = useRouter();
 const route = useRoute();
+const authStore = useAuthStore();
 const failed = ref(false);
 
 // A computed, like contextNav below and for the same reason: set once in setup, the
@@ -91,9 +90,7 @@ const ICONS: Record<string, string> = {
   Home: "lucide-home",
   Dashboard: "lucide-layout-dashboard",
   TicketsAgent: "lucide-ticket",
-  TicketsCustomer: "lucide-ticket",
   AgentKnowledgeBase: "lucide-book-open",
-  CustomerKnowledgeBase: "lucide-book-open",
   CustomerList: "lucide-building",
   ContactList: "lucide-contact",
   CallLogs: "lucide-phone",
@@ -113,12 +110,9 @@ const contextNav = computed(() => {
   // already translated is not a msgid, so __() gives it back unchanged.
   void translationsVersion.value;
   const currentName = route.name as string;
-  const links = isCustomerPortal.value
-    ? customerPortalSidebarOptions
-    : agentPortalSidebarOptions;
   return [
     {
-      items: links.map((item: { label: string; to: string }) => ({
+      items: agentPortalSidebarOptions.map((item: { label: string; to: string }) => ({
         label: __(item.label),
         icon: ICONS[item.to] || "lucide-circle",
         active:
@@ -137,8 +131,9 @@ function openSearch() {
 
 //// Neoffice — the group « In Helpdesk »: the tickets the server's search finds (what the palette's field showed), only in the agent
 //// portal, offered to the door as soon as it is on the page.
+//// Frappe 16 dropped isPaletteAvailable (the palette has no customer side any more): "agent portal" is read from the user's role.
 const group = helpdeskGroup({
-  available: () => isPaletteAvailable.value,
+  available: () => Boolean(authStore.isAgent),
   hits: async (query) =>
     (await call("helpdesk.api.search.search", { query, title_only: true }))?.results ?? ([] as SearchItem[]),
   //// Neoffice — « Go to ticket #N » only for a ticket that exists (the agent reads it: a refusal is no ticket).

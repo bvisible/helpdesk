@@ -94,7 +94,7 @@
           :title="__('No agent found')"
           :description="
             activeFilter.length
-              ? __('Change your search terms or filters')
+              ? __('Try a different search or filter.')
               : __('Add one to get started.')
           "
         />

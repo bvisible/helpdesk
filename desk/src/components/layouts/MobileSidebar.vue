@@ -38,10 +38,10 @@ import {
   TransitionRoot,
 } from "@headlessui/vue";
 import { computed, h, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { useRoute } from "vue-router";
 
 import { useAuthStore } from "@/stores/auth";
-import { isCustomerPortal } from "@/utils";
+import { CUSTOMER_PORTAL_ROOT } from "@/utils";
 import { useThemeMenuItem } from "@helpdesk/shared/themeMenu";
 
 import { mobileSidebarOpened as sidebarOpened } from "@/composables/mobile";
@@ -53,7 +53,6 @@ import AvailabilityDialog from "../AvailabilityDialog.vue";
 
 const { appsMenuOption } = useApps();
 const route = useRoute();
-const router = useRouter();
 const authStore = useAuthStore();
 
 const agentStatusStore = useAgentStatusStore();
@@ -100,25 +99,13 @@ function onSidebarClosed() {
 
 const themeMenuItem = useThemeMenuItem();
 
-const customerPortalDropdown = computed(() => [
-  themeMenuItem.value,
-  {
-    label: __("Log out"),
-    icon: "lucide-log-out",
-    onClick: () => authStore.logout(),
-  },
-]);
-
-const agentPortalDropdown = computed(() => [
+const profileSettings = computed(() => [
   appsMenuOption.value,
   ...(authStore.hasAgentRecord ? [availabilityMenuOption.value] : []),
   {
     label: __("Customer portal"),
     icon: "lucide-users",
-    onClick: () => {
-      const path = router.resolve({ name: "TicketsCustomer" });
-      window.open(path.href);
-    },
+    onClick: () => window.open(CUSTOMER_PORTAL_ROOT),
   },
   {
     icon: "lucide-life-buoy",
@@ -137,12 +124,6 @@ const agentPortalDropdown = computed(() => [
     onClick: () => authStore.logout(),
   },
 ]);
-
-const profileSettings = computed(() => {
-  return isCustomerPortal.value
-    ? customerPortalDropdown.value
-    : agentPortalDropdown.value;
-});
 
 watch(
   () => route.fullPath,

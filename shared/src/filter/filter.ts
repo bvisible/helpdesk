@@ -1,6 +1,8 @@
 import { __ } from "../translation";
 import { useDebounceFn } from "@vueuse/core";
 import { createResource } from "frappe-ui";
+import { parseFilters } from "@framework/ui/components/Filter/filters";
+import type { Filter as Condition } from "@framework/ui/components/Filter/types";
 import { computed, inject, Component, ComputedRef } from "vue";
 import LucideCalendar from "~icons/lucide/calendar";
 import LucideClock from "~icons/lucide/clock";
@@ -64,8 +66,7 @@ const typeRating = ["Rating"];
 // works. It matches substrings too: "VIP" also finds tickets tagged "VIP Customer"
 export const multiValueFields = ["_assign", "_user_tags"];
 
-// The host list provides `listViewData` ({ list, filterableFields } resources)
-// and `listViewActions.applyFilters`; on the desk that is ListViewBuilder.
+// Injected by the host list (ListViewBuilder on the desk).
 export function useFilter(): Filter {
   const listViewData = inject<any>("listViewData");
   const listViewActions = inject<any>("listViewActions");
@@ -155,6 +156,20 @@ export function normalizeFilters(raw: any): FilterCondition[] {
     if (Array.isArray(value)) return [fieldname, value[0], value[1]];
     return [fieldname, "=", value];
   });
+}
+
+// parseFilters drops fields it is not given; an unknown one is kept as Data.
+export function toConditions(
+  wire: FilterCondition[],
+  fields: any[] = []
+): Omit<Condition, "field">[] {
+  const known = new Set(fields.map((field) => field.fieldname));
+  const unknown = wire
+    .filter(([fieldname]) => !known.has(fieldname))
+    .map(([fieldname]) => ({ fieldname, fieldtype: "Data" }));
+  return parseFilters([...fields, ...unknown], wire).map(
+    ({ fieldname, operator, value }) => ({ fieldname, operator, value })
+  );
 }
 
 export function useLinkSearch(doctype: string, filters?: Record<string, any>) {
