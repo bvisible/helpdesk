@@ -4,8 +4,9 @@
 name: build-frontend
 
 on:
+  workflow_dispatch:
   push:
-    branches: [version-15]
+    branches: [version-16]
     paths:
       - 'desk/**'
       - 'package.json'
@@ -31,22 +32,18 @@ jobs:
           token: ${{ secrets.GITHUB_TOKEN }}
           ref: ${{ github.ref }}
 
-      # Upstream v1.31.0 links `@framework/ui` from `../../frappe/ui` (desk/package.json),
-      # i.e. the `ui/` package of the frappe app that sits NEXT TO this one in a bench,
-      # and that package reads `frappe/geo/country_info.json` (phone picker). On a bench
-      # that is apps/frappe; here it is a sparse clone of OUR frappe fork, in the parent
-      # of the workspace (actions/checkout cannot write outside the workspace).
-      - name: Frappe next to this app (ui/ and frappe/geo only)
+      # //// Neoffice — version-16: the interface is built against the frappe it runs on, OUR version-16, beside this checkout as in a
+      # //// bench: its `ui` package, and the two files of frappe that package reads (countries, flags).
+      - name: Frappe version-16 next to this app
         run: |
-          set -euo pipefail
-          git clone --depth 1 --filter=blob:none --sparse --branch version-15 \
+          git clone --depth 1 --filter=blob:none --sparse --branch version-16 \
             https://github.com/bvisible/frappe.git "$GITHUB_WORKSPACE/../frappe"
-          git -C "$GITHUB_WORKSPACE/../frappe" sparse-checkout set ui frappe/geo
-          ls "$GITHUB_WORKSPACE/../frappe/ui/package.json" "$GITHUB_WORKSPACE/../frappe/frappe/geo/country_info.json"
+          git -C "$GITHUB_WORKSPACE/../frappe" sparse-checkout set ui frappe/geo frappe/public/js/frappe/utils
+          test -f "$GITHUB_WORKSPACE/../frappe/ui/package.json"
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: yarn
           cache-dependency-path: yarn.lock
 
