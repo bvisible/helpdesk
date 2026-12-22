@@ -11,6 +11,15 @@ AGENT = "essais+ticket-agent@neoemail.ch"
 
 
 class TestAnAssignedTicketHasNoDueDateNobodyGave(FrappeTestCase):
+    def setUp(self):
+        # Frappe's ToDo is dated of today when nobody says a day; the theme takes that default off, and this test also
+        # runs on a site without the theme.
+        no_default = patch.object(frappe.get_meta("ToDo").get_field("date"), "default", None)
+        no_default.start()
+        self.addCleanup(frappe.local.new_doc_templates.pop, "ToDo", None)
+        self.addCleanup(no_default.stop)
+        frappe.local.new_doc_templates.pop("ToDo", None)
+
     def test_the_assignment_is_without_a_date(self):
         create_agent(AGENT)
         ticket = make_ticket()
