@@ -92,6 +92,8 @@ def create_ticket():
             "doctype": "HD Ticket",
             "name": d.name,
             "assign_to": ["Administrator"],
+            # //// Neoffice — no due date rather than the one Frappe invents (see HD Ticket.assign_agent)
+            "date": None,
         }
     )
 

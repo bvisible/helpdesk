@@ -537,7 +537,16 @@ class HDTicket(Document, CustomerEditController):
     def assign_agent(self, agent: str):
         # core assign_to notifies and emails the agent (self-assign suppressed);
         # its Notification Log row derives app="helpdesk" from the ticket
-        assign({"assign_to": [agent], "doctype": "HD Ticket", "name": self.name})
+        # //// Neoffice — `date`: nobody gave a due date, and Frappe invents today's, so the ticket showed as late among the
+        # //// agent's tasks the next morning (neoffice_theme `tasks`)
+        assign(
+            {
+                "assign_to": [agent],
+                "doctype": "HD Ticket",
+                "name": self.name,
+                "date": None,
+            }
+        )
 
     def add_tag(self, tag: str, color: str = "Gray"):
         """Tag this ticket, claiming the Tag master for helpdesk.
