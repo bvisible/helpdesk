@@ -9,6 +9,10 @@ on:
     branches: [version-16]
     paths:
       - 'desk/**'
+      # //// Neoffice — the help center (studio/), and what it shares with the desk
+      - 'studio/**'
+      - 'shared/**'
+      - '.github/workflows/build-frontend.yml'
       - 'package.json'
       - 'yarn.lock'
       - '!**/node_modules/**'
@@ -58,6 +62,27 @@ jobs:
           FORCE_REBUILD: '1'
         run: yarn build
 
+      # //// Neoffice — the help center (`/help`, studio/) is built too. Frappe 16 builds it on each instance (`bench build --app
+      # //// helpdesk`) into helpdesk/public/app_builds, which upstream ignores. No instance of ours builds this app: after the
+      # //// merge of 16.4.0 `/help` kept the page built from the sources of 16.3, and its lists failed ("This app's files are
+      # //// compiled by its build, not in the browser"). Same builder, run from the files alone: no site, no bench.
+      - name: The help center, by Frappe's own builder
+        env:
+          CYPRESS_INSTALL_BINARY: '0'
+        run: |
+          set -euo pipefail
+          frappe="$(cd "$GITHUB_WORKSPACE/../frappe" && pwd)"
+          git -C "$frappe" sparse-checkout add frappe studio
+          sudo apt-get install -y -qq libmariadb-dev pkg-config >/dev/null
+          pip install -q uv
+          uv venv -q --python 3.14 "$RUNNER_TEMP/frappe-env"
+          uv pip install -q --python "$RUNNER_TEMP/frappe-env/bin/python" -e "$frappe"
+          (cd "$frappe/studio/frontend" && yarn install --frozen-lockfile)
+          rm -rf helpdesk/public/app_builds
+          PYTHONPATH="$GITHUB_WORKSPACE" "$RUNNER_TEMP/frappe-env/bin/python" -c \
+            "from frappe.studio.build import build_standard_apps; build_standard_apps(['helpdesk'])"
+          test -s helpdesk/public/app_builds/helpdesk/.vite/manifest.json
+
       # The build takes minutes, and the branch does not stand still while it
       # runs: a human push, or the fork-markers bot pushing its own marker
       # commit, lands in the meantime. A bare `git push` then fails with
@@ -80,7 +105,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           branch="${GITHUB_REF_NAME}"
-          artifacts=(helpdesk/public/desk helpdesk/www/helpdesk/index.html)
+          artifacts=(helpdesk/public/desk helpdesk/www/helpdesk/index.html helpdesk/public/app_builds)
 
           # Park the build output outside the work tree, so `git reset --hard`
           # below cannot take it away.
@@ -104,7 +129,8 @@ jobs:
               fi
             done
 
-            git add "${artifacts[@]}"
+            # -f: app_builds stays ignored, as upstream has it, so what an instance built itself never shows as a change
+            git add -f "${artifacts[@]}"
             if git diff --cached --quiet; then
               echo "No artifact changes to commit"
               exit 0

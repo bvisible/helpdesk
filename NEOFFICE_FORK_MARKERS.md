@@ -127,6 +127,7 @@ Decisions taken in this merge:
 - `hd_ticket.py` (feedback mail): upstream's `in_reply_to` variable, our `sender` and `reply_to`. Contract below.
 - `patches.txt`: our `staff_read_the_protected_ticket_levels`, then upstream's `sanitize_welcome_ticket_description`.
 - `.gitignore`: our un-ignore of `helpdesk/public/desk` stays; upstream's `helpdesk/public/app_builds` is added.
+- `.github/workflows/build-frontend.yml` also builds the help center (`studio/`, served at `/help`) and commits `helpdesk/public/app_builds`: upstream leaves it to `bench build` on each instance, which ours never run for this app. The page carries Frappe's own renderer: after a merge of Frappe 16 that touches `studio/` or `ui/`, run the workflow once on `version-16`.
 - `main.pot`: merged entry by entry (`po_merge3.py`: 1 625 upstream, 542 ours only).
 
 ### Upstream merge of 2026-11-13 — `v15.1.0` (upstream `version-15`)
