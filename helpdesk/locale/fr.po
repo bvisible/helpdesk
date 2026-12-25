@@ -11488,3 +11488,15 @@ msgstr "{0} est masqué avec succès aux clients dans le formulaire de ticket."
 #, python-brace-format
 msgid "{0} pinned already. Unpin one to pin this."
 msgstr "Déjà {0} épinglé(s). Désépinglez-en un pour épingler celui-ci."
+
+#: desk/src/components/command-palette/paletteTypes.ts
+msgid "Recent tickets"
+msgstr "Tickets récents"
+
+#: desk/src/components/command-palette/paletteTypes.ts
+msgid "Ticket list"
+msgstr "Liste des tickets"
+
+#: desk/src/components/command-palette/savedReplyCommands.ts
+msgid "Saved Reply"
+msgstr "Réponse enregistrée"
