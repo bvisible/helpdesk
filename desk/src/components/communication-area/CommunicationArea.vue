@@ -205,14 +205,15 @@
                     @click="showNeoSuggestDialog = true"
                   >
                     <template #icon>
-                      <!-- Nora's own glyph, served by the nora app that answers -->
+                      <!-- //// Neoffice — Nora's own glyph, served by the nora app that answers. Bound, not a plain
+                           //// src: the build would look for the file in this repository and stop. -->
                       <img
-                        src="/assets/nora/images/nora-orb.svg"
+                        :src="'/assets/nora/images/nora-orb.svg'"
                         alt=""
                         class="size-3.5 dark:hidden"
                       />
                       <img
-                        src="/assets/nora/images/nora-orb-dark.svg"
+                        :src="'/assets/nora/images/nora-orb-dark.svg'"
                         alt=""
                         class="hidden size-3.5 dark:block"
                       />
