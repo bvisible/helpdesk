@@ -65,6 +65,7 @@ Decisions taken in this merge:
 | `helpdesk/hooks.py` | absent | `^get_website_user_home_page` | 2026-12-25: one method answers for the whole site, and it is neoffice_theme's (neoffice-maintenance#2122) |
 | `helpdesk/hooks.py` | absent | `"frappe\.core\.doctype\.communication\.email\.make"` | 2026-12-25: one override wins, and it is neoffice_theme's; to put back the day the whatsapp app is installed |
 | `desk/src/components/NeoCockpitHDSidebar.vue` | present | `route\.query\.email_oauth` | 2026-12-25: the return from a mail provider opens the mailboxes; upstream does it in the Sidebar.vue the cockpit replaces |
+| `helpdesk/api/suspended_email.py` | present | `emails = get_helpdesk_inboxes\(\) and frappe\.get_all` | 2026-12-25: without an inbox, "Mark as spam" deleted a portal ticket and held its message nowhere; to drop once upstream refuses it itself (`helpdesk/tests/test_spam_needs_an_inbox.py`) |
 
 ### Upstream merge of 2026-12-25 — `v15.3.1` (upstream `version-15`)
 

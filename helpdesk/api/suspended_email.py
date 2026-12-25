@@ -156,7 +156,10 @@ def mark_ticket_as_spam(ticket: str, block_sender: bool = False) -> list[str]:
         "sent_or_received": "Received",
         "email_account": ["in", get_helpdesk_inboxes()],
     }
-    emails = frappe.get_all(
+    # //// Neoffice — "get_helpdesk_inboxes() and": without an inbox, frappe reads the empty "in" above as "has no account" in
+    # //// get_all, but as "nothing" in set_value: a portal ticket was deleted and its message held nowhere. Refused below.
+    # //// To drop once upstream refuses it itself (helpdesk/tests/test_spam_needs_an_inbox.py).
+    emails = get_helpdesk_inboxes() and frappe.get_all(
         "Communication", received, pluck="name", order_by="creation desc"
     )
     if not emails:
