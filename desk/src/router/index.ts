@@ -55,6 +55,12 @@ const portalRoutes = [
       parent: "TicketsAgent",
     },
   },
+  //// Neoffice — the link the ticket e-mails carry (/helpdesk/my-tickets/<ticket>) is the customer's, and the site sends them to
+  //// /my-requests. An agent who follows it gets the same ticket here, not "Page not found".
+  {
+    path: "/my-tickets/:ticketId?",
+    redirect: (to) => `/tickets/${to.params.ticketId ?? ""}`,
+  },
   {
     path: "/suspended-emails",
     name: "SuspendedEmails",

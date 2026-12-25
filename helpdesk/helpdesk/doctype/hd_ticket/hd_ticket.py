@@ -50,7 +50,6 @@ from helpdesk.notifications import notify_ticket_reopened
 
 # //// Neoffice — automatic_sender added to this import, see after_insert (#1240)
 from helpdesk.utils import (
-    CUSTOMER_PORTAL_ROOT,
     automatic_sender,
     capture_customer_event,
     capture_event,
@@ -808,7 +807,9 @@ class HDTicket(Document, CustomerEditController):
     @property
     def portal_uri(self):
         root_uri = frappe.utils.get_url()
-        return f"{root_uri}{CUSTOMER_PORTAL_ROOT}/my-tickets/{self.name}"
+        # //// Neoffice — upstream links its own portal (/help/my-tickets); ours stays the address the site sends to
+        # //// /my-requests, the customer's one support page (see `website_redirects` in hooks.py).
+        return f"{root_uri}/helpdesk/my-tickets/{self.name}"
 
     @frappe.whitelist()
     def new_comment(self, content: str, attachments: list[str] = []):

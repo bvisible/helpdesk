@@ -18,3 +18,16 @@ class TestTheSitesOwnHooksStay(IntegrationTestCase):
         self.assertNotIn(EMAIL_MAKE, overrides)
         # the other overrides of this app are read by the same call, so an empty answer would prove nothing
         self.assertIn("frappe.desk.form.load.getdoctype", overrides)
+
+    def test_the_customers_ticket_link_is_the_sites_own_support_page(self) -> None:
+        """The e-mails name /helpdesk/my-tickets/<ticket>, which neoffice_theme sends to /my-requests, inside the site."""
+        ticket = frappe.new_doc("HD Ticket")
+        ticket.name = "0184"
+        self.assertTrue(ticket.portal_uri.endswith("/helpdesk/my-tickets/0184"))
+        sources = [
+            rule["source"]
+            for rule in frappe.get_hooks("website_redirects", app_name="helpdesk")
+        ]
+        self.assertEqual(
+            [s for s in sources if s.startswith("/helpdesk/my-tickets")], []
+        )

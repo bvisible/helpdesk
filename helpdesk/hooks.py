@@ -79,21 +79,9 @@ page_renderer = ["helpdesk.api.knowledge_base.ArticleMarkdownPage"]
 
 # The old customer portal's URLs keep working through these.
 website_redirects = [
-    {
-        "source": "/helpdesk/my-tickets/new",
-        "target": "/help/my-tickets/new",
-        "forward_query_parameters": True,
-    },
-    {
-        "source": "/helpdesk/my-tickets",
-        "target": "/help/my-tickets",
-        "forward_query_parameters": True,
-    },
-    {
-        "source": r"/helpdesk/my-tickets/(.*)",
-        "target": r"/help/my-tickets/\1",
-        "forward_query_parameters": True,
-    },
+    # //// Neoffice — upstream's three redirects of /helpdesk/my-tickets to its own portal (/help) are not here: a customer's one
+    # //// support page is /my-requests, inside the site, and neoffice_theme (helpdesk_portal.py) sends that address to it. A
+    # //// redirect is read before any page, so these took the customer to a second portal. Contract in NEOFFICE_FORK_MARKERS.md.
     # Ticket emails and the new ticket form lived here before they moved under my-tickets.
     {
         "source": r"/help/tickets/(.+)",
