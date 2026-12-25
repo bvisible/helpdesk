@@ -62,7 +62,7 @@ def redirect_customer_home():
 # //// becomes readable by an anonymous visitor of a developer_mode site — weigh
 # //// it against that before adding one. On production the developer_mode gate
 # //// below closes the door entirely (the flag is 0 across the fleet).
-@frappe.whitelist(methods=["POST"], allow_guest=True)  # nosemgrep
+@frappe.whitelist(methods=["POST"], allow_guest=True, rate_limit=None)  # nosemgrep
 def get_context_for_dev():
     """The helpdesk app's boot data, for the frontend dev server.
     Session user, agent, site, formats, timezone, CSRF token and installed apps.

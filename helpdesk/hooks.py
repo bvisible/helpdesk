@@ -26,10 +26,17 @@ get_site_info = "helpdesk.activation.get_site_info"
 
 after_install = "helpdesk.setup.install.after_install"
 before_uninstall = "helpdesk.setup.install.before_uninstall"
+before_app_uninstall = "helpdesk.integrations.whatsapp.setup.before_app_uninstall"
 after_migrate = [
     "helpdesk.search.build_index_in_background",
     "helpdesk.search.download_corpus",
+    "helpdesk.integrations.whatsapp.setup.setup_whatsapp",
 ]
+after_app_install = "helpdesk.integrations.whatsapp.setup.setup_whatsapp"
+# the whatsapp app has no role model; ticket conversations are gated here
+whatsapp_access_guard = ["helpdesk.integrations.whatsapp.permissions.validate_access"]
+# an account appending to HD Ticket only switches tickets on; Helpdesk files the messages itself
+whatsapp_managed_doctypes = ["HD Ticket"]
 
 # Full Text Search
 # ------------------
@@ -129,6 +136,10 @@ user_invitation = {
 
 studio_app_boot = {"helpdesk": "helpdesk.helpdesk.hooks.studio_app.get_boot"}
 update_website_context = "helpdesk.helpdesk.hooks.studio_app.update_website_context"
+# //// Neoffice — upstream v16.4.0's `get_website_user_home_page` (an agent lands on /helpdesk) is not registered. Frappe
+# //// asks ONE method, the last installed app's (website/utils.py, `home_page_method[-1]`): with this app installed after
+# //// neoffice_theme, the theme's answer was never read, and a customer without a desk was sent back to /login in a loop on
+# //// a site with no home page (neoffice-maintenance#2122). Our agents hold the desk. Contract in NEOFFICE_FORK_MARKERS.md.
 
 doc_events = {
     # //// Neoffice — the knowledge base and the wiki used to ignore each other
@@ -192,6 +203,32 @@ doc_events = {
     "Notification Log": {
         "before_insert": "helpdesk.extends.notification_log.before_insert",
     },
+    # only fires when the whatsapp app is installed
+    "WA Message": {
+        "before_insert": [
+            "helpdesk.integrations.whatsapp.incoming.before_insert",
+            "helpdesk.integrations.whatsapp.outgoing.before_insert",
+        ],
+        "validate": "helpdesk.integrations.whatsapp.outgoing.validate",
+        "on_submit": "helpdesk.integrations.whatsapp.outgoing.on_submit",
+        "before_submit": "helpdesk.integrations.whatsapp.incoming.before_submit",
+        "after_insert": "helpdesk.integrations.whatsapp.incoming.after_insert",
+    },
+    "WA Settings": {
+        "validate": "helpdesk.integrations.whatsapp.messages.validate_button_titles",
+    },
+    "WA Profile": {
+        "validate": "helpdesk.integrations.whatsapp.account.keep_tickets_off_profiles",
+    },
+    "WA Log": {
+        "after_insert": "helpdesk.integrations.whatsapp.incoming.after_status_log",
+    },
+    "HD Ticket": {
+        "on_trash": "helpdesk.integrations.whatsapp.incoming.delete_thread",
+    },
+    "Communication": {
+        "before_insert": "helpdesk.extends.communication.before_insert",
+    },
     "Comment": {
         "before_insert": "helpdesk.extends.comment.before_insert",
         "validate": "helpdesk.extends.comment.validate",
@@ -213,6 +250,7 @@ permission_query_conditions = {
     "HD Article Category": "helpdesk.helpdesk.doctype.hd_article_category.hd_article_category.permission_query",
     "HD Saved Reply": "helpdesk.helpdesk.doctype.hd_saved_reply.hd_saved_reply.permission_query",
     "HD Customer": "helpdesk.helpdesk.doctype.hd_customer.hd_customer.permission_query",
+    "WA Message": "helpdesk.integrations.whatsapp.permissions.permission_query",
 }
 
 
@@ -224,6 +262,7 @@ has_permission = {
     "HD Saved Reply": "helpdesk.helpdesk.doctype.hd_saved_reply.hd_saved_reply.has_permission",
     "HD Customer": "helpdesk.helpdesk.doctype.hd_customer.hd_customer.has_permission",
     "Comment": "helpdesk.extends.comment.has_permission",
+    "WA Message": "helpdesk.integrations.whatsapp.permissions.has_permission",
 }
 
 override_whitelisted_methods = {
@@ -235,6 +274,10 @@ override_whitelisted_methods = {
     "frappe.desk.form.load.getdoctype": "helpdesk.overrides.activity.getdoctype",
     "frappe.desk.form.load.get_docinfo": "helpdesk.overrides.activity.get_docinfo",
     "frappe.desk.form.load.get_communications": "helpdesk.overrides.activity.get_communications",
+    # //// Neoffice — upstream v16.4.0's override of `frappe.core.doctype.communication.email.make` is not registered: it only
+    # //// refuses an e-mail on a WhatsApp ticket, which needs the frappe/whatsapp app we do not install (`Communication`
+    # //// before_insert, above, refuses it too), and one override wins per method: it took the place of neoffice_theme's, which
+    # //// says why outgoing mail is switched off. To put back the day that app is installed. Contract in NEOFFICE_FORK_MARKERS.md.
 }
 
 # The article search index; frappe.clear_cache() would otherwise empty it until the next rebuild

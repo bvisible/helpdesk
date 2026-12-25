@@ -14,11 +14,9 @@
        //// (`v-model` + `:options` + the #body slot) rendered an empty bar. -->
   <Dialog v-model:open="show" size="2xl" bare>
     <template #default>
-      <!-- //// Neoffice — .neo-suggest-dialog: CommunicationArea closes the
-           editor on an outside click, and this dialog is teleported to
-           <body>. The class is what puts it in the `ignore` list of that
-           onClickOutside. -->
-      <div class="p-5 neo-suggest-dialog">
+      <!-- Teleported to <body>: the composer leaves a click in any [role="dialog"] alone
+           (IGNORED_SELECTORS of useComposerWindow.ts), so the draft stays open behind it. -->
+      <div class="p-5">
         <div class="flex items-center justify-between mb-4">
           <div class="text-xl font-semibold">
             {{ __("Suggested reply") }}
@@ -108,6 +106,7 @@ import {
   createResource,
 } from "frappe-ui";
 import { onMounted, ref, watch } from "vue";
+import { __ } from "@/translation";
 
 const props = defineProps({
   ticketId: {

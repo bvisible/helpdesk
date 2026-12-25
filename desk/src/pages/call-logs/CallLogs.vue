@@ -66,8 +66,9 @@ const options = computed(() => {
     showSelectBanner: true,
     emptyState: {
       //// Neoffice — i18n of the v1.31.0 merge: __() wrap or label/value split (upstream shows this string in English on every non-English site)
-      title: __("No Call Logs Found"),
+      title: __("No call logs found"),
       icon: PhoneIcon,
+      onCreate: newCallLog,
     },
     columnConfig: {
       caller: {

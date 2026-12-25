@@ -32,9 +32,10 @@ AGENT_FIELDS = [
 FOOTER_ROW_FIELDS = ["label", "url", "parent_label", "open_in_new_tab"]
 
 
-# //// Neoffice — the reason our CI asks of a public method.
-@frappe.whitelist(allow_guest=True)  # nosemgrep
-def get_config():  # permission-check: ok the brand and display settings a visitor's page needs, upstream's
+@frappe.whitelist(  # nosemgrep
+    allow_guest=True, methods=["GET", "POST"], rate_limit=None
+)
+def get_config():  # permission-check: ok the brand and display settings a visitor's page needs (//// Neoffice — our CI asks why)
     """Each caller gets only the settings its app reads: guests the knowledge base look,
     signed-in users the portal switches, agents the desk workflow"""
     res = frappe._dict(
@@ -91,5 +92,5 @@ def get_favicon() -> str:
     return (
         frappe.db.get_single_value("HD Settings", "favicon")
         or frappe.db.get_single_value("Website Settings", "favicon")
-        or ""
+        or ""  # //// Neoffice — see above
     )

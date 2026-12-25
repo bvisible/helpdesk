@@ -21,6 +21,51 @@ but nothing promises they will. `legacy` is the archived v0 line.
 | `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py` | present | `reply_to=sender_id` | 2026-12-11: the feedback mail leaves from the support mailbox the ticket came from; upstream sends with no sender and the customer's answer lands in an unpolled mailbox |
 | `desk/src/components/NeoCockpitHDSidebar.vue` | present | `openSearchBar\(openPalette\)` | 2026-12-20: the shell's search field opens the desk's answering bar first (group « In Helpdesk », `command-palette/shellGroup.ts`: the tickets the server's search finds and the palette's two rows under them) and the palette answers when the bar does not open; a merge that brings back `openPalette()` alone takes the bar away from the field. ⌘K is still the palette's. The PO carries one entry of ours, « In Helpdesk » (`fr.po`, `main.pot`). |
 
+### Upstream merge of 2026-12-25 on `version-16` — `v16.4.0` (upstream `version-16`)
+
+**Merged**: `upstream/version-16` at `251c77ee4` (tag `v16.4.0`), 159 commits on top of `937f42f45` (v16.3.0). 20
+conflicted files. `version-16-hotfix` is one commit ahead (`6fd9ed58c`, the token of upstream's own release workflow). Our
+`version-16` follows upstream's `version-16`; what only Frappe 16 has is decided here, the rest is carried from `version-15`.
+
+What upstream changed that matters to us:
+
+- **Breaking: `HD Ticket.via_customer_portal` (a check) is gone, `source` (« Email », « Portal ») replaces it** (`0a3225e7a`).
+  Patch `set_ticket_source` fills it and rewrites the saved views, SLA and assignment conditions. A `frappe.get_doc` that still
+  passes the old key is ignored without a word: the ticket is then an « Email » one, and its author gets an acknowledgement
+  and a feedback mail. Our other apps write both keys (neoffice_theme, webshop), or read whichever field exists.
+- The composer is a floating window (`components/communication-area/`): `CommunicationArea.vue`, `EmailEditor.vue` and
+  `CommentTextEditor.vue` of the parent folder are deleted.
+- Spam and suspended mail have a view of their own; a contact can be blocked from its page.
+- WhatsApp through the `frappe/whatsapp` app. **We do not install that app**: our WhatsApp goes through the hub. Without it the
+  code is inert (`is_whatsapp_installed()`), the build still compiles its screens from a pinned release of its source.
+- The command palette is drawn with frappe-ui's own (`HDCommandPalette.vue`), the getting-started checklist is removed, the
+  notices of the sidebar are a stack, and a Frappe Cloud trial has a card and a feedback form. The card needs
+  `is_cloud_settings_enabled()` and upstream's `Sidebar.vue`: neither exists on our sites.
+- Guest methods accept named HTTP methods only, and say so when they have no rate limit.
+
+Decisions taken in this merge:
+
+- **Nora's « Suggest a reply » is put back in the new composer** (next to « Saved replies »), with Nora's own glyph, served
+  by the nora app. The draft goes above the signature, and never over what the agent typed without asking. Contract below.
+- **Two hooks of upstream are not registered**, because Frappe keeps ONE method per hook, the last installed app's:
+  `get_website_user_home_page` (it hid neoffice_theme's, and a customer without a desk was sent to `/login` in a loop) and the
+  override of `frappe.core.doctype.communication.email.make` (it hid neoffice_theme's, which says why outgoing mail is switched
+  off; upstream's only guards a WhatsApp ticket). Contracts below, test `test_the_sites_own_hooks_stay.py`.
+- `NeoCockpitHDSidebar.vue`: `HDCommandPalette`, and what upstream's `Sidebar.vue` does on arrival from the sign-in page of a
+  mail provider (`?email_oauth` opens the settings on the mailboxes).
+- `AgentRoot.vue`: our switch-off of the getting-started checklist is gone, the checklist no longer exists.
+- `hd_ticket.py`: `customer_not_allowed_fields` is upstream's (`source`); our automatic-sender rule is one more reason of
+  upstream's `muted`. `api/dashboard.py`: the channel of a ticket is translated from the options of `source`.
+- `hooks/user_invitation.py`: upstream looks a contact up by the user's e-mail; our creation of the missing contact stays.
+- `overrides/test_email_account.py`: upstream's version, which covers what our copy covered.
+
+| Contract | Rule | Pattern | Why |
+| --- | --- | --- | --- |
+| `desk/src/components/communication-area/CommunicationArea.vue` | present | `<NeoSuggestReplyDialog` | 2026-12-25: Nora's « Suggest a reply » lives in upstream's composer; a rewrite of the composer takes it away without a conflict |
+| `helpdesk/hooks.py` | absent | `^get_website_user_home_page` | 2026-12-25: one method answers for the whole site, and it is neoffice_theme's (neoffice-maintenance#2122) |
+| `helpdesk/hooks.py` | absent | `"frappe\.core\.doctype\.communication\.email\.make"` | 2026-12-25: one override wins, and it is neoffice_theme's; to put back the day the whatsapp app is installed |
+| `desk/src/components/NeoCockpitHDSidebar.vue` | present | `route\.query\.email_oauth` | 2026-12-25: the return from a mail provider opens the mailboxes; upstream does it in the Sidebar.vue the cockpit replaces |
+
 ### Upstream merge of 2026-12-11 — `v15.3.0` (upstream `version-15`)
 
 **Merged**: `upstream/version-15` at `c7ea71d7e` (tag `v15.3.0`), 79 commits on top of `v15.1.0`. 15 conflicted

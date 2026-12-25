@@ -11319,3 +11319,2468 @@ msgstr "{0} résultats"
 #: desk/src/components/NeoCockpitHDSidebar.vue:145
 msgid "In Helpdesk"
 msgstr "Dans Helpdesk"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:224
+#, python-brace-format
+msgid "\"{0}\" was skipped — the file is empty."
+msgstr "« {0} » a été ignoré : le fichier est vide."
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:484
+#, python-brace-format
+msgid "#{0} via Email"
+msgstr "#{0} par e-mail"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:219
+#, python-brace-format
+msgid "#{0} will be closed, and the customer will get an email saying so. You can't undo this."
+msgstr "Le ticket #{0} sera fermé et le client recevra un e-mail pour le signaler. Cette action est irréversible."
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:578
+msgid "+ Add"
+msgstr "+ Ajouter"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:643
+msgid "1 archived article is linked to a ticket. Deleting it removes it from the ticket."
+msgstr "1 article archivé est lié à un ticket. Le supprimer le retire du ticket."
+
+#: desk/src/utils.ts:569
+msgid "1 article is linked to a ticket. Archive it to keep the link, or delete it and remove it from the ticket."
+msgstr "1 article est lié à un ticket. Archivez-le pour conserver le lien, ou supprimez-le et retirez-le du ticket."
+
+#: desk/src/pages/setup/SetupTeamStep.vue:61
+msgid "1 invite could not be sent"
+msgstr "1 invitation n'a pas pu être envoyée"
+
+#: shared/src/utils.ts:501
+msgid "1 min read"
+msgstr "1 min de lecture"
+
+#: studio/helpdesk/studio_page/article/article.ts:31
+msgid "1 minute to read"
+msgstr "1 minute de lecture"
+
+#: desk/src/pages/knowledge-base/Article.vue:422
+msgid "1 view"
+msgstr "1 vue"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:378
+msgid "2 minutes ago"
+msgstr "il y a 2 minutes"
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:39
+msgid "A category cannot be its own parent"
+msgstr "Une catégorie ne peut pas être sa propre catégorie parente"
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:55
+msgid "A category with subcategories cannot have a parent"
+msgstr "Une catégorie qui a des sous-catégories ne peut pas avoir de parent"
+
+#: shared/src/settings/KnowledgeBaseForm.vue:89
+msgid "A footer will appear at the bottom of every knowledge base page."
+msgstr "Un pied de page apparaîtra en bas de chaque page de la base de connaissances."
+
+#: shared/src/formScripts.ts:98
+msgid "A form script on this page failed to run"
+msgstr "Un script de formulaire de cette page n'a pas pu s'exécuter"
+
+#: desk/src/components/knowledge-base/ArticleWeightModal.vue:14
+msgid "A higher weight lists first in its category. Leave 0 to keep the usual order, newest first."
+msgstr "Un poids plus élevé apparaît en premier dans sa catégorie. Laissez 0 pour garder l'ordre habituel, du plus récent au plus ancien."
+
+#: helpdesk/integrations/whatsapp/messages.py:66
+msgid "A new ticket #{{ new_ticket }} has been created. We will reply to you shortly."
+msgstr "Un nouveau ticket #{{ new_ticket }} a été créé. Nous vous répondrons sous peu."
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:63
+msgid "A subcategory cannot be pinned"
+msgstr "Une sous-catégorie ne peut pas être épinglée"
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:49
+msgid "A subcategory cannot have subcategories"
+msgstr "Une sous-catégorie ne peut pas avoir de sous-catégories"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:73
+msgid "A tap creates a new ticket."
+msgstr "Un appui crée un nouveau ticket."
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:80
+msgid "A tap creates no ticket."
+msgstr "Un appui ne crée aucun ticket."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:368
+#, python-brace-format
+msgid "Access updated for every article in {0}."
+msgstr "Accès mis à jour pour tous les articles de {0}."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:438
+msgid "Access updated for the selected articles."
+msgstr "Accès mis à jour pour les articles sélectionnés."
+
+#: desk/src/pages/knowledge-base/Article.vue:520
+msgid "Access updated."
+msgstr "Accès mis à jour."
+
+#: desk/src/pages/setup/SetupPreview.vue:510
+msgid "Account and login"
+msgstr "Compte et connexion"
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:84
+msgid "Add a caption..."
+msgstr "Ajouter une légende..."
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:128
+msgid "Add a short description"
+msgstr "Ajouter une courte description"
+
+#: shared/src/settings/pinnedListText.ts:25
+msgid "Add article"
+msgstr "Ajouter un article"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:144
+msgid "Add as a subcategory"
+msgstr "Ajouter comme sous-catégorie"
+
+#: shared/src/settings/FooterLinkDialog.vue:60
+#, python-brace-format
+msgid "Add link to {0}"
+msgstr "Ajouter un lien vers {0}"
+
+#: shared/src/settings/KnowledgeBaseForm.vue:78
+msgid "Add links to your website, docs or social pages. They will appear at the top right of every knowledge base page."
+msgstr "Ajoutez des liens vers votre site, votre documentation ou vos pages sociales. Ils apparaîtront en haut à droite de chaque page de la base de connaissances."
+
+#: studio/helpdesk/stores/settings/index.ts:105
+msgid "Agent portal"
+msgstr "Portail agent"
+
+#. Label of the allow_customer_managers_to_invite (Check) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:693
+msgid "Allow customer managers to invite members"
+msgstr "Autoriser les responsables client à inviter des membres"
+
+#. Label of the allow_customer_managers_to_manage_organization (Check) field in
+#. DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:700
+msgid "Allow customer managers to manage their organization"
+msgstr "Autoriser les responsables client à gérer leur organisation"
+
+#. Label of the allow_anonymous_article_voting (Check) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:287
+#: shared/src/settings/KnowledgeBaseForm.vue:205
+msgid "Allow guests to vote on articles"
+msgstr "Autoriser les visiteurs à voter sur les articles"
+
+#: shared/src/settings/PortalPermissionsForm.vue:143
+msgid "Allow member invites"
+msgstr "Autoriser les invitations de membres"
+
+#: shared/src/settings/PortalPermissionsForm.vue:135
+msgid "Allow organization management"
+msgstr "Autoriser la gestion de l'organisation"
+
+#: shared/src/settings/PortalPermissionsForm.vue:120
+msgid "Allow signup"
+msgstr "Autoriser l'inscription"
+
+#: shared/src/settings/PortalPermissionsForm.vue:121
+msgid "Anyone can create a portal account. When off, system managers register new users."
+msgstr "Toute personne peut créer un compte sur le portail. Désactivé, seuls les administrateurs système enregistrent les nouveaux utilisateurs."
+
+#: shared/src/settings/KnowledgeBaseForm.vue:199
+msgid "Anyone will be able to read articles without logging in."
+msgstr "Tout le monde pourra lire les articles sans se connecter."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:338
+msgid "Anyone, including visitors who aren't logged in, can read the articles in this category."
+msgstr "Tout le monde, y compris les visiteurs non connectés, peut lire les articles de cette catégorie."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:386
+msgid "Anyone, including visitors who aren't logged in, can read the selected articles."
+msgstr "Tout le monde, y compris les visiteurs non connectés, peut lire les articles sélectionnés."
+
+#: desk/src/pages/knowledge-base/Article.vue:509
+msgid "Anyone, including visitors who aren't logged in, can read this article."
+msgstr "Tout le monde, y compris les visiteurs non connectés, peut lire cet article."
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:58
+msgid "Anything else? (optional)"
+msgstr "Autre chose ? (facultatif)"
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:158
+msgid "Anything we could improve? (optional)"
+msgstr "Qu'est-ce qu'on pourrait améliorer ? (facultatif)"
+
+#. Description of the 'Banner image' (Attach Image) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:297
+msgid "Appears behind the search bar on the knowledge base home page."
+msgstr "Apparaît derrière la barre de recherche sur la page d'accueil de la base de connaissances."
+
+#. Label of the apply_to_knowledge_base (Check) field in DocType 'HD Form
+#. Script'
+#: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:81
+msgid "Apply to knowledge base"
+msgstr "Appliquer à la base de connaissances"
+
+#: desk/src/pages/knowledge-base/Article.vue:735
+msgid "Archive article"
+msgstr "Archiver l'article"
+
+#: desk/src/pages/knowledge-base/Article.vue:694
+msgid "Archive it to keep the link, or delete it and remove it from those tickets."
+msgstr "Archivez-le pour conserver le lien, ou supprimez-le et retirez-le de ces tickets."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:597
+msgid "Archive linked"
+msgstr "Archiver les liés"
+
+#: shared/src/settings/PinnedListDialog.vue:328
+msgid "Are you sure you want to close? Unsaved changes will be lost."
+msgstr "Voulez-vous vraiment fermer ? Les modifications non enregistrées seront perdues."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:635
+#, python-brace-format
+msgid "Are you sure you want to delete these {0} articles?"
+msgstr "Voulez-vous vraiment supprimer ces {0} articles ?"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:634
+msgid "Are you sure you want to delete this article?"
+msgstr "Voulez-vous vraiment supprimer cet article ?"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:8
+msgid "Article actions"
+msgstr "Actions sur l'article"
+
+#: desk/src/pages/knowledge-base/Article.vue:762
+msgid "Article archived."
+msgstr "Article archivé."
+
+#: desk/src/pages/knowledge-base/Article.vue:846
+msgid "Article link copied to clipboard."
+msgstr "Lien de l'article copié dans le presse-papiers."
+
+#: desk/src/pages/knowledge-base/Article.vue:890
+msgid "Article pinned to the home page."
+msgstr "Article épinglé à la page d'accueil."
+
+#: desk/src/pages/knowledge-base/Article.vue:520
+msgid "Article published."
+msgstr "Article publié."
+
+#: desk/src/pages/knowledge-base/Article.vue:575
+msgid "Article restored as a draft."
+msgstr "Article restauré en brouillon."
+
+#: desk/src/pages/knowledge-base/Article.vue:886
+msgid "Article unpinned from the home page."
+msgstr "Article retiré de la page d'accueil."
+
+#: desk/src/pages/knowledge-base/Article.vue:500
+msgid "Article unpublished."
+msgstr "Article dépublié."
+
+#: desk/src/components/knowledge-base/MergeCategoryModal.vue:65
+msgid "Articles in this category are visible to agents only. Merged articles will have the same visibility."
+msgstr "Les articles de cette catégorie ne sont visibles que par les agents. Les articles fusionnés auront la même visibilité."
+
+#: desk/src/components/knowledge-base/MoveToCategoryModal.vue:39
+msgid "Articles in this category are visible to agents only. Moved articles will have the same visibility."
+msgstr "Les articles de cette catégorie ne sont visibles que par les agents. Les articles déplacés auront la même visibilité."
+
+#: desk/src/components/knowledge-base/MergeCategoryModal.vue:62
+msgid "Articles in this category are visible to customers only. Merged public articles will have the same visibility."
+msgstr "Les articles de cette catégorie ne sont visibles que par les clients. Les articles publics fusionnés auront la même visibilité."
+
+#: desk/src/components/knowledge-base/MoveToCategoryModal.vue:36
+msgid "Articles in this category are visible to customers only. Moved public articles will have the same visibility."
+msgstr "Les articles de cette catégorie ne sont visibles que par les clients. Les articles publics déplacés auront la même visibilité."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:332
+msgid "Articles in this category have different access. Choosing one applies it to every article."
+msgstr "Les articles de cette catégorie ont des accès différents. En en choisissant un, il s'applique à chaque article."
+
+#. Description of the 'Weight' (Int) field in DocType 'HD Article'
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.json:112
+msgid "Articles with a higher weight are listed first in their category."
+msgstr "Les articles au poids plus élevé apparaissent en premier dans leur catégorie."
+
+#: studio/helpdesk/composables/useTicketDetails.ts:86
+msgid "Assigned to agent"
+msgstr "Assigné à un agent"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:34
+msgid "At least 8 characters. Mixing in numbers and symbols makes it stronger."
+msgstr "Au moins 8 caractères. Mélanger chiffres et symboles le rend plus robuste."
+
+#: helpdesk/integrations/whatsapp/outgoing.py:108
+msgid "Attach a file uploaded to this ticket"
+msgstr "Joindre un fichier téléversé sur ce ticket"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/api.py:47
+msgid "Attachments must be files uploaded with the ticket"
+msgstr "Les pièces jointes doivent être des fichiers téléversés avec le ticket"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:766
+msgid "Attachments over 10 MB fail to upload"
+msgstr "Les pièces jointes de plus de 10 Mo ne se téléversent pas"
+
+#. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:309
+#: shared/src/settings/BannerPicker.vue:155
+msgid "Aurora Dusk"
+msgstr "Aurore crépusculaire"
+
+#. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:309
+#: shared/src/settings/BannerPicker.vue:154
+msgid "Aurora Mint"
+msgstr "Aurore menthe"
+
+#. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:309
+#: shared/src/settings/BannerPicker.vue:153
+msgid "Aurora Mist"
+msgstr "Aurore brume"
+
+#: desk/src/components/Settings/WhatsApp/WhatsApp.vue:43
+msgid "Automated messages"
+msgstr "Messages automatiques"
+
+#: studio/helpdesk/composables/useTicketDetails.ts:89
+#: studio/helpdesk/composables/useTicketDetails.ts:93
+msgid "Awaiting assignment"
+msgstr "En attente d'assignation"
+
+#: desk/src/components/AvailabilityPanel.vue:235
+#, python-brace-format
+msgid "Back to {0} {1}."
+msgstr "Retour à {0} {1}."
+
+#. Description of the 'Banner preset' (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:305
+msgid "Background used when no banner image is set."
+msgstr "Fond utilisé lorsqu'aucune image de bannière n'est définie."
+
+#. Label of the banner_image (Attach Image) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:300
+msgid "Banner image"
+msgstr "Image de la bannière"
+
+#. Label of the banner_preset (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:308
+msgid "Banner preset"
+msgstr "Préréglage de la bannière"
+
+#. Label of the banner_subtitle (Small Text) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:319
+msgid "Banner subtitle"
+msgstr "Sous-titre de la bannière"
+
+#. Label of the banner_title (Data) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:314
+msgid "Banner title"
+msgstr "Titre de la bannière"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue:255
+msgid "Browse articles"
+msgstr "Parcourir les articles"
+
+#: desk/src/pages/ticket/Tickets.vue:171
+msgid "Bulk reply is unavailable for tickets raised via WhatsApp."
+msgstr "La réponse groupée n'est pas disponible pour les tickets ouverts via WhatsApp."
+
+#: helpdesk/api/ticket.py:33
+#, python-brace-format
+msgid "Bulk reply is unavailable for tickets raised via WhatsApp: {0}"
+msgstr "La réponse groupée n'est pas disponible pour les tickets ouverts via WhatsApp : {0}"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:79
+msgid "Button: no"
+msgstr "Bouton : non"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:72
+msgid "Button: yes"
+msgstr "Bouton : oui"
+
+#: studio/helpdesk/components/knowledge_base/PortalCategoryByline.vue:38
+#, python-brace-format
+msgid "By {0} and 1 other"
+msgstr "Par {0} et 1 autre"
+
+#: studio/helpdesk/components/knowledge_base/PortalCategoryByline.vue:39
+#, python-brace-format
+msgid "By {0} and {1} others"
+msgstr "Par {0} et {1} autres"
+
+#: studio/helpdesk/stores/settings/organization.ts:71
+msgid "Can raise tickets and see their own tickets."
+msgstr "Peut ouvrir des tickets et voir ses propres tickets."
+
+#: studio/helpdesk/stores/settings/organization.ts:70
+msgid "Can see tickets raised by everyone in the organization."
+msgstr "Peut voir les tickets ouverts par tous les membres de l'organisation."
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:710
+msgid "Can't export reports to CSV"
+msgstr "Impossible d'exporter les rapports en CSV"
+
+#: desk/src/pages/setup/preview.ts:6
+msgid "Can't reset my password"
+msgstr "Impossible de réinitialiser mon mot de passe"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:833
+msgid "Category deleted successfully. 1 article was archived."
+msgstr "Catégorie supprimée avec succès. 1 article a été archivé."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:834
+#, python-brace-format
+msgid "Category deleted successfully. {0} articles were archived."
+msgstr "Catégorie supprimée avec succès. {0} articles ont été archivés."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:261
+msgid "Category link copied to clipboard."
+msgstr "Lien de la catégorie copié dans le presse-papiers."
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:112
+msgid "Category name"
+msgstr "Nom de la catégorie"
+
+#: helpdesk/api/knowledge_base.py:346
+msgid "Category not found"
+msgstr "Catégorie introuvable"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:426
+msgid "Change access for 1 article"
+msgstr "Modifier l'accès de 1 article"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:427
+#, python-brace-format
+msgid "Change access for {0} articles"
+msgstr "Modifier l'accès de {0} articles"
+
+#: desk/src/pages/knowledge-base/Article.vue:267
+msgid "Change article access"
+msgstr "Modifier l'accès à l'article"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:303
+msgid "Change category access"
+msgstr "Modifier l'accès à la catégorie"
+
+#: shared/src/settings/PortalPermissionsForm.vue:136
+msgid "Change member roles, remove members and change the organization's logo."
+msgstr "Modifier les rôles des membres, retirer des membres et changer le logo de l'organisation."
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue:291
+msgid "Change role"
+msgstr "Changer le rôle"
+
+#: shared/src/settings/BannerPicker.vue:6
+msgid "Choose a color, pattern or image to show behind the search bar to customize your knowledge base home page. For custom images recommended image size is minimum 1440x240 px in PNG or JPG."
+msgstr "Choisissez une couleur, un motif ou une image à afficher derrière la barre de recherche pour personnaliser la page d'accueil de votre base de connaissances. Pour une image personnalisée, la taille recommandée est d'au moins 1440x240 px en PNG ou JPG."
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:28
+msgid "Choose a parent category"
+msgstr "Choisir une catégorie parente"
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:59
+msgid "Choose an image file"
+msgstr "Choisir un fichier image"
+
+#: helpdesk/api/knowledge_base.py:257
+msgid "Choose an image to upload"
+msgstr "Choisir une image à téléverser"
+
+#: desk/src/components/AvailabilityPanel.vue:50
+msgid "Clear after"
+msgstr "Effacer après"
+
+#: desk/src/components/command-palette/availabilityCommands.ts:55
+#: desk/src/components/command-palette/availabilityCommands.ts:70
+#: desk/src/components/command-palette/availabilityCommands.ts:77
+msgid "Clear status after"
+msgstr "Effacer le statut après"
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:194
+#: studio/helpdesk/studio_page/ticket/ticket.ts:197
+msgid "Close ticket"
+msgstr "Fermer le ticket"
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:156
+#, python-brace-format
+msgid "Closed by {0}"
+msgstr "Fermé par {0}"
+
+#. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:453
+msgid "Closed Ticket"
+msgstr "Ticket fermé"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:61
+msgid "Closed ticket prompt"
+msgstr "Invite pour ticket fermé"
+
+#: shared/src/settings/FooterColumns.vue:25
+#: shared/src/settings/FooterLinkDialog.vue:10
+msgid "Column title"
+msgstr "Titre de la colonne"
+
+#: desk/src/components/communication-area/useComposerSend.ts:133
+msgid "Commenting"
+msgstr "Commentaire"
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:56
+msgid "Company or team name"
+msgstr "Nom de l'entreprise ou de l'équipe"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:52
+msgid "Connected for receiving only"
+msgstr "Connecté en réception seule"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:233
+msgid "Convert to category"
+msgstr "Convertir en catégorie"
+
+#. Description of the 'Visitor ID' (Data) field in DocType 'HD Article
+#. Feedback'
+#: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json:37
+msgid "Cookie that tells one signed-out reader from another"
+msgstr "Cookie qui distingue un lecteur déconnecté d'un autre"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:114
+msgid "Copied as Markdown"
+msgstr "Copié en Markdown"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:148
+msgid "Copy as Markdown"
+msgstr "Copier en Markdown"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:106
+msgid "Copy fix prompt"
+msgstr "Copier l'invite de correction"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:26
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:157
+msgid "Copy for LLM"
+msgstr "Copier pour un LLM"
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:204
+msgid "Could not close this ticket"
+msgstr "Impossible de fermer ce ticket"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:110
+msgid "Could not copy the article"
+msgstr "Impossible de copier l'article"
+
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:464
+msgid "Could not create the ticket"
+msgstr "Impossible de créer le ticket"
+
+#: studio/helpdesk/stores/views.ts:285
+msgid "Could not create the view"
+msgstr "Impossible de créer la vue"
+
+#: studio/helpdesk/stores/views.ts:211
+msgid "Could not delete the view"
+msgstr "Impossible de supprimer la vue"
+
+#: desk/src/pages/setup/setup.ts:237
+msgid "Could not finish setup. Please try again."
+msgstr "Impossible de terminer la configuration. Veuillez réessayer."
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:186
+msgid "Could not insert the saved reply"
+msgstr "Impossible d'insérer la réponse enregistrée"
+
+#: studio/helpdesk/stores/settings/organization.ts:152
+#, python-brace-format
+msgid "Could not invite {0}. Their account is disabled."
+msgstr "Impossible d'inviter {0}. Son compte est désactivé."
+
+#: studio/helpdesk/stores/settings/organization.ts:150
+#, python-brace-format
+msgid "Could not invite {0}. They may already be a member or have a pending invite."
+msgstr "Impossible d'inviter {0}. Cette personne est peut-être déjà membre ou a une invitation en attente."
+
+#: desk/src/pages/setup/SetupTeamStep.vue:64
+#, python-brace-format
+msgid "Could not invite {0}: user is disabled."
+msgstr "Impossible d'inviter {0} : l'utilisateur est désactivé."
+
+#: studio/helpdesk/components/knowledge_base/PortalInfiniteScroll.vue:12
+msgid "Could not load more articles"
+msgstr "Impossible de charger d'autres articles"
+
+#: studio/helpdesk/stores/settings/core.ts:37
+msgid "Could not load settings"
+msgstr "Impossible de charger les paramètres"
+
+#: studio/helpdesk/components/ticket/ApiOptionsField.vue:14
+msgid "Could not load the options"
+msgstr "Impossible de charger les options"
+
+#: desk/src/components/whatsapp/WhatsAppConversation.vue:33
+msgid "Could not load the WhatsApp conversation"
+msgstr "Impossible de charger la conversation WhatsApp"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppThread.vue:17
+msgid "Could not load this conversation."
+msgstr "Impossible de charger cette conversation."
+
+#: studio/helpdesk/stores/settings/organization.ts:93
+msgid "Could not open organization"
+msgstr "Impossible d'ouvrir l'organisation"
+
+#: shared/src/settings/knowledgeBaseDraft.ts:380
+msgid "Could not open the preview"
+msgstr "Impossible d'ouvrir l'aperçu"
+
+#: studio/helpdesk/stores/views.ts:285
+msgid "Could not rename the view"
+msgstr "Impossible de renommer la vue"
+
+#: studio/helpdesk/composables/useTicketFeedback.ts:60
+msgid "Could not save the feedback"
+msgstr "Impossible d'enregistrer votre avis"
+
+#: desk/src/pages/setup/Setup.vue:40
+msgid "Could not save your choice. Please try again."
+msgstr "Impossible d'enregistrer votre choix. Veuillez réessayer."
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:61
+msgid "Could not save your company"
+msgstr "Impossible d'enregistrer votre entreprise"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:40
+msgid "Could not save your password"
+msgstr "Impossible d'enregistrer votre mot de passe"
+
+#: studio/helpdesk/components/knowledge_base/articleFeedback.ts:21
+msgid "Could not submit feedback"
+msgstr "Impossible d'envoyer votre avis"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:436
+msgid "Could not update access"
+msgstr "Impossible de mettre à jour l'accès"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:437
+msgid "Could not update access for some articles."
+msgstr "Impossible de mettre à jour l'accès de certains articles."
+
+#: shared/src/settings/knowledgeBaseDraft.ts:293
+msgid "Could not update the pinned categories"
+msgstr "Impossible de mettre à jour les catégories épinglées"
+
+#: studio/helpdesk/stores/views.ts:200
+msgid "Could not update the view"
+msgstr "Impossible de mettre à jour la vue"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:708
+msgid "Could not update the weight"
+msgstr "Impossible de mettre à jour le poids"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:709
+msgid "Could not update the weight for some articles."
+msgstr "Impossible de mettre à jour le poids de certains articles."
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:57
+msgid "Could not update this ticket"
+msgstr "Impossible de mettre à jour ce ticket"
+
+#: shared/src/AvatarRow.vue:170
+msgid "Could not upload the image"
+msgstr "Impossible de téléverser l'image"
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:60
+msgid "Could not upload the logo"
+msgstr "Impossible de téléverser le logo"
+
+#: desk/src/components/ListViewBuilder.vue:119
+msgid "Couldn't load the groups"
+msgstr "Impossible de charger les groupes"
+
+#: desk/src/components/EmptyState.vue:118
+msgid "Create a new one using the Create button."
+msgstr "Créez-en un nouveau avec le bouton Créer."
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:300
+msgid "Create category"
+msgstr "Créer la catégorie"
+
+#: helpdesk/integrations/whatsapp/messages.py:60
+msgid "Create new ticket"
+msgstr "Créer un nouveau ticket"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:300
+msgid "Create subcategory"
+msgstr "Créer la sous-catégorie"
+
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:64
+msgid "Create ticket"
+msgstr "Créer le ticket"
+
+#: desk/src/components/Settings/WhatsApp/WhatsAppTicketToggle.vue:5
+msgid "Create tickets"
+msgstr "Créer des tickets"
+
+#: shared/src/settings/BannerPicker.vue:54
+#: shared/src/settings/BannerPicker.vue:58
+msgid "Custom image"
+msgstr "Image personnalisée"
+
+#. Label of the customer_managers_section (Section Break) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:687
+msgid "Customer Managers"
+msgstr "Responsables client"
+
+#: shared/src/settings/PortalPermissionsForm.vue:130
+msgid "Customer managers"
+msgstr "Responsables client"
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:9
+msgid "Customers see this name and logo on your help portal and in every reply."
+msgstr "Vos clients voient ce nom et ce logo sur votre portail d'aide et dans chaque réponse."
+
+#. Description of the 'Use knowledge base as customer home' (Check) field in
+#. DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:277
+#: shared/src/settings/PortalPermissionsForm.vue:96
+msgid "Customers will land on the knowledge base when they log in, instead of their tickets."
+msgstr "Les clients arriveront sur la base de connaissances à la connexion, au lieu de leurs tickets."
+
+#: desk/src/pages/knowledge-base/Article.vue:674
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:582
+msgid "Delete archived article"
+msgstr "Supprimer l'article archivé"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:583
+msgid "Delete archived articles"
+msgstr "Supprimer les articles archivés"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:654
+msgid "Delete article"
+msgstr "Supprimer l'article"
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:35
+msgid "Delete articles, archive linked"
+msgstr "Supprimer les articles, archiver les liés"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:659
+msgid "Delete categories"
+msgstr "Supprimer les catégories"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:658
+msgid "Delete categories and articles"
+msgstr "Supprimer les catégories et les articles"
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:99
+msgid "Delete everything"
+msgstr "Tout supprimer"
+
+#: helpdesk/api/knowledge_base.py:998
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:165
+msgid "Delete the parent category instead"
+msgstr "Supprimez plutôt la catégorie parente"
+
+#: helpdesk/integrations/whatsapp/setup.py:73
+#, python-brace-format
+msgid "Delete the WhatsApp tickets first ({0} left). Uninstalling WhatsApp deletes their messages."
+msgstr "Supprimez d'abord les tickets WhatsApp ({0} restant(s)). Désinstaller WhatsApp supprime leurs messages."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:682
+msgid "Deleted successfully."
+msgstr "Supprimé avec succès."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:679
+msgid "Deleted successfully. 1 linked article was archived."
+msgstr "Supprimé avec succès. 1 article lié a été archivé."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:680
+#, python-brace-format
+msgid "Deleted successfully. {0} linked articles were archived."
+msgstr "Supprimé avec succès. {0} articles liés ont été archivés."
+
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:35
+msgid "Describe your issue…"
+msgstr "Décrivez votre problème…"
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:87
+msgid "Dismiss reply"
+msgstr "Ignorer la réponse"
+
+#: desk/src/components/communication-area/CommunicationArea.vue:127
+#: desk/src/components/communication-area/CommunicationArea.vue:128
+msgid "Dock"
+msgstr "Ancrer"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:114
+msgid "Drag or paste files here, or click to browse"
+msgstr "Glissez ou collez des fichiers ici, ou cliquez pour parcourir"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:103
+msgid "drop, browse or"
+msgstr "déposez, parcourez ou"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:497
+msgid "Due in 1h 58m"
+msgstr "Échéance dans 1 h 58 min"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:505
+msgid "Due in 23h 58m"
+msgstr "Échéance dans 23 h 58 min"
+
+#: studio/helpdesk/composables/useTicketDetails.ts:157
+#, python-brace-format
+msgid "Due {0}"
+msgstr "Échéance {0}"
+
+#: shared/src/settings/knowledgeBaseDraft.ts:226
+msgid "Each column needs a different title"
+msgstr "Chaque colonne doit avoir un titre différent"
+
+#: shared/src/settings/knowledgeBaseDraft.ts:223
+msgid "Each column needs a title"
+msgstr "Chaque colonne doit avoir un titre"
+
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:53
+msgid "Each footer column needs a different title"
+msgstr "Chaque colonne du pied de page doit avoir un titre différent"
+
+#: shared/src/settings/knowledgeBaseDraft.ts:219
+msgid "Each link needs a label and a URL"
+msgstr "Chaque lien doit avoir un libellé et une URL"
+
+#: shared/src/AvatarRow.vue:71
+msgid "Edit name"
+msgstr "Modifier le nom"
+
+#: desk/src/components/command-palette/ticketCommands.ts:103
+msgid "Edit tags"
+msgstr "Modifier les étiquettes"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:90
+msgid "Emails queued for import"
+msgstr "E-mails en file d'attente d'import"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:8
+msgid "Emails sent to this mailbox become tickets in Helpdesk."
+msgstr "Les e-mails envoyés à cette boîte deviennent des tickets dans Helpdesk."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:350
+msgid "Every article in this category will be readable by anyone, including visitors who aren't logged in."
+msgstr "Tous les articles de cette catégorie seront lisibles par tout le monde, y compris les visiteurs non connectés."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:356
+msgid "Every article in this category will be readable only by agents, and the category will no longer appear on the customer portal."
+msgstr "Tous les articles de cette catégorie ne seront lisibles que par les agents, et la catégorie n'apparaîtra plus sur le portail client."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:353
+msgid "Every article in this category will be readable only by logged-in customers and agents."
+msgstr "Tous les articles de cette catégorie ne seront lisibles que par les clients connectés et les agents."
+
+#: shared/src/settings/pinnedListText.ts:35
+msgid "Every article is pinned"
+msgstr "Tous les articles sont épinglés"
+
+#: shared/src/settings/pinnedListText.ts:19
+msgid "Every category is pinned"
+msgstr "Toutes les catégories sont épinglées"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:207
+#, python-brace-format
+msgid "Everything in #{0} (messages, comments and files) will move into #{1}."
+msgstr "Tout le contenu de #{0} (messages, commentaires et fichiers) sera déplacé dans #{1}."
+
+#: desk/src/components/modals/ShortcutsModal.vue:84
+msgid "Expand reply box"
+msgstr "Agrandir la zone de réponse"
+
+#: shared/src/knowledgeBaseBanner.ts:66
+#, python-brace-format
+msgid "Explore answers to frequently asked questions about {0}."
+msgstr "Consultez les réponses aux questions fréquentes sur {0}."
+
+#: shared/src/knowledgeBaseBanner.ts:67
+msgid "Explore answers to frequently asked questions."
+msgstr "Consultez les réponses aux questions fréquentes."
+
+#: shared/src/ExportModal.vue:26
+#, python-brace-format
+msgid "Export all {0} tickets"
+msgstr "Exporter les {0} tickets"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:72
+msgid "Feedback cannot be changed once given"
+msgstr "Votre avis ne peut plus être modifié une fois donné"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/customer_edit_controller.py:39
+msgid "Feedback cannot be given while raising a ticket"
+msgstr "Un avis ne peut pas être donné pendant l'ouverture d'un ticket"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:4
+msgid "Fieldname changed"
+msgstr "Nom du champ modifié"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:234
+#, python-brace-format
+msgid "File is larger than {0}"
+msgstr "Le fichier dépasse {0}"
+
+#: studio/helpdesk/studio_page/category/category.ts:19
+#, python-brace-format
+msgid "Find answers to common {0} questions."
+msgstr "Trouvez les réponses aux questions courantes sur {0}."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:170
+msgid "Fix prompt copied"
+msgstr "Invite de correction copiée"
+
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:65
+#, python-brace-format
+msgid "Footer column {0} needs at least one link"
+msgstr "La colonne {0} du pied de page doit contenir au moins un lien"
+
+#. Label of the footer_copyright (Data) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:342
+msgid "Footer copyright"
+msgstr "Copyright du pied de page"
+
+#. Label of the footer_items (Table) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:348
+msgid "Footer items"
+msgstr "Éléments du pied de page"
+
+#. Label of the footer_tagline (Small Text) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:336
+msgid "Footer tagline"
+msgstr "Slogan du pied de page"
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:41
+msgid "General cannot be a subcategory"
+msgstr "Général ne peut pas être une sous-catégorie"
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:193
+msgid "Go to Helpdesk"
+msgstr "Aller à Helpdesk"
+
+#: studio/helpdesk/stores/settings/organization.ts:177
+msgid "Grant manager access"
+msgstr "Accorder l'accès gestionnaire"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:45
+msgid "Great"
+msgstr "Super"
+
+#: shared/src/settings/FooterColumns.vue:6
+msgid "Group links under a heading. Each column shows side by side in the footer."
+msgstr "Regroupez les liens sous un titre. Chaque colonne s'affiche côte à côte dans le pied de page."
+
+#. Description of the 'Set knowledge base as guest home' (Check) field in
+#. DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:270
+#: shared/src/settings/PortalPermissionsForm.vue:104
+msgid "Guests land on the knowledge base landing page instead of the login page."
+msgstr "Les visiteurs arrivent sur la page d'accueil de la base de connaissances au lieu de la page de connexion."
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:137
+msgid "Has subcategories, so it can't be nested."
+msgstr "Elle a des sous-catégories, elle ne peut donc pas être imbriquée."
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:64
+msgid "Have someone from Frappe contact us about plans"
+msgstr "Demander à un membre de Frappe de nous contacter au sujet des offres"
+
+#: shared/src/settings/KnowledgeBaseForm.vue:15
+msgid "Heading shown in the banner."
+msgstr "Titre affiché dans la bannière."
+
+#: desk/src/pages/setup/Setup.vue:38
+msgid "Help improve Frappe Helpdesk by sharing anonymous usage data"
+msgstr "Aidez à améliorer Frappe Helpdesk en partageant des données d'utilisation anonymes"
+
+#: desk/src/pages/setup/preview.ts:18
+msgid "Here's a fresh reset link. It stays valid for 24 hours."
+msgstr "Voici un nouveau lien de réinitialisation. Il reste valable 24 heures."
+
+#: shared/src/knowledgeBaseBanner.ts:63
+msgid "Here's what might help"
+msgstr "Ce qui peut vous aider"
+
+#: desk/src/pages/setup/preview.ts:17
+msgid "Hi Daniel,"
+msgstr "Bonjour Daniel,"
+
+#: desk/src/pages/setup/preview.ts:20
+msgid "Hi Daniel, we are looking into this issue."
+msgstr "Bonjour Daniel, nous examinons ce problème."
+
+#. Label of the hide_raise_ticket_button (Check) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:294
+msgid "Hide Raise a ticket button"
+msgstr "Masquer le bouton « Ouvrir un ticket »"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:720
+msgid "How do I add a second admin?"
+msgstr "Comment ajouter un deuxième administrateur ?"
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:141
+msgid "How was setting up Helpdesk?"
+msgstr "Comment s'est passée la configuration de Helpdesk ?"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:129
+msgid "I cannot control what each agent can see or do"
+msgstr "Je ne peux pas contrôler ce que chaque agent voit ou fait"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:125
+msgid "I do not get notified about new tickets and replies"
+msgstr "Je ne suis pas averti des nouveaux tickets et des réponses"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:272
+msgid "Icon deleted"
+msgstr "Icône supprimée"
+
+#: shared/src/settings/FooterSettings.vue:24
+msgid "Icons appear under your tagline."
+msgstr "Les icônes apparaissent sous votre slogan."
+
+#. Description of the 'Make knowledge base public' (Check) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:262
+msgid "If enabled, anyone can read articles without logging in."
+msgstr "Si activé, tout le monde peut lire les articles sans se connecter."
+
+#. Description of the 'Allow customer managers to invite members' (Check) field
+#. in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:694
+msgid "If enabled, customer managers can invite people to their organization from the portal. Invited people get a portal login."
+msgstr "Si activé, les gestionnaires de client peuvent inviter des personnes dans leur organisation depuis le portail. Les personnes invitées reçoivent un accès de connexion au portail."
+
+#. Description of the 'Allow customer managers to manage their organization'
+#. (Check) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:701
+msgid "If enabled, customer managers can promote members of their organization to managers, demote them back, remove them, and change the organization's logo."
+msgstr "Si activé, les gestionnaires de client peuvent promouvoir des membres de leur organisation au rang de gestionnaire, les rétrograder, les retirer et modifier le logo de l'organisation."
+
+#. Description of the 'Pinned' (Check) field in DocType 'HD Article'
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.json:122
+msgid "If enabled, this article will appear on the knowledge base home page."
+msgstr "Si activé, cet article apparaîtra sur la page d'accueil de la base de connaissances."
+
+#. Description of the 'Pinned' (Check) field in DocType 'HD Article Category'
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:54
+msgid "If enabled, this category will appear on the knowledge base home page. When no category is pinned, every category appears."
+msgstr "Si activé, cette catégorie apparaîtra sur la page d'accueil de la base de connaissances. Si aucune catégorie n'est épinglée, toutes les catégories apparaissent."
+
+#. Description of the 'Allow guests to vote on articles' (Check) field in
+#. DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:284
+msgid "If enabled, visitors who aren't logged in can mark articles as helpful or not."
+msgstr "Si activé, les visiteurs non connectés peuvent indiquer si les articles leur sont utiles ou non."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:25
+msgid "If your SLAs, assignment rules or saved views used Via Customer Portal, we have switched them to Source where we could. Every ticket has its Source filled in too."
+msgstr "Si vos SLA, règles d'attribution ou vues enregistrées utilisaient Via le portail client, nous les avons passés à Source chaque fois que possible. Chaque ticket a aussi sa Source renseignée."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:85
+msgid "In each one, change the old field to Source:"
+msgstr "Dans chacun, remplacez l'ancien champ par Source :"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:44
+msgid "Incoming mail"
+msgstr "E-mails entrants"
+
+#: helpdesk/api/knowledge_base.py:447
+#, python-brace-format
+msgid "Invalid access: {0}"
+msgstr "Accès invalide : {0}"
+
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.py:160
+msgid "Invalid vote"
+msgstr "Vote invalide"
+
+#: studio/helpdesk/stores/settings/organization.ts:213
+msgid "Invitation cancelled, but the notice could not be emailed"
+msgstr "Invitation annulée, mais l'avis n'a pas pu être envoyé par e-mail"
+
+#: studio/helpdesk/stores/settings/organization.ts:161
+msgid "Invitation created, but the email could not be sent"
+msgstr "Invitation créée, mais l'e-mail n'a pas pu être envoyé"
+
+#: studio/helpdesk/stores/settings/organization.ts:162
+msgid "Invitations created, but the emails could not be sent"
+msgstr "Invitations créées, mais les e-mails n'ont pas pu être envoyés"
+
+#: shared/src/settings/PortalPermissionsForm.vue:144
+msgid "Invite people to their organization. Invited people get a portal login."
+msgstr "Invitez des personnes dans leur organisation. Les personnes invitées reçoivent un accès de connexion au portail."
+
+#: desk/src/pages/setup/SetupTeamStep.vue:5
+msgid "Invite your agents"
+msgstr "Invitez vos agents"
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue:279
+#, python-brace-format
+msgid "Invited {0} by you"
+msgstr "Invité par vous : {0}"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:701
+msgid "Invoice shows the wrong billing address"
+msgstr "La facture affiche la mauvaise adresse de facturation"
+
+#: desk/src/pages/setup/SetupPreview.vue:517
+msgid "Invoices, payment methods and refunds."
+msgstr "Factures, moyens de paiement et remboursements."
+
+#: desk/src/pages/setup/SetupEmailStep.vue:176
+msgid "Knocking on your inbox…"
+msgstr "Nous frappons à votre boîte de réception…"
+
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:95
+#, python-brace-format
+msgid "Knowledge base must be public to turn on {0}"
+msgstr "La base de connaissances doit être publique pour activer {0}"
+
+#: shared/src/themeMenu.ts:24
+msgid "Light Mode"
+msgstr "Mode clair"
+
+#: shared/src/settings/FooterColumns.vue:4
+msgid "Link columns"
+msgstr "Colonnes de liens"
+
+#. Label of the list_group_by (Code) field in DocType 'HD View'
+#: helpdesk/helpdesk/doctype/hd_view/hd_view.json:145
+msgid "List Group By"
+msgstr "Regrouper la liste par"
+
+#: studio/helpdesk/components/ticket/PortalChatList.vue:7
+msgid "Load older messages"
+msgstr "Charger les messages plus anciens"
+
+#: shared/src/settings/KnowledgeBaseForm.vue:61
+msgid "Logged-in customers will see a Raise a ticket button in the knowledge base header."
+msgstr "Les clients connectés verront un bouton « Ouvrir un ticket » dans l'en-tête de la base de connaissances."
+
+#. Description of the 'Hide Raise a ticket button' (Check) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:291
+msgid "Logged-in customers won't see the Raise a ticket button in the knowledge base header."
+msgstr "Les clients connectés ne verront pas le bouton « Ouvrir un ticket » dans l'en-tête de la base de connaissances."
+
+#. Label of the public_knowledge_base (Check) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:265
+#: shared/src/settings/KnowledgeBaseForm.vue:198
+msgid "Make knowledge base public"
+msgstr "Rendre la base de connaissances publique"
+
+#: studio/helpdesk/stores/settings/organization.ts:45
+msgid "Manage Organization"
+msgstr "Gérer l'organisation"
+
+#: studio/helpdesk/stores/settings/organization.ts:49
+msgid "Manage the organizations you belong to and their members."
+msgstr "Gérez les organisations auxquelles vous appartenez et leurs membres."
+
+#: desk/src/components/Settings/Customers/PortalPermissions.vue:5
+msgid "Manage what customers and visitors can do on the customer portal."
+msgstr "Gérez ce que les clients et les visiteurs peuvent faire sur le portail client."
+
+#: desk/src/components/Settings/KnowledgeBase/KnowledgeBase.vue:4
+msgid "Manage who can read your knowledge base and how it looks."
+msgstr "Gérez qui peut lire votre base de connaissances et son apparence."
+
+#: studio/helpdesk/stores/settings/organization.ts:54
+msgid "Manage your organization's members and tickets."
+msgstr "Gérez les membres et les tickets de votre organisation."
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:74
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:81
+#, python-brace-format
+msgid "Max {0} characters."
+msgstr "{0} caractères maximum."
+
+#: desk/src/components/ticket/TicketMergeModal.vue:99
+#, python-brace-format
+msgid "Merge into #{0}"
+msgstr "Fusionner dans #{0}"
+
+#. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:309
+#: shared/src/settings/BannerPicker.vue:156
+msgid "Mesh Blue"
+msgstr "Bleu Mesh"
+
+#: helpdesk/integrations/whatsapp/incoming.py:286
+#, python-brace-format
+msgid "Message on WhatsApp from {0}"
+msgstr "Message sur WhatsApp de {0}"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:39
+msgid "More ways to use this article with an LLM"
+msgstr "Autres façons d'utiliser cet article avec un LLM"
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:25
+msgid "Move articles to General"
+msgstr "Déplacer les articles vers Général"
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:24
+msgid "Move articles to parent category"
+msgstr "Déplacer les articles vers la catégorie parente"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:61
+msgid "Move into ticket"
+msgstr "Déplacer dans le ticket"
+
+#: desk/src/components/knowledge-base/MergeCategoryModal.vue:6
+#, python-brace-format
+msgid "Moves the articles and subcategories of {0} to the category you pick. You can't undo this."
+msgstr "Déplace les articles et sous-catégories de {0} vers la catégorie choisie. Cette action est irréversible."
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:8
+msgid "Moving them also makes its subcategories top-level categories."
+msgstr "Les déplacer fait aussi de ses sous-catégories des catégories de premier niveau."
+
+#: studio/helpdesk/components/list/PortalViewModal.vue:18
+msgid "My open tickets"
+msgstr "Mes tickets ouverts"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:117
+msgid "My support emails are not turning into tickets"
+msgstr "Mes e-mails de support ne deviennent pas des tickets"
+
+#: desk/src/pages/setup/SetupPreview.vue:166
+#: studio/helpdesk/stores/settings/index.ts:102
+msgid "My tickets"
+msgstr "Mes tickets"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:34
+msgid "Needs your update"
+msgstr "Attend votre mise à jour"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1003
+#, python-brace-format
+msgid "New reply on {0} (#{1})"
+msgstr "Nouvelle réponse sur {0} (#{1})"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:295
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:221
+msgid "New subcategory"
+msgstr "Nouvelle sous-catégorie"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:88
+#, python-brace-format
+msgid "No articles match “{0}”"
+msgstr "Aucun article ne correspond à « {0} »"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue:174
+#, python-brace-format
+msgid "No articles match “{0}”."
+msgstr "Aucun article ne correspond à « {0} »."
+
+#: shared/src/settings/pinnedListText.ts:20
+msgid "No categories found"
+msgstr "Aucune catégorie trouvée"
+
+#: shared/src/settings/FooterColumns.vue:18
+msgid "No columns added yet."
+msgstr "Aucune colonne ajoutée pour l'instant."
+
+#: helpdesk/helpdesk/doctype/hd_customer/hd_customer.py:284
+#, python-brace-format
+msgid "No contact has the email {0}"
+msgstr "Aucun contact n'a l'e-mail {0}"
+
+#: shared/src/settings/SettingsLinkTable.vue:7
+msgid "No links added yet."
+msgstr "Aucun lien ajouté pour l'instant."
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue:154
+msgid "No members match this filter."
+msgstr "Aucun membre ne correspond à ce filtre."
+
+#: studio/helpdesk/components/ticket/PortalChatBubble.vue:30
+msgid "No message"
+msgstr "Aucun message"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue:144
+msgid "No organizations"
+msgstr "Aucune organisation"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue:140
+msgid "No organizations found"
+msgstr "Aucune organisation trouvée"
+
+#: shared/src/settings/pinnedListText.ts:36
+msgid "No published articles found"
+msgstr "Aucun article publié trouvé"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:86
+msgid "No reply"
+msgstr "Aucune réponse"
+
+#: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:96
+msgid "No tickets from this organization yet."
+msgstr "Aucun ticket de cette organisation pour l'instant."
+
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:153
+msgid "No tickets match the applied filters. Try adjusting or clearing them."
+msgstr "Aucun ticket ne correspond aux filtres appliqués. Essayez de les modifier ou de les effacer."
+
+#: studio/helpdesk/components/settings/PortalOrganizationTickets.vue:95
+msgid "No tickets match your search."
+msgstr "Aucun ticket ne correspond à votre recherche."
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleFeedback.vue:51
+msgid "No, it wasn't helpful"
+msgstr "Non, ce n'était pas utile"
+
+#: shared/src/settings/pinnedListText.ts:14
+msgid "Nothing pinned yet. The home page will list all categories alphabetically."
+msgstr "Rien d'épinglé pour l'instant. La page d'accueil listera toutes les catégories par ordre alphabétique."
+
+#: shared/src/settings/pinnedListText.ts:30
+msgid "Nothing pinned yet. The home page will show no featured articles."
+msgstr "Rien d'épinglé pour l'instant. La page d'accueil n'affichera aucun article en vedette."
+
+#: helpdesk/integrations/whatsapp/messages.py:63
+msgid "Okay, we won't open a new ticket. Message us anytime if you need help."
+msgstr "D'accord, nous n'ouvrirons pas de nouveau ticket. Écrivez-nous à tout moment si vous avez besoin d'aide."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:344
+msgid "Only agents can read the articles in this category. It doesn't appear on the customer portal."
+msgstr "Seuls les agents peuvent lire les articles de cette catégorie. Elle n'apparaît pas sur le portail client."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:392
+msgid "Only agents can read the selected articles."
+msgstr "Seuls les agents peuvent lire les articles sélectionnés."
+
+#: desk/src/pages/knowledge-base/Article.vue:513
+msgid "Only agents can read this article."
+msgstr "Seuls les agents peuvent lire cet article."
+
+#: helpdesk/api/ticket_stats.py:284
+msgid "Only an Agent Manager can compare agents."
+msgstr "Seul un gestionnaire d'agents peut comparer les agents."
+
+#: helpdesk/api/knowledge_base.py:315
+msgid "Only image icons can be deleted"
+msgstr "Seules les icônes image peuvent être supprimées"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:341
+msgid "Only logged-in customers and agents can read the articles in this category."
+msgstr "Seuls les clients connectés et les agents peuvent lire les articles de cette catégorie."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:389
+msgid "Only logged-in customers and agents can read the selected articles."
+msgstr "Seuls les clients connectés et les agents peuvent lire les articles sélectionnés."
+
+#: desk/src/pages/knowledge-base/Article.vue:512
+msgid "Only logged-in customers and agents can read this article."
+msgstr "Seuls les clients connectés et les agents peuvent lire cet article."
+
+#: helpdesk/api/knowledge_base.py:568
+msgid "Only published articles customers can read can be pinned"
+msgstr "Seuls les articles publiés que les clients peuvent lire peuvent être épinglés"
+
+#: studio/helpdesk/components/knowledge_base/PortalRelatedArticles.vue:80
+msgid "Open article"
+msgstr "Ouvrir l'article"
+
+#: desk/src/components/command-palette/savedReplyCommands.ts:48
+msgid "Open saved replies"
+msgstr "Ouvrir les réponses enregistrées"
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:23
+msgid "Open ticket"
+msgstr "Ouvrir le ticket"
+
+#: desk/src/components/knowledge-base/CategoryRow.vue:114
+#: shared/src/settings/SettingsTable.vue:64
+#, python-brace-format
+msgid "Options for {0}"
+msgstr "Options pour {0}"
+
+#: shared/src/settings/pinnedListText.ts:34
+msgid "Other articles"
+msgstr "Autres articles"
+
+#: shared/src/settings/pinnedListText.ts:18
+msgid "Other categories"
+msgstr "Autres catégories"
+
+#. Label of the parent_article_category (Link) field in DocType 'HD Article
+#. Category'
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:34
+msgid "Parent Category"
+msgstr "Catégorie parente"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:29
+msgid "Parent category"
+msgstr "Catégorie parente"
+
+#: desk/src/pages/setup/SetupPreview.vue:511
+msgid "Passwords, two-factor and profile settings."
+msgstr "Mots de passe, double authentification et paramètres du profil."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:112
+msgid "Paste it into a coding agent (Claude/Codex) to fix these for you."
+msgstr "Collez-le dans un agent de code (Claude/Codex) pour le faire corriger à votre place."
+
+#: studio/helpdesk/composables/useTicketDetails.ts:100
+#, python-brace-format
+msgid "Pending since {0}"
+msgstr "En attente depuis {0}"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:100
+msgid "Pick a ticket"
+msgstr "Choisissez un ticket"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:15
+msgid "Pick anything that applies before your trial ends."
+msgstr "Choisissez tout ce qui s'applique avant la fin de votre essai."
+
+#: desk/src/pages/knowledge-base/Article.vue:880
+msgid "Pin to home page"
+msgstr "Épingler sur la page d'accueil"
+
+#: shared/src/settings/PinnedListDialog.vue:127
+#, python-brace-format
+msgid "Pin {0}"
+msgstr "Épingler {0}"
+
+#: desk/src/pages/knowledge-base/Article.vue:83
+msgid "Pinned article"
+msgstr "Article épinglé"
+
+#: shared/src/settings/pinnedListText.ts:23
+msgid "Pinned articles"
+msgstr "Articles épinglés"
+
+#: shared/src/settings/knowledgeBaseDraft.ts:337
+msgid "Pinned articles updated"
+msgstr "Articles épinglés mis à jour"
+
+#: shared/src/settings/pinnedListText.ts:8
+msgid "Pinned categories"
+msgstr "Catégories épinglées"
+
+#: shared/src/settings/knowledgeBaseDraft.ts:331
+msgid "Pinned categories updated"
+msgstr "Catégories épinglées mises à jour"
+
+#: shared/src/settings/pinnedListText.ts:11
+msgid "Pinned categories will appear first on your knowledge base home page, in this order."
+msgstr "Les catégories épinglées apparaîtront en premier sur la page d'accueil de votre base de connaissances, dans cet ordre."
+
+#. Label of the pinned_order (Int) field in DocType 'HD Article'
+#. Label of the pinned_order (Int) field in DocType 'HD Article Category'
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.json:134
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.json:64
+msgid "Pinned Order"
+msgstr "Ordre d'épinglage"
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:77
+msgid "Pinned order must be 1 or more"
+msgstr "L'ordre d'épinglage doit être au moins 1"
+
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.py:172
+msgid "Please enable cookies to vote"
+msgstr "Veuillez activer les cookies pour voter"
+
+#: studio/helpdesk/stores/settings/organization.ts:140
+msgid "Please enter an email address"
+msgstr "Veuillez saisir une adresse e-mail"
+
+#: helpdesk/api/knowledge_base.py:95
+msgid "Please sign in to read the knowledge base"
+msgstr "Veuillez vous connecter pour lire la base de connaissances"
+
+#: helpdesk/api/auth.py:128
+msgid "Please upload the picture rather than linking to it"
+msgstr "Veuillez téléverser l'image plutôt que d'en mettre le lien"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:45
+msgid "Poor"
+msgstr "Mauvais"
+
+#: desk/src/components/communication-area/CommunicationArea.vue:127
+#: desk/src/components/communication-area/CommunicationArea.vue:128
+msgid "Pop out"
+msgstr "Détacher"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.ts:103
+#: studio/helpdesk/studio_page/public_kb/public_kb.ts:106
+msgid "Popular"
+msgstr "Populaire"
+
+#: studio/helpdesk/stores/settings/profile.ts:36
+msgid "Preferences updated"
+msgstr "Préférences mises à jour"
+
+#: desk/src/pages/knowledge-base/Article.vue:267
+msgid "Publish article as"
+msgstr "Publier l'article en tant que"
+
+#: shared/src/settings/KnowledgeBaseForm.vue:76
+msgid "Quick links"
+msgstr "Liens rapides"
+
+#: helpdesk/integrations/whatsapp/outgoing.py:152
+msgid "Quote a message on this ticket"
+msgstr "Citer un message de ce ticket"
+
+#: desk/src/pages/setup/SetupPreview.vue:84
+#: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:98
+#: studio/helpdesk/stores/session.ts:50
+msgid "Raise a ticket"
+msgstr "Ouvrir un ticket"
+
+#: desk/src/components/whatsapp/WhatsAppConversation.vue:31
+msgid "React"
+msgstr "Réagir"
+
+#: desk/src/components/whatsapp/WhatsAppConversation.vue:28
+msgid "Reacted by"
+msgstr "Réactions de"
+
+#: studio/helpdesk/components/ticket/PortalChatBubble.vue:40
+#, python-brace-format
+msgid "Reaction: {0}"
+msgstr "Réaction : {0}"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:757
+msgid "Refund for a duplicate charge"
+msgstr "Remboursement d'un débit en double"
+
+#: studio/helpdesk/components/knowledge_base/PortalRelatedArticles.vue:13
+msgid "Related articles:"
+msgstr "Articles liés :"
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue:301
+msgid "Remove from organization"
+msgstr "Retirer de l'organisation"
+
+#: studio/helpdesk/stores/settings/organization.ts:191
+msgid "Remove member"
+msgstr "Retirer le membre"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:33
+#: desk/src/components/knowledge-base/CategoryModal.vue:37
+msgid "Remove parent"
+msgstr "Retirer la catégorie parente"
+
+#: studio/helpdesk/components/list/PortalViewModal.vue:4
+msgid "Rename view"
+msgstr "Renommer la vue"
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:156
+#, python-brace-format
+msgid "Reopened by {0}"
+msgstr "Rouvert par {0}"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppContent.vue:48
+msgid "Reply buttons"
+msgstr "Boutons de réponse"
+
+#: helpdesk/integrations/whatsapp/outgoing.py:39
+msgid "Reply to the customer from their ticket"
+msgstr "Répondre au client depuis son ticket"
+
+#: helpdesk/extends/communication.py:25
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:759
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:902
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppThread.vue:42
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppThread.vue:47
+msgid "Reply to this ticket on WhatsApp."
+msgstr "Répondre à ce ticket sur WhatsApp."
+
+#: desk/src/components/whatsapp/WhatsAppConversation.vue:30
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:86
+msgid "Replying to"
+msgstr "En réponse à"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:133
+msgid "Reports do not show what I need"
+msgstr "Les rapports n'affichent pas ce dont j'ai besoin"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:738
+msgid "Request: dark mode for the portal"
+msgstr "Demande : mode sombre pour le portail"
+
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:75
+#, python-brace-format
+msgid "Required: {0}"
+msgstr "Obligatoire : {0}"
+
+#: shared/src/settings/PinnedListDialog.vue:162
+msgid "Reset changes"
+msgstr "Annuler les modifications"
+
+#: desk/src/components/communication-area/CommunicationArea.vue:98
+#: studio/helpdesk/components/ticket/PortalReplyComposer.vue:36
+msgid "Resize composer"
+msgstr "Redimensionner la zone de rédaction"
+
+#: desk/src/pages/knowledge-base/Article.vue:249
+msgid "Restore article"
+msgstr "Restaurer l'article"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:69
+msgid "Retry upload"
+msgstr "Réessayer le téléversement"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:68
+#, python-brace-format
+msgid "Retry uploading {0}"
+msgstr "Réessayer le téléversement de {0}"
+
+#: studio/helpdesk/stores/settings/organization.ts:177
+msgid "Revoke manager access"
+msgstr "Retirer l'accès de gestionnaire"
+
+#: helpdesk/api/customer.py:480
+msgid "Role of primary contact cannot be changed"
+msgstr "Le rôle du contact principal ne peut pas être modifié"
+
+#: studio/helpdesk/stores/settings/organization.ts:184
+msgid "Role updated"
+msgstr "Rôle mis à jour"
+
+#: desk/src/pages/setup/SetupTeamStep.vue:49
+#, python-brace-format
+msgid "Role {0}"
+msgstr "Rôle {0}"
+
+#. Description of the 'Apply to knowledge base' (Check) field in DocType 'HD
+#. Form Script'
+#: helpdesk/helpdesk/doctype/hd_form_script/hd_form_script.json:78
+msgid "Runs on the knowledge base pages only, for every reader, including visitors who are not signed in when the knowledge base is public."
+msgstr "S'applique uniquement aux pages de la base de connaissances, à tous les lecteurs, y compris aux visiteurs non connectés lorsque la base de connaissances est publique."
+
+#: studio/helpdesk/components/list/PortalViewModal.vue:24
+msgid "Saves the filters, sort order and columns currently on screen."
+msgstr "Enregistre les filtres, l'ordre de tri et les colonnes actuellement affichés."
+
+#: desk/src/pages/setup/SetupPreview.vue:122
+msgid "Search articles (e.g. billing, integration, or general)"
+msgstr "Rechercher des articles (ex. facturation, intégration ou général)"
+
+#: shared/src/settings/pinnedListText.ts:33
+msgid "Search articles to pin"
+msgstr "Rechercher des articles à épingler"
+
+#: shared/src/settings/BannerPicker.vue:19
+msgid "Search articles..."
+msgstr "Rechercher des articles..."
+
+#: shared/src/settings/pinnedListText.ts:17
+msgid "Search categories to pin"
+msgstr "Rechercher des catégories à épingler"
+
+#: shared/src/IconPicker.vue:48 shared/src/IconPicker.vue:49
+msgid "Search icons"
+msgstr "Rechercher des icônes"
+
+#: shared/src/settings/PinnedListDialog.vue:145
+#, python-brace-format
+msgid "Search to find {0} more"
+msgstr "Rechercher pour trouver {0} de plus"
+
+#: studio/helpdesk/components/settings/PortalOrganizationSwitcher.vue:9
+msgid "Select organizations"
+msgstr "Sélectionner des organisations"
+
+#: desk/src/components/communication-area/CommunicationArea.vue:479
+msgid "Send a reply"
+msgstr "Envoyer une réponse"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:139
+msgid "Send feedback (Ctrl + ⏎)"
+msgstr "Envoyer le retour (Ctrl + ⏎)"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:138
+msgid "Send feedback (⌘ + ⏎)"
+msgstr "Envoyer le retour (⌘ + ⏎)"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:87
+msgid "Sent after the customer taps the no button."
+msgstr "Envoyé après que le client a appuyé sur le bouton non."
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:92
+msgid "Sent after the customer taps the yes button."
+msgstr "Envoyé après que le client a appuyé sur le bouton oui."
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:62
+msgid "Sent when a customer writes after their last ticket is closed. Has the 2 buttons below."
+msgstr "Envoyé lorsqu'un client écrit après la clôture de son dernier ticket. Comporte les 2 boutons ci-dessous."
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:543
+msgid "Set Assignee..."
+msgstr "Définir la personne assignée..."
+
+#. Label of the knowledge_base_home_page_for_guests (Check) field in DocType
+#. 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:273
+#: shared/src/settings/PortalPermissionsForm.vue:103
+msgid "Set knowledge base as guest home"
+msgstr "Définir la base de connaissances comme accueil des invités"
+
+#: desk/src/pages/setup/SetupPreview.vue:523
+msgid "Set up your workspace in a few minutes."
+msgstr "Configurez votre espace de travail en quelques minutes."
+
+#: desk/src/components/knowledge-base/ArticleWeightModal.vue:44
+#: desk/src/pages/knowledge-base/Article.vue:896
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:498
+msgid "Set weight"
+msgstr "Définir le poids"
+
+#: desk/src/components/knowledge-base/ArticleWeightModal.vue:43
+#, python-brace-format
+msgid "Set weight for {0} articles"
+msgstr "Définir le poids de {0} articles"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:5
+msgid "Set your password"
+msgstr "Définissez votre mot de passe"
+
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:329
+#: desk/src/pages/setup/SetupPreviewDesk.vue:569
+#, python-brace-format
+msgid "Set {0}..."
+msgstr "Définir {0}..."
+
+#: shared/src/settings/FooterSettings.vue:4
+msgid "Short line under your logo."
+msgstr "Courte ligne sous votre logo."
+
+#. Label of the show_footer (Check) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:330
+#: shared/src/settings/KnowledgeBaseForm.vue:87
+#: shared/src/settings/KnowledgeBaseForm.vue:95
+msgid "Show footer"
+msgstr "Afficher le pied de page"
+
+#: shared/src/settings/KnowledgeBaseForm.vue:59
+#: shared/src/settings/KnowledgeBaseForm.vue:67
+msgid "Show Raise a ticket button"
+msgstr "Afficher le bouton « Ouvrir un ticket »"
+
+#. Label of the show_ticket_source_notice (Check) field in DocType 'HD
+#. Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:197
+msgid "Show Ticket Source Notice"
+msgstr "Afficher l'avis sur la source du ticket"
+
+#: shared/src/settings/FooterSettings.vue:12
+msgid "Shown at the bottom of the footer."
+msgstr "Affiché en bas du pied de page."
+
+#: studio/helpdesk/composables/useTicketDetails.ts:145
+msgid "SLA failed"
+msgstr "SLA non respecté"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:121
+msgid "SLAs or assignment rules do not fit how my team works"
+msgstr "Les SLA ou les règles d'attribution ne correspondent pas à la façon de travailler de mon équipe"
+
+#. Option for the 'Banner preset' (Select) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:309
+#: shared/src/settings/BannerPicker.vue:152
+msgid "Soft Grain"
+msgstr "Grain doux"
+
+#: desk/src/components/modals/TrialFeedbackThanks.vue:29
+msgid "Someone from Frappe will reach out about plans."
+msgstr "Une personne de Frappe vous contactera au sujet des offres."
+
+#. Label of the source_article (Link) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:462
+msgid "Source Article"
+msgstr "Article source"
+
+#. Label of the source_search (Data) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:477
+msgid "Source Search"
+msgstr "Recherche source"
+
+#: shared/src/IconPicker.vue:136
+msgid "Square SVG or PNG, at least 64 px."
+msgstr "SVG ou PNG carré, d'au moins 64 px."
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:747
+msgid "SSO login loops back to the sign-in page"
+msgstr "La connexion SSO renvoie en boucle vers la page de connexion"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:97
+msgid "Start now"
+msgstr "Commencer maintenant"
+
+#: shared/src/utils.ts:73
+msgid "Start with http://, https://, mailto: or /"
+msgstr "Commencez par http://, https://, mailto: ou /"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:178
+msgid "Starting the SLA clocks…"
+msgstr "Démarrage des compteurs SLA…"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:44
+msgid "Strength:"
+msgstr "Force :"
+
+#: desk/src/components/knowledge-base/CategoryModal.vue:112
+msgid "Subcategory name"
+msgstr "Nom de la sous-catégorie"
+
+#: desk/src/pages/setup/Setup.vue:89
+msgid "Switch to dark mode"
+msgstr "Passer en mode sombre"
+
+#: desk/src/pages/setup/Setup.vue:90
+msgid "Switch to light mode"
+msgstr "Passer en mode clair"
+
+#: shared/src/themeMenu.ts:26
+msgid "System Default"
+msgstr "Par défaut du système"
+
+#: shared/src/settings/FooterSettings.vue:3
+msgid "Tagline"
+msgstr "Slogan"
+
+#: desk/src/components/Settings/WhatsApp/WhatsApp.vue:18
+msgid "Templates, Flows, accounts and the Meta Cloud API connection."
+msgstr "Modèles, flux, comptes et connexion à l'API Meta Cloud."
+
+#: shared/src/settings/KnowledgeBaseForm.vue:25
+msgid "Text under the heading."
+msgstr "Texte sous le titre."
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:312
+msgid "Thanks for the feedback"
+msgstr "Merci pour votre retour"
+
+#: studio/helpdesk/components/knowledge_base/articleFeedback.ts:21
+msgid "Thanks for your feedback!"
+msgstr "Merci pour votre retour !"
+
+#: desk/src/pages/setup/preview.ts:14
+msgid "Thanks, Daniel"
+msgstr "Merci, Daniel"
+
+#: desk/src/components/modals/TrialFeedbackThanks.vue:24
+msgid "Thanks, that helps"
+msgstr "Merci, cela aide"
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:55
+msgid "The 24-hour reply window has closed. Send an approved template to restart the conversation."
+msgstr "Le délai de réponse de 24 heures est écoulé. Envoyez un modèle approuvé pour relancer la conversation."
+
+#: desk/src/pages/knowledge-base/Article.vue:736
+msgid "The article leaves its category and readers can't open it. Restore it later as a Draft."
+msgstr "L'article quitte sa catégorie et les lecteurs ne peuvent plus l'ouvrir. Vous pourrez le restaurer plus tard en brouillon."
+
+#. Description of the 'Source Article' (Link) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:459
+msgid "The article the customer was reading. Empty if they cannot read it or it no longer exists."
+msgstr "L'article que le client consultait. Vide s'il ne peut pas le lire ou s'il n'existe plus."
+
+#. Description of the 'Source' (Select) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:379
+msgid "The channel the ticket came in through. WhatsApp is added when the WhatsApp app is installed."
+msgstr "Le canal par lequel le ticket est arrivé. WhatsApp est ajouté lorsque l'application WhatsApp est installée."
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:155
+msgid "The customer opened a newer ticket."
+msgstr "Le client a ouvert un ticket plus récent."
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:154
+#, python-brace-format
+msgid "The customer opened ticket #{0}. Reply there."
+msgstr "Le client a ouvert le ticket #{0}. Répondez-y."
+
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:48
+#, python-brace-format
+msgid "The footer can have at most {0} link columns"
+msgstr "Le pied de page peut comporter au maximum {0} colonnes de liens"
+
+#: desk/src/components/modals/TrialFeedbackThanks.vue:30
+msgid "The Helpdesk team reads every note."
+msgstr "L'équipe Helpdesk lit chaque note."
+
+#: studio/helpdesk/stores/settings/organization.ts:205
+#, python-brace-format
+msgid "The invitation sent to {0} will no longer be usable."
+msgstr "L'invitation envoyée à {0} ne pourra plus être utilisée."
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:43
+msgid "The passwords you entered do not match."
+msgstr "Les mots de passe saisis ne correspondent pas."
+
+#: helpdesk/integrations/whatsapp/outgoing.py:160
+msgid "The reply window has closed. Send an approved template to restart the conversation."
+msgstr "Le délai de réponse est écoulé. Envoyez un modèle approuvé pour relancer la conversation."
+
+#: desk/src/pages/setup/preview.ts:11
+msgid "The reset link in your email says it has expired. Could you send me a new one? I need to get into my account before Friday's billing run."
+msgstr "Le lien de réinitialisation reçu par e-mail indique qu'il a expiré. Pourriez-vous m'en envoyer un nouveau ? J'ai besoin d'accéder à mon compte avant la facturation de vendredi."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:380
+msgid "The selected articles have different access. Choosing one applies it to all of them."
+msgstr "Les articles sélectionnés n'ont pas le même accès. En choisir un l'applique à tous."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:396
+msgid "The selected articles will be readable by anyone, including visitors who aren't logged in."
+msgstr "Les articles sélectionnés seront lisibles par tout le monde, y compris les visiteurs non connectés."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:402
+msgid "The selected articles will be readable only by agents."
+msgstr "Les articles sélectionnés ne seront lisibles que par les agents."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:399
+msgid "The selected articles will be readable only by logged-in customers and agents."
+msgstr "Les articles sélectionnés ne seront lisibles que par les clients connectés et les agents."
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:466
+msgid "The ticket source cannot be changed."
+msgstr "La source du ticket ne peut pas être modifiée."
+
+#: helpdesk/integrations/whatsapp/messages.py:50
+msgid "The two buttons need different titles"
+msgstr "Les deux boutons doivent avoir des titres différents"
+
+#. Description of the 'UTM Source' (Data) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:485
+msgid "The utm_source tag on the link from the other site, for example frappe-cloud."
+msgstr "Le tag utm_source du lien venant de l'autre site, par exemple frappe-cloud."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:13
+msgid "The Via Customer Portal field on tickets is now called Source. Instead of a checkbox, Source says whether a ticket came in by Email or through the Portal. Tickets that agents raise count as Portal, as before."
+msgstr "Le champ Via le portail client des tickets s'appelle maintenant Source. Au lieu d'une case à cocher, Source indique si un ticket est arrivé par e-mail ou par le portail. Les tickets ouverts par les agents comptent comme Portail, comme auparavant."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:120
+msgid "These stay broken until you fix them."
+msgstr "Ces éléments restent en erreur tant que vous ne les corrigez pas."
+
+#: desk/src/pages/setup/SetupTeamStep.vue:8
+msgid "They get an email with a link to join your Helpdesk."
+msgstr "Ils reçoivent un e-mail contenant un lien pour rejoindre votre Helpdesk."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:627
+msgid "This also deletes the categories' subcategories and all their articles."
+msgstr "Cela supprime aussi les sous-catégories des catégories et tous leurs articles."
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:624
+msgid "This also deletes the category's subcategories and all its articles."
+msgstr "Cela supprime aussi les sous-catégories de la catégorie et tous ses articles."
+
+#: desk/src/pages/knowledge-base/Article.vue:675
+msgid "This archived article is linked to tickets. Deleting it removes it from those tickets."
+msgstr "Cet article archivé est lié à des tickets. Le supprimer le retire de ces tickets."
+
+#: desk/src/pages/knowledge-base/Article.vue:693
+msgid "This article is linked to tickets"
+msgstr "Cet article est lié à des tickets"
+
+#: desk/src/components/whatsapp/WhatsAppReplyBox.vue:41
+msgid "This contact has not messaged on WhatsApp yet"
+msgstr "Ce contact n'a pas encore écrit sur WhatsApp"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppThread.vue:27
+msgid "This conversation is not available right now."
+msgstr "Cette conversation n'est pas disponible pour le moment."
+
+#: desk/src/pages/setup/SetupTeamStep.vue:57
+msgid "This email is already in the list"
+msgstr "Cet e-mail figure déjà dans la liste"
+
+#: helpdesk/api/customer.py:326
+msgid "This invitation does not belong to your organization"
+msgstr "Cette invitation n'appartient pas à votre organisation"
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:359
+#, python-brace-format
+msgid "This is the only article in {0}. Move another article in first, or delete the category."
+msgstr "C'est le seul article de {0}. Déplacez d'abord un autre article ici, ou supprimez la catégorie."
+
+#: helpdesk/integrations/whatsapp/outgoing.py:127
+msgid "This template belongs to another WhatsApp number"
+msgstr "Ce modèle appartient à un autre numéro WhatsApp"
+
+#: studio/helpdesk/components/ticket/NewTicketForm.vue:463
+msgid "Ticket created"
+msgstr "Ticket créé"
+
+#. Option for the 'Entry Point' (Select) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:453
+msgid "Ticket List"
+msgstr "Liste des tickets"
+
+#. Label of the origin_section (Section Break) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:445
+msgid "Ticket Origin"
+msgstr "Origine du ticket"
+
+#: helpdesk/integrations/whatsapp/outgoing.py:60
+#, python-brace-format
+msgid "Ticket {0} has no WhatsApp conversation"
+msgstr "Le ticket {0} n'a pas de conversation WhatsApp"
+
+#: helpdesk/integrations/whatsapp/outgoing.py:57
+#, python-brace-format
+msgid "Ticket {0} is not a WhatsApp ticket"
+msgstr "Le ticket {0} n'est pas un ticket WhatsApp"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:104
+msgid "Tickets will arrive shortly. You can proceed with the setup."
+msgstr "Les tickets arriveront bientôt. Vous pouvez poursuivre la configuration."
+
+#: studio/helpdesk/studio_page/customer_tickets/customer_tickets.ts:154
+msgid "Tickets you raise will show up here."
+msgstr "Les tickets que vous ouvrez apparaîtront ici."
+
+#: desk/src/components/command-palette/HDCommandPalette.vue:135
+msgid "to clear"
+msgstr "pour effacer"
+
+#: desk/src/components/command-palette/HDCommandPalette.vue:136
+msgid "to go back"
+msgstr "pour revenir"
+
+#: desk/src/components/command-palette/HDCommandPalette.vue:137
+msgid "to remove context"
+msgstr "pour retirer le contexte"
+
+#: desk/src/pages/setup/SetupPreview.vue:256
+msgid "Today, 10:42"
+msgstr "Aujourd'hui, 10 h 42"
+
+#: desk/src/stores/statusExpiry.ts:72
+#, python-brace-format
+msgid "tomorrow at {0}"
+msgstr "demain à {0}"
+
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.py:253
+msgid "Too many pinned articles"
+msgstr "Trop d'articles épinglés"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue:91
+msgid "Try other words, or ask our team."
+msgstr "Essayez d'autres mots, ou demandez à notre équipe."
+
+#: desk/src/pages/setup/SetupEmailStep.vue:177
+msgid "Turning emails into tickets…"
+msgstr "Transformation des e-mails en tickets…"
+
+#: desk/src/pages/knowledge-base/Article.vue:879
+msgid "Unpin from home page"
+msgstr "Désépingler de la page d'accueil"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppContent.vue:138
+msgid "Unsupported message"
+msgstr "Message non pris en charge"
+
+#: studio/helpdesk/stores/views.ts:252
+msgid "Untitled view"
+msgstr "Vue sans titre"
+
+#: shared/src/settings/pinnedListText.ts:26
+#, python-brace-format
+msgid "Up to {0} pinned articles will appear as featured articles on your knowledge base home page, in this order."
+msgstr "Jusqu'à {0} articles épinglés apparaîtront en vedette sur la page d'accueil de votre base de connaissances, dans cet ordre."
+
+#: desk/src/pages/knowledge-base/Article.vue:270
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:68
+msgid "Update access"
+msgstr "Modifier l'accès"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:21
+msgid "Updated for you"
+msgstr "Mis à jour pour vous"
+
+#: helpdesk/api/knowledge_base.py:267
+msgid "Upload a PNG, JPG or SVG image"
+msgstr "Chargez une image PNG, JPG ou SVG"
+
+#: shared/src/IconPicker.vue:68 shared/src/IconPicker.vue:75
+msgid "Upload an icon"
+msgstr "Charger une icône"
+
+#: shared/src/IconPicker.vue:206
+#, python-brace-format
+msgid "Uploaded icon {0}"
+msgstr "Icône {0} chargée"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue:320
+#, python-brace-format
+msgid "Uploading… {0}%"
+msgstr "Chargement… {0} %"
+
+#. Label of the prefer_knowledge_base (Check) field in DocType 'HD Settings'
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.json:280
+#: shared/src/settings/PortalPermissionsForm.vue:95
+msgid "Use knowledge base as customer home"
+msgstr "Utiliser la base de connaissances comme accueil du client"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:5
+msgid "Via Customer Portal field is now called Source"
+msgstr "Le champ « Via portail client » s'appelle désormais Source"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:6
+msgid "Via Customer Portal is now Source"
+msgstr "« Via portail client » est désormais Source"
+
+#: studio/helpdesk/components/list/PortalViewBreadcrumbs.vue:57
+msgid "View actions"
+msgstr "Voir les actions"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:126
+msgid "View as Markdown"
+msgstr "Voir en Markdown"
+
+#: studio/helpdesk/stores/views.ts:185
+msgid "View created"
+msgstr "Vue créée"
+
+#: studio/helpdesk/stores/views.ts:211
+msgid "View deleted"
+msgstr "Vue supprimée"
+
+#: studio/helpdesk/stores/settings/organization.ts:45
+msgid "View Organization"
+msgstr "Voir l'organisation"
+
+#: studio/helpdesk/stores/settings/organization.ts:50
+msgid "View the organizations you belong to and their members."
+msgstr "Consultez les organisations auxquelles vous appartenez et leurs membres."
+
+#: studio/helpdesk/stores/views.ts:200
+msgid "View updated"
+msgstr "Vue mise à jour"
+
+#: studio/helpdesk/stores/settings/organization.ts:55
+msgid "View your organization's members and tickets."
+msgstr "Consultez les membres et les tickets de votre organisation."
+
+#: shared/src/settings/KnowledgeBaseForm.vue:206
+msgid "Visitors who aren't logged in will be able to mark articles as helpful or not."
+msgstr "Les visiteurs non connectés pourront indiquer si un article est utile ou non."
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppContent.vue:104
+msgid "Voice message"
+msgstr "Message vocal"
+
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.py:170
+msgid "Voting requires an account"
+msgstr "Voter nécessite un compte"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:70
+msgid "We will reach out to your Frappe Cloud account email."
+msgstr "Nous vous écrirons à l'adresse e-mail de votre compte Frappe Cloud."
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:729
+msgid "Webhook retries keep failing"
+msgstr "Les nouvelles tentatives du webhook échouent toujours"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:710
+msgid "Weight updated for the selected articles."
+msgstr "Poids mis à jour pour les articles sélectionnés."
+
+#: desk/src/pages/knowledge-base/Article.vue:551
+msgid "Weight updated."
+msgstr "Poids mis à jour."
+
+#: desk/src/pages/knowledge-base/Article.vue:98
+#, python-brace-format
+msgid "Weight {0}"
+msgstr "Poids {0}"
+
+#: desk/src/pages/setup/SetupPreview.vue:500
+msgid "Welcome! Please sign in to continue."
+msgstr "Bienvenue ! Connectez-vous pour continuer."
+
+#: desk/src/components/banners/TicketSourceBanner.vue:10
+msgid "What changed"
+msgstr "Ce qui a changé"
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:92
+#, python-brace-format
+msgid "What should happen to the articles in {0}?"
+msgstr "Que faire des articles de {0} ?"
+
+#. Description of the 'Source Search' (Data) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:474
+msgid "What the customer searched for, cut to 140 characters."
+msgstr "Ce que le client a recherché, tronqué à 140 caractères."
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:12
+msgid "What would help you decide?"
+msgstr "Qu'est-ce qui vous aiderait à décider ?"
+
+#: desk/src/pages/setup/SetupPreview.vue:7
+msgid "What your customers see"
+msgstr "Ce que voient vos clients"
+
+#: desk/src/pages/setup/SetupPreview.vue:7
+msgid "What your team sees"
+msgstr "Ce que voit votre équipe"
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:5
+msgid "What's your company called?"
+msgstr "Comment s'appelle votre entreprise ?"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/api.py:293
+msgid "WhatsApp tickets cannot be merged"
+msgstr "Les tickets WhatsApp ne peuvent pas être fusionnés"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/api.py:426
+msgid "WhatsApp tickets cannot be split"
+msgstr "Les tickets WhatsApp ne peuvent pas être scindés"
+
+#. Description of the 'Entry Point' (Select) field in DocType 'HD Ticket'
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.json:448
+msgid ""
+"Where the customer started when they raised this ticket in the portal. Empty for tickets from outside the portal.\n"
+"<ul><li><b>Article</b>: an article page</li><li><b>Search</b>: knowledge base search</li><li><b>Ticket List</b>: their ticket list</li><li><b>Closed Ticket</b>: a closed ticket they could not reply to</li><li><b>Direct</b>: the new ticket page with no source</li><li><b>External</b>: a link from another site</li></ul>"
+msgstr ""
+"Où le client a commencé lorsqu'il a ouvert ce ticket depuis le portail. Vide pour les tickets venus de l'extérieur du portail.\n"
+"<ul><li><b>Article</b> : une page d'article</li><li><b>Recherche</b> : recherche dans la base de connaissances</li><li><b>Liste des tickets</b> : sa liste de tickets</li><li><b>Ticket fermé</b> : un ticket fermé auquel il ne pouvait pas répondre</li><li><b>Direct</b> : la nouvelle page de ticket sans source</li><li><b>Externe</b> : un lien depuis un autre site</li></ul>"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:124
+msgid "Without a connected mailbox, no tickets will be created from email. You can connect one from Settings."
+msgstr "Sans boîte aux lettres connectée, aucun ticket ne sera créé à partir des e-mails. Vous pouvez en connecter une depuis les Paramètres."
+
+#: desk/src/components/Settings/General/components/WorkflowSettings.vue:4
+msgid "Workflow Settings"
+msgstr "Paramètres du flux de travail"
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:91
+msgid "Yes reply"
+msgstr "Oui, répondre"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleFeedback.vue:50
+msgid "Yes, it was helpful"
+msgstr "Oui, c'était utile"
+
+#: helpdesk/api/customer.py:211 helpdesk/api/customer.py:295
+msgid "You are not permitted to change member roles"
+msgstr "Vous n'êtes pas autorisé à modifier les rôles des membres"
+
+#: helpdesk/api/customer.py:339
+msgid "You are not permitted to change the organization's logo"
+msgstr "Vous n'êtes pas autorisé à modifier le logo de l'organisation"
+
+#: helpdesk/api/customer.py:168 helpdesk/api/customer.py:204
+#: helpdesk/api/customer.py:321
+msgid "You are not permitted to invite members"
+msgstr "Vous n'êtes pas autorisé à inviter des membres"
+
+#: helpdesk/api/customer.py:469
+#, python-brace-format
+msgid "You are not permitted to manage {0}"
+msgstr "Vous n'êtes pas autorisé à gérer {0}"
+
+#: helpdesk/api/customer.py:308
+msgid "You are not permitted to remove members"
+msgstr "Vous n'êtes pas autorisé à retirer des membres"
+
+#: desk/src/pages/setup/SetupPasswordStep.vue:9
+msgid "You are signed in, but have no password yet. Set one so you can sign in again from any device."
+msgstr "Vous êtes connecté, mais vous n'avez pas encore de mot de passe. Définissez-en un pour pouvoir vous reconnecter depuis n'importe quel appareil."
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:284
+msgid "You can connect a mailbox and invite agents from Settings at any time."
+msgstr "Vous pouvez connecter une boîte aux lettres et inviter des agents depuis les Paramètres à tout moment."
+
+#: desk/src/pages/setup/Setup.vue:87
+msgid "You can do all of this later from Settings."
+msgstr "Vous pourrez tout faire plus tard depuis les Paramètres."
+
+#: helpdesk/api/customer.py:253
+#, python-brace-format
+msgid "You can invite up to {0} people an hour"
+msgstr "Vous pouvez inviter jusqu'à {0} personnes par heure"
+
+#: helpdesk/api/customer.py:216
+#, python-brace-format
+msgid "You can invite up to {0} people at a time"
+msgstr "Vous pouvez inviter jusqu'à {0} personnes à la fois"
+
+#: helpdesk/helpdesk/doctype/hd_article/hd_article.py:252
+#: shared/src/settings/PinnedListDialog.vue:280
+#, python-brace-format
+msgid "You can pin up to {0} articles"
+msgstr "Vous pouvez épingler jusqu'à {0} articles"
+
+#: helpdesk/api/customer.py:482
+msgid "You cannot change your own role"
+msgstr "Vous ne pouvez pas modifier votre propre rôle"
+
+#: desk/src/components/banners/TicketSourceBanner.vue:38
+msgid "You only need to update your own customizations. These still use the old field:"
+msgstr "Il suffit de mettre à jour vos propres personnalisations. Celles-ci utilisent encore l'ancien champ :"
+
+#: desk/src/pages/setup/SetupPreview.vue:184
+#, python-brace-format
+msgid "You · {0}"
+msgstr "Vous · {0}"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue:145
+msgid "You'll see your organization here once someone adds you to one."
+msgstr "Votre organisation apparaîtra ici dès qu'on vous y ajoutera."
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:277
+msgid "You've invited 1 agent. Connect a mailbox from Settings to turn emails into tickets."
+msgstr "Vous avez invité 1 agent. Connectez une boîte aux lettres depuis les Paramètres pour transformer les e-mails en tickets."
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:280
+#, python-brace-format
+msgid "You've invited {0} agents. Connect a mailbox from Settings to turn emails into tickets."
+msgstr "Vous avez invité {0} agents. Connectez une boîte aux lettres depuis les Paramètres pour transformer les e-mails en tickets."
+
+#: desk/src/pages/setup/SetupWorkspaceStep.vue:29
+msgid "Your help portal lives at"
+msgstr "Votre portail d'aide se trouve à l'adresse"
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:271
+msgid "Your mailbox is connected, and you've invited 1 agent."
+msgstr "Votre boîte aux lettres est connectée et vous avez invité 1 agent."
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:272
+#, python-brace-format
+msgid "Your mailbox is connected, and you've invited {0} agents."
+msgstr "Votre boîte aux lettres est connectée et vous avez invité {0} agents."
+
+#: desk/src/pages/setup/SetupDoneDialog.vue:274
+msgid "Your mailbox is connected. New emails will arrive as tickets."
+msgstr "Votre boîte aux lettres est connectée. Les nouveaux e-mails arriveront sous forme de tickets."
+
+#: helpdesk/integrations/whatsapp/messages.py:58
+msgid "Your previous ticket #{{ closed_ticket }} is closed. Do you want to raise a new one?"
+msgstr "Votre ticket précédent #{{ closed_ticket }} est fermé. Voulez-vous en ouvrir un nouveau ?"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:646
+#, python-brace-format
+msgid "{0} archived articles are linked to tickets. Deleting them removes them from those tickets."
+msgstr "{0} articles archivés sont liés à des tickets. Les supprimer les retire de ces tickets."
+
+#: desk/src/utils.ts:572
+#, python-brace-format
+msgid "{0} articles are linked to tickets. Archive them to keep the links, or delete them and remove them from those tickets."
+msgstr "{0} articles sont liés à des tickets. Archivez-les pour conserver les liens, ou supprimez-les et retirez-les de ces tickets."
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:65
+#, python-brace-format
+msgid "{0} becomes the number of the customer's closed ticket, for example #0003."
+msgstr "{0} devient le numéro du ticket fermé du client, par exemple #0003."
+
+#: helpdesk/integrations/whatsapp/messages.py:38
+#, python-brace-format
+msgid "{0} can have at most {1} characters"
+msgstr "{0} peut comporter au maximum {1} caractères"
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:155
+#, python-brace-format
+msgid "{0} closed the ticket"
+msgstr "{0} a fermé le ticket"
+
+#: desk/src/components/knowledge-base/DeleteCategoryModal.vue:93
+#, python-brace-format
+msgid "{0} has no articles."
+msgstr "{0} ne contient aucun article."
+
+#: helpdesk/api/knowledge_base.py:944
+#, python-brace-format
+msgid "{0} has subcategories, and {1} is a subcategory. Move its subcategories first, or merge into a top-level category."
+msgstr "{0} contient des sous-catégories, et {1} est une sous-catégorie. Déplacez d'abord ses sous-catégories, ou fusionnez-la dans une catégorie de premier niveau."
+
+#: desk/src/pages/setup/SetupTeamStep.vue:62
+#, python-brace-format
+msgid "{0} invites could not be sent"
+msgstr "{0} invitations n'ont pas pu être envoyées"
+
+#: helpdesk/api/customer.py:487
+#, python-brace-format
+msgid "{0} is not a member of {1}"
+msgstr "{0} n'est pas membre de {1}"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:249
+#, python-brace-format
+msgid "{0} is now a category"
+msgstr "{0} est désormais une catégorie"
+
+#: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:798
+#, python-brace-format
+msgid "{0} is now a subcategory and was unpinned from the knowledge base home"
+msgstr "{0} est désormais une sous-catégorie et a été retirée de l'accueil de la base de connaissances"
+
+#: studio/helpdesk/studio_page/article/article.ts:31
+#, python-brace-format
+msgid "{0} minutes to read"
+msgstr "{0} minutes de lecture"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:326
+#, python-brace-format
+msgid "{0} of {0}"
+msgstr "{0} sur {0}"
+
+#: studio/helpdesk/studio_page/ticket/ticket.ts:155
+#, python-brace-format
+msgid "{0} reopened the ticket"
+msgstr "{0} a rouvert le ticket"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:453
+#, python-brace-format
+msgid "{0} replies once invited"
+msgstr "{0} réponses une fois invités"
+
+#: studio/helpdesk/composables/useTicketDetails.ts:186
+#, python-brace-format
+msgid "{0} tomorrow"
+msgstr "{0} demain"
+
+#: studio/helpdesk/stores/settings/organization.ts:179
+#, python-brace-format
+msgid "{0} will get access to tickets raised by everyone in the organization."
+msgstr "{0} aura accès aux tickets ouverts par tous les membres de l'organisation."
+
+#: studio/helpdesk/stores/settings/organization.ts:192
+#, python-brace-format
+msgid "{0} will lose access to this organization's tickets."
+msgstr "{0} perdra l'accès aux tickets de cette organisation."
+
+#: studio/helpdesk/stores/settings/organization.ts:180
+#, python-brace-format
+msgid "{0} will only see their own tickets going forward."
+msgstr "{0} ne verra désormais que ses propres tickets."
+
+#: helpdesk/helpdesk/doctype/hd_article_category/hd_article_category.py:362
+#, python-brace-format
+msgid "{0} would be left empty. Move or add an article to it first"
+msgstr "{0} resterait vide. Déplacez-y ou ajoutez-y d'abord un article"
+
+#: desk/src/pages/setup/SetupPreviewDesk.vue:91
+#, python-brace-format
+msgid "{0}/10 steps"
+msgstr "{0}/10 étapes"
+
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:57
+#, python-brace-format
+msgid "{0}: No footer column is titled {1}"
+msgstr "{0} : aucune colonne de pied de page ne porte le titre {1}"
+
+#: helpdesk/helpdesk/doctype/hd_settings/hd_settings.py:72
+#, python-brace-format
+msgid "{0}: Start with http://, https://, mailto: or /"
+msgstr "{0} : doit commencer par http://, https://, mailto: ou /"
+
+#: shared/src/utils.ts:203
+#, python-brace-format
+msgid "{0}m {1}s"
+msgstr "{0} min {1} s"
+
+#: shared/src/settings/FooterSettings.vue:17
+msgid "© 2026 Your company"
+msgstr "© 2026 Votre entreprise"

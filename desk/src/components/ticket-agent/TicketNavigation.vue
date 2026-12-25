@@ -1,7 +1,4 @@
 <template>
-  <!-- //// Neoffice — plain quotes instead of backticks: the .vue extractor only reads quoted msgids (this one reached fr.po only through the committed build); same msgid -->
-  <!-- //// Neoffice — plain quotes instead of backticks (see above); same msgid -->
-  <!-- 16 commented this whole block out; a comment cannot hold another one, so the markers sit above it. -->
   <!-- <div
     v-if="ticketsToNavigate.data?.length > 1"
     class="flex gap-1 rtl:flex-row-reverse"
@@ -9,7 +6,7 @@
     <Tooltip
       :text="
         getPreviousTicket()
-          ? __('Go to previous ticket (Shift + <)')
+          ? __(`Go to previous ticket (Shift + <)`)
           : __('No previous ticket')
       "
       :disabled="disableLeftCondition"
@@ -27,7 +24,7 @@
     <Tooltip
       :text="
         getNextTicket()
-          ? __('Go to next ticket (Shift + >)')
+          ? __(`Go to next ticket (Shift + >)`)
           : __('No next ticket')
       "
       :disabled="disableRightCondition"

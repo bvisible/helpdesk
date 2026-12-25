@@ -25,12 +25,14 @@
     :on-search="openSearch"
     @failed="failed = true"
   />
-  <CommandPalette v-if="!failed" />
+  <HDCommandPalette v-if="!failed" />
   <!-- //// Neoffice — upstream mounts the settings window (SLA policies, teams, e-mail accounts, assignment
        //// rules…) in its own Sidebar.vue, which the cockpit replaces: with the cockpit loaded, the palette's
        //// « Paramètres » entries and every « manage » link set showSettingsModal and nothing opened (seen on
        //// osiris on 2026-11-13). The fallback Sidebar mounts its own, hence the same v-if as the palette. -->
   <SettingsModal v-if="!failed" v-model="showSettingsModal" />
+  <!-- //// Neoffice — same reason: the palette's « Keyboard shortcuts » opened nothing, its window lives in Sidebar.vue. -->
+  <ShortcutsModal v-if="!failed" v-model="showShortcutsModal" />
 </template>
 
 <script setup lang="ts">
@@ -43,10 +45,10 @@
  */
 import Sidebar from "@/components/layouts/Sidebar.vue";
 import NeoCockpitBridge from "@/components/NeoCockpitBridge.vue";
-//// Neoffice — upstream v1.31.0 replaced command-palette/CP.vue (a v-model dialog)
-//// with CommandPalette.vue, a self-contained component opened through
-//// useCommandPalette().openPalette(). The cockpit's search box calls openPalette().
-import CommandPalette from "@/components/command-palette/CommandPalette.vue";
+//// Neoffice — upstream's palette is a self-contained component opened through
+//// useCommandPalette().openPalette(), which the cockpit's search box calls (HDCommandPalette.vue
+//// since v16.4.0, drawn with frappe-ui's own CommandPalette). Upstream mounts it in AppSidebar.vue.
+import HDCommandPalette from "@/components/command-palette/HDCommandPalette.vue";
 import { openPalette } from "@/components/command-palette/useCommandPalette";
 //// Neoffice — the shell's search field is the desk's answering bar (20.12.2026, « one bar »), with the group « In Helpdesk » that
 //// gives it what the palette's field found (shellGroup.ts); the palette stays on its own keys and answers when the bar does not open.
@@ -56,9 +58,10 @@ import type { SearchItem } from "@/components/command-palette/paletteTypes";
 import { call } from "frappe-ui";
 //// Neoffice — the settings window, mounted here while the cockpit replaces Sidebar.vue (see the template)
 import SettingsModal from "@/components/Settings/SettingsModal.vue";
-import { showSettingsModal } from "@/components/Settings/settingsModal";
+import { setActiveSettingsTab, showSettingsModal } from "@/components/Settings/settingsModal";
+import ShortcutsModal from "@/components/modals/ShortcutsModal.vue";
 
-import { agentPortalSidebarOptions } from "@/components/layouts/layoutSettings";
+import { agentPortalSidebarOptions, showShortcutsModal } from "@/components/layouts/layoutSettings";
 import { useAuthStore } from "@/stores/auth";
 import { useRouter, useRoute } from "vue-router";
 import { ref, computed, onMounted } from "vue";
@@ -147,4 +150,12 @@ const group = helpdeskGroup({
 });
 
 onMounted(() => whenShellBar((bar) => bar.register(group)));
+
+//// Neoffice — back from the sign-in page of a mail provider: upstream's Sidebar.vue, which the cockpit replaces, opens
+//// the settings on the mailboxes (the panel reads ?email_oauth itself). Without it the agent came back to a bare ticket list.
+onMounted(() => {
+  if (!route.query.email_oauth) return;
+  setActiveSettingsTab("Email Accounts");
+  showSettingsModal.value = true;
+});
 </script>

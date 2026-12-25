@@ -220,8 +220,6 @@
                 </span>
                 <IconDot v-if="isMobileView" class="h-4 w-4 text-ink-gray-5" />
 
-                <!-- //// Neoffice — upstream glued the count to "views" in plain English; one msgid now, so the French catalogue reaches it (same pass as 71a5669d9) -->
-                <!-- //// 16 does it itself (viewsLabel, translated); our "{0} views" msgid is the plural it uses -->
                 <span
                   v-if="isMobileView"
                   class="text-p-xs text-ink-gray-4 items-center"
@@ -533,8 +531,6 @@ function save(values: Record<string, string | number>, message: string) {
       onSuccess: (doc: Article) => {
         article.data.modified = doc.modified;
         article.data.published_on = doc.published_on;
-        //// Neoffice — wrapped in __(): upstream shows these two toasts in English on every non-English site.
-        //// 16 rewrote them: save() receives an already translated message.
         // unpublishing unpins
         article.data.pinned = doc.pinned;
         toast.success(message);
@@ -574,9 +570,9 @@ function handleMoveToCategory(category: string) {
       onSuccess: () => {
         article.reload();
         moveToModal.value = restoreModal.value = false;
-        //// Neoffice — plain quotes instead of backticks: in a .vue script only a quoted literal
-        //// reaches the catalogue (the msgid was missing from fr.po).
         toast.success(
+          //// Neoffice — plain quotes instead of backticks: in a .vue script only a quoted literal
+          //// reaches the catalogue (the msgid was missing from fr.po).
           restoring
             ? __("Article restored as a draft.")
             : __("Article has been successfully moved.")

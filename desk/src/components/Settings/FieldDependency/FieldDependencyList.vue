@@ -43,7 +43,6 @@
         </div>
 
         <!-- Empty State -->
-        <!-- //// Neoffice — upstream wrote title and description in plain English; wrapped so the French catalogue reaches them (same pass as 71a5669d9) -->
         <EmptyState
           v-if="
             !fieldDependenciesList.loading &&
@@ -51,8 +50,9 @@
           "
           variant="badge"
           :icon="FieldDependencyIcon"
-          :title="__('No field dependency found')"
-          :description="__('Add one to get started.')"
+          :title="__('No field dependencies found')"
+          :on-create="() => $emit('update:step', 'fd')"
+          documentation-link="https://docs.frappe.io/helpdesk/field-dependency"
         />
 
         <div
@@ -85,9 +85,13 @@
                   <span>{{ getFieldDependencyLabel(row.name) }}</span>
                 </div>
                 <div class="col-span-2 flex items-center gap-1">
-                  <Avatar size="sm" :image="row.owner" :label="row.owner" />
+                  <Avatar
+                    size="sm"
+                    :image="getUser(row.owner).user_image"
+                    :label="getUser(row.owner).full_name"
+                  />
                   <span class="text-base text-ink-gray-7 truncate">{{
-                    row.owner
+                    getUser(row.owner).full_name
                   }}</span>
                 </div>
                 <div
@@ -145,7 +149,7 @@ import {
   Switch,
   toast,
 } from "frappe-ui";
-import EmptyState from "@/components/EmptyState.vue";
+import EmptyState from "@helpdesk/shared/EmptyState.vue";
 import { getFieldDependencyLabel, ConfirmDelete } from "@/utils";
 import { onMounted, ref } from "vue";
 import { fieldDependenciesList } from "./fieldDependency";
@@ -154,6 +158,9 @@ import SettingsLayoutBase from "@/components/layouts/SettingsLayoutBase.vue";
 //// Neoffice — removed (34afea6c1 "Merge upstream develop up to 2026-06-02 (c778f533b)"): upstream added its own __ import during the same i18n work; the merge kept ours below rather than importing __ twice
 //// Neoffice — added: __() import for the i18n pass below (71a5669d9 "fix(i18n): 341 visible strings of the SPA never went through __()")
 import { __ } from "@/translation";
+import { useUserStore } from "@/stores/user";
+
+const { getUser } = useUserStore();
 
 onMounted(() => {
   fieldDependenciesList.reload();

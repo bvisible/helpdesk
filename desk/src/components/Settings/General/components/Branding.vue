@@ -49,13 +49,10 @@
 import { inject, ref, watch } from "vue";
 import LogoUpload from "./LogoUpload.vue";
 import { createResource, toast } from "frappe-ui";
+import { __ } from "@/translation";
 import { useConfigStore } from "@/stores/config";
 import { HDSettingsSymbol } from "@/types";
 import { BRAND_NAME_MAX_LENGTH } from "@/utils";
-// //// Neoffice — import repositioned by the upstream merge (34afea6c1
-// //// "Merge upstream develop up to 2026-06-02"); needed for this file's
-// //// settings labels (41fb04e59 "fix(i18n): finish the SPA pass").
-import { __ } from "@/translation";
 
 const configStore = useConfigStore();
 const settingsData = inject(HDSettingsSymbol);

@@ -612,15 +612,16 @@ def get_ticket_channel_chart_data(
     """
     result = frappe.get_all(
         HD_TICKET,
-        fields=["via_customer_portal as channel ", COUNT_NAME],
+        fields=["source as channel", COUNT_NAME],
         filters=filters,
-        group_by="via_customer_portal",
-        order_by="via_customer_portal desc",
+        group_by="source",
+        order_by=COUNT_DESC,
     )
 
     for row in result:
-        # //// Neoffice — the channel is the slice label of the pie chart: wrapped
-        row.channel = _("Portal") if row.channel == 1 else _("Email")
+        # //// Neoffice — the channel is the slice label of the pie chart: wrapped. The words are the
+        # //// options of the ticket's `source` field, so the catalogue already has them.
+        row.channel = _(row.channel or "Email")
 
     return get_pie_chart_config(
         result,

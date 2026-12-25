@@ -103,16 +103,15 @@
         />
       </div>
       <!-- Empty State -->
-      <!-- //// Neoffice — upstream wrote title and description in plain English; wrapped so the French catalogue reaches them (same pass as 71a5669d9) -->
       <EmptyState
         v-if="!teams.loading && !teams.data?.length"
         variant="badge"
         :icon="AgentIcon"
-        :title="__('No team found')"
-        :description="
-          teamsSearchQuery.length
-            ? __('Try a different search.')
-            : __('Add one to get started.')
+        :title="__('No teams found')"
+        :on-create="() => emit('update:step', 'new-team', '')"
+        documentation-link="https://docs.frappe.io/helpdesk/team"
+        :on-clear-filters="
+          teamsSearchQuery ? () => (teamsSearchQuery = '') : undefined
         "
       />
     </template>
@@ -130,9 +129,9 @@
 
 <script setup lang="ts">
 import AgentIcon from "@/components/icons/AgentIcon.vue";
-import EmptyState from "@/components/EmptyState.vue";
 import EditIcon from "@/components/icons/EditIcon.vue";
 import SettingsLayoutBase from "@/components/layouts/SettingsLayoutBase.vue";
+import EmptyState from "@helpdesk/shared/EmptyState.vue";
 import { __ } from "@/translation";
 import { TeamListResourceSymbol } from "@/types";
 import { ConfirmDelete } from "@/utils";

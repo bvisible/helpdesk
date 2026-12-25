@@ -58,6 +58,7 @@ import SetContactPhoneModal from "@/components/ticket/SetContactPhoneModal.vue";
 import { useActiveViewers } from "@/composables/realtime";
 import {
   reloadTicket,
+  reloadTicketTags,
   revalidateTicket,
   useTicket,
 } from "@/composables/useTicket";
@@ -67,6 +68,8 @@ import {
 } from "@/composables/useTicketNavigation";
 import { globalStore } from "@/stores/globalStore";
 import { useTelephonyStore } from "@/stores/telephony";
+import { useUserStore } from "@/stores/user";
+import { __ } from "@/translation";
 import {
   AssigneeSymbol,
   Customizations,
@@ -85,11 +88,9 @@ import {
 import { computed, onBeforeUnmount, onMounted, provide, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { showCommentBox, showEmailBox } from "./modalStates";
-//// Neoffice — import added for the update toast below (same pass as 71a5669d9).
-import { __ } from "@/translation";
 
 const telephonyStore = useTelephonyStore();
-
+const { getUser } = useUserStore();
 const { $socket } = globalStore();
 
 const props = defineProps({
@@ -220,6 +221,7 @@ onMounted(() => {
 
   $socket.on("ticket_update", onTicketUpdate);
   $socket.on("helpdesk:ticket-update", onHelpdeskTicketUpdate);
+  $socket.on("doc_update", onDocUpdate);
 });
 
 onBeforeUnmount(() => {
@@ -229,17 +231,28 @@ onBeforeUnmount(() => {
 
   $socket.off("ticket_update", onTicketUpdate);
   $socket.off("helpdesk:ticket-update", onHelpdeskTicketUpdate);
+  $socket.off("doc_update", onDocUpdate);
 });
 
 function onTicketUpdate(data: TicketUpdateData) {
   if (data.ticket_id === ticket.value?.name) {
-    //// Neoffice — upstream wrote the toast in plain English (a template literal); one msgid now,
-    //// so the French catalogue reaches it (same pass as 71a5669d9). The field arrives as the
-    //// sender's English label (TicketDetailsTab, TicketHeader), translated here for the reader.
     toast.info(
-      __("User {0} updated {1} to {2}", data.user, __(data.field), data.value)
+      __("{0} updated {1} to {2}", [
+        getUser(data.user).full_name,
+        //// Neoffice — the field arrives as the sender's English label (TicketDetailsTab,
+        //// TicketHeader), translated here for the reader.
+        __(data.field),
+        data.value,
+      ])
     );
   }
+}
+
+// Another agent's tag change sends only doc_update. The picker reloads its own chips,
+// but the palette and the tag event read the doc, so its tags follow here.
+function onDocUpdate(data: { doctype: string; name: string }) {
+  if (data.doctype === "HD Ticket" && data.name === props.ticketId)
+    reloadTicketTags(props.ticketId);
 }
 
 function onHelpdeskTicketUpdate(data: { ticket_id: string }) {
