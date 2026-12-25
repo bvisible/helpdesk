@@ -66,6 +66,28 @@ Decisions taken in this merge:
 | `helpdesk/hooks.py` | absent | `"frappe\.core\.doctype\.communication\.email\.make"` | 2026-12-25: one override wins, and it is neoffice_theme's; to put back the day the whatsapp app is installed |
 | `desk/src/components/NeoCockpitHDSidebar.vue` | present | `route\.query\.email_oauth` | 2026-12-25: the return from a mail provider opens the mailboxes; upstream does it in the Sidebar.vue the cockpit replaces |
 
+### Upstream merge of 2026-12-25 — `v15.3.1` (upstream `version-15`)
+
+**Merged**: `upstream/version-15` at `4d85375e4` (tag `v15.3.1`), 36 commits on top of `v15.3.0`. 3 conflicted files.
+`version-15-hotfix` is one commit ahead (`af5e088e7`, the token of upstream's own release workflow): nothing to take.
+
+What upstream changed that matters to us:
+
+- A saved reply is rendered in a bare Jinja sandbox: the ticket's and the agent's fields only, no `frappe` object. A
+  saved reply that called a method of the site now shows an error instead of its result.
+- `show_outside_hours_banner` asks whether the caller may read the ticket; the export of tickets is a POST.
+- An attachment of a reply keeps its own name; an encoded mail attached to a bounce is decoded before it is read.
+- The assignment rule of a team is disabled while the team has no agent, and kept when its deletion is refused.
+- The custom field `Tag-color` is not created where Frappe's own Tag has a `color` (Frappe 16).
+
+Decisions taken in this merge:
+
+- `TicketMergeModal.vue`: upstream's rewritten window; only the title of the dialog keeps our `__()`.
+- `overrides/email_account.py`: both imports (`automatic_sender` is ours, `ENCODINGS` theirs).
+- `main.pot`: merged entry by entry (`po_merge3.py`: 1 840 upstream, 359 ours only).
+- `NeoCockpitHDSidebar.vue`: the shortcuts window is mounted, like the settings window: the palette's « Keyboard
+  shortcuts » opened nothing, because that window lives in the `Sidebar.vue` the cockpit replaces.
+
 ### Upstream merge of 2026-12-11 — `v15.3.0` (upstream `version-15`)
 
 **Merged**: `upstream/version-15` at `c7ea71d7e` (tag `v15.3.0`), 79 commits on top of `v15.1.0`. 15 conflicted
