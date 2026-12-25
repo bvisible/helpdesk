@@ -67,7 +67,7 @@ Decisions taken in this merge:
 | `desk/src/components/NeoCockpitHDSidebar.vue` | present | `route\.query\.email_oauth` | 2026-12-25: the return from a mail provider opens the mailboxes; upstream does it in the Sidebar.vue the cockpit replaces |
 | `helpdesk/api/suspended_email.py` | present | `emails = get_helpdesk_inboxes\(\) and frappe\.get_all` | 2026-12-25: without an inbox, "Mark as spam" deleted a portal ticket and held its message nowhere; to drop once upstream refuses it itself (`helpdesk/tests/test_spam_needs_an_inbox.py`) |
 | `helpdesk/hooks.py` | absent | `"source": r?"/helpdesk/my-tickets` | 2026-12-25: the customer's one support page is /my-requests (neoffice_theme); a redirect to upstream's /help portal is read before the theme's page |
-| `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py` | present | `/helpdesk/my-tickets/\{self\.name\}` | 2026-12-25: the same decision for the link the ticket e-mails carry |
+| `helpdesk/utils.py` | present | `CUSTOMER_PORTAL_ROOT = "/helpdesk"` | 2026-12-25: the same decision for the links the ticket e-mails and the invitations carry |
 
 ### Upstream merge of 2026-12-25 — `v15.3.1` (upstream `version-15`)
 

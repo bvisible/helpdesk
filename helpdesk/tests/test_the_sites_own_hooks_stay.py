@@ -2,6 +2,9 @@
 import frappe
 from frappe.tests import IntegrationTestCase
 
+from helpdesk.helpdesk.doctype.hd_settings.helpers import KNOWLEDGE_BASE_HOME
+from helpdesk.utils import CUSTOMER_PORTAL_ROOT
+
 EMAIL_MAKE = "frappe.core.doctype.communication.email.make"
 
 
@@ -31,3 +34,8 @@ class TestTheSitesOwnHooksStay(IntegrationTestCase):
         self.assertEqual(
             [s for s in sources if s.startswith("/helpdesk/my-tickets")], []
         )
+
+    def test_an_invited_customer_lands_on_the_sites_own_support_page(self) -> None:
+        """/helpdesk is the address neoffice_theme sends a customer on from, to /my-requests; the articles keep their own home."""
+        self.assertEqual(CUSTOMER_PORTAL_ROOT, "/helpdesk")
+        self.assertEqual(KNOWLEDGE_BASE_HOME, "/help")

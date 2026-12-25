@@ -17,7 +17,9 @@ from phonenumbers import NumberParseException
 from phonenumbers import PhoneNumberFormat as PNF
 from pypika.functions import Replace
 
-CUSTOMER_PORTAL_ROOT = "/help"
+# //// Neoffice — upstream says "/help", its own customer portal. Ours is /my-requests, inside the site: neoffice_theme sends a
+# //// customer there from /helpdesk, so the e-mails and the invitations keep that address, as on version-15.
+CUSTOMER_PORTAL_ROOT = "/helpdesk"
 
 
 def check_permissions(doctype, parent, doc=None):

@@ -144,7 +144,8 @@ def get_rendered_banner_msg(ticket_id):
     }
 
 
-KNOWLEDGE_BASE_HOME = CUSTOMER_PORTAL_ROOT
+# //// Neoffice — upstream: CUSTOMER_PORTAL_ROOT, which is not the articles' home any more (helpdesk/utils.py).
+KNOWLEDGE_BASE_HOME = "/help"
 TICKETS_HOME = f"{CUSTOMER_PORTAL_ROOT}/my-tickets"
 
 
