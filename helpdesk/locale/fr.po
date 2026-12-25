@@ -11401,3 +11401,90 @@ msgstr "utilisateur1@exemple.com, utilisateur2@exemple.com, ..."
 #, python-brace-format
 msgid "{0}m {1}s"
 msgstr "{0} min {1} s"
+
+#: desk/src/components/Settings/SavedReplies/components/ActionValue.vue:1
+msgid "a value"
+msgstr "une valeur"
+
+#: desk/src/components/ListViewBuilder.vue:1
+#, python-brace-format
+msgid "Are you sure you want to delete {0} item(s)?"
+msgstr "Voulez-vous vraiment supprimer {0} élément(s) ?"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:1
+msgid "child"
+msgstr "enfant"
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:1
+#, python-brace-format
+msgid "Field `{0}` is internal and cannot be shown to customers."
+msgstr "Le champ `{0}` est interne et ne peut pas être montré aux clients."
+
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:1
+msgid ""
+"Hello {{ contact }}, \n"
+"\n"
+"We are sorry for the inconvenience, we will get back to you soon. \n"
+"\n"
+"Regards, \n"
+"{{ full_name }}"
+msgstr ""
+"Bonjour {{ contact }}, \n"
+"\n"
+"Nous sommes désolés pour le désagrément, nous reviendrons vers vous rapidement. \n"
+"\n"
+"Cordialement, \n"
+"{{ full_name }}"
+
+#: desk/src/pages/contact/Contact.vue:1
+#, python-brace-format
+msgid "Last seen {0}"
+msgstr "Vu pour la dernière fois {0}"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:1
+#, python-brace-format
+msgid "Pick a ticket below. Everything in #{0} will move into it."
+msgstr "Choisissez un ticket ci-dessous. Tout le contenu de #{0} y sera déplacé."
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1
+#, python-brace-format
+msgid "The selected customer {0} is not linked to the contact {1}."
+msgstr "Le client {0} sélectionné n'est pas lié au contact {1}."
+
+#: desk/src/pages/home/components/RecentActivity.vue:1
+msgid "Tickets you've recently worked on or viewed"
+msgstr "Tickets sur lesquels vous avez récemment travaillé ou que vous avez consultés"
+
+#: desk/src/pages/home/components/RecentFeedback.vue:1
+msgid "You haven't received any feedback yet"
+msgstr "Vous n'avez encore reçu aucun retour"
+
+#: desk/src/components/layouts/TrialCard.vue:1
+#, python-brace-format
+msgid "Your site will be deleted on {0}. Choose a plan to keep it."
+msgstr "Votre site sera supprimé le {0}. Choisissez une offre pour le conserver."
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:1
+#, python-brace-format
+msgid "{0} are successfully hidden from customers in the ticket form."
+msgstr "{0} sont masqués avec succès aux clients dans le formulaire de ticket."
+
+#: desk/src/components/ticket/SetContactPhoneModal.vue:1
+#, python-brace-format
+msgid "{0} does not have a phone number, set one to call them."
+msgstr "{0} n'a pas de numéro de téléphone : renseignez-en un pour pouvoir l'appeler."
+
+#: desk/src/pages/SearchAgent.vue:1
+#, python-brace-format
+msgid "{0} filter(s) applied"
+msgstr "{0} filtre(s) appliqué(s)"
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:1
+#, python-brace-format
+msgid "{0} is successfully hidden from customers in the ticket form."
+msgstr "{0} est masqué avec succès aux clients dans le formulaire de ticket."
+
+#: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:1
+#, python-brace-format
+msgid "{0} pinned already. Unpin one to pin this."
+msgstr "Déjà {0} épinglé(s). Désépinglez-en un pour épingler celui-ci."
