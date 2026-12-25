@@ -72,7 +72,8 @@ jobs:
         run: |
           set -euo pipefail
           frappe="$(cd "$GITHUB_WORKSPACE/../frappe" && pwd)"
-          git -C "$frappe" sparse-checkout add frappe studio
+          # flow/harness: a local package that Frappe's own pyproject.toml installs
+          git -C "$frappe" sparse-checkout add frappe studio flow/harness
           sudo apt-get install -y -qq libmariadb-dev pkg-config >/dev/null
           pip install -q uv
           uv venv -q --python 3.14 "$RUNNER_TEMP/frappe-env"
