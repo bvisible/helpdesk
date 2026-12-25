@@ -11624,6 +11624,10 @@ msgstr "Noter le temps"
 msgid "Note {0}"
 msgstr "Noter {0}"
 
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:67
+msgid "What was done for this ticket"
+msgstr "Ce qui a été fait"
+
 #: desk/src/components/ticket-agent/work/ClosingWindow.vue:55
 msgid "One task is still open: it is cancelled."
 msgstr "Une tâche est encore ouverte : elle est annulée."

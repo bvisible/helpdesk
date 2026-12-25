@@ -64,7 +64,7 @@
       size="lg"
       variant="outline"
       :rows="3"
-      :label="__('What was done')"
+      :label="__('What was done for this ticket')"
       @input="touched = true"
     />
     <WorkChoice
