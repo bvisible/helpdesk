@@ -1,6 +1,7 @@
 <template>
+  <!-- //// Neoffice: upstream writes this title in English only; it goes through the catalogue like the rest of the screen. -->
   <SettingsLayoutBase
-    title="Email Blocklist"
+    :title="__('Email Blocklist')"
     :description="
       __(
         'Mails received from these email addresses are held in Suspended emails.'

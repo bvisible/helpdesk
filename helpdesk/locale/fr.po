@@ -13784,3 +13784,410 @@ msgstr "{0} min {1} s"
 #: shared/src/settings/FooterSettings.vue:17
 msgid "© 2026 Your company"
 msgstr "© 2026 Votre entreprise"
+
+#: desk/src/stores/statusExpiry.ts:83
+msgid "<1m"
+msgstr "<1 min"
+
+#: helpdesk/api/suspended_email.py:298
+msgid "A machine sent this, such as an alert or a delivery failure, so no ticket was created and no reply was sent. Links and attachments are blocked."
+msgstr "Une machine a envoyé ce message, comme une alerte ou un échec de distribution : aucun ticket n'a donc été créé et aucune réponse n'a été envoyée. Les liens et les pièces jointes sont bloqués."
+
+#: helpdesk/api/suspended_email.py:292
+msgid "An agent marked this as spam, so its ticket was deleted. Links and attachments are blocked."
+msgstr "Un agent a marqué ce message comme spam : son ticket a donc été supprimé. Les liens et les pièces jointes sont bloqués."
+
+#: desk/src/components/suspended-email/SuspendedEmailContent.vue:66
+msgid "and 1 other"
+msgstr "et 1 autre"
+
+#: desk/src/pages/contact/Contact.vue:311
+msgid "Block contact"
+msgstr "Bloquer le contact"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:455
+msgid "Block sender"
+msgstr "Bloquer l'expéditeur"
+
+#: shared/src/EmptyState.vue:88
+msgid "Change or clear the filters to see more."
+msgstr "Modifiez ou supprimez les filtres pour voir plus de résultats."
+
+#: desk/src/components/layouts/SidebarEdge.vue:18
+msgid "Collapse sidebar"
+msgstr "Réduire la barre latérale"
+
+#: desk/src/components/modals/TrialFeedbackForm.vue:182
+msgid "Could not send your feedback. Please try again."
+msgstr "Impossible d'envoyer votre avis. Veuillez réessayer."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:395
+msgid "Delete email"
+msgstr "Supprimer le courriel"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:395
+#, python-brace-format
+msgid "Delete {0} emails"
+msgstr "Supprimer {0} courriels"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:408
+msgid "Email successfully deleted"
+msgstr "Courriel supprimé avec succès"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:428
+msgid "Email successfully recovered"
+msgstr "Courriel récupéré avec succès"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:46
+msgid "Emails from blocked senders show up here."
+msgstr "Les courriels provenant d'expéditeurs bloqués apparaissent ici."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:198
+msgid "Emails you open show up here."
+msgstr "Les courriels que vous ouvrez apparaissent ici."
+
+#: helpdesk/api/suspended_email.py:196
+msgid "Enter an email address to block."
+msgstr "Saisissez une adresse de courriel à bloquer."
+
+#: desk/src/components/layouts/SidebarEdge.vue:18
+msgid "Expand sidebar"
+msgstr "Développer la barre latérale"
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:59
+msgid "Failed to mark the ticket as spam."
+msgstr "Impossible de marquer le ticket comme spam."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:278
+msgid "Held as"
+msgstr "Retenu comme"
+
+#: helpdesk/api/suspended_email.py:296
+msgid "Held as automated mail"
+msgstr "Retenu comme courriel automatique"
+
+#: helpdesk/api/suspended_email.py:283
+msgid "Held from a blocked sender"
+msgstr "Retenu car provenant d'un expéditeur bloqué"
+
+#: helpdesk/api/suspended_email.py:250
+#, python-brace-format
+msgid "Held mail cannot be filtered as {0}"
+msgstr "Un courriel retenu ne peut pas être filtré comme {0}"
+
+#: helpdesk/api/suspended_email.py:232
+#, python-brace-format
+msgid "Held mail cannot be filtered by {0}"
+msgstr "Un courriel retenu ne peut pas être filtré par {0}"
+
+#: helpdesk/api/suspended_email.py:46
+#, python-brace-format
+msgid "Held mail cannot be sorted by {0}"
+msgstr "Un courriel retenu ne peut pas être trié par {0}"
+
+#: desk/src/components/Settings/Agents.vue:94
+msgid "Invite one to get started."
+msgstr "Invitez-en un pour commencer."
+
+#: desk/src/components/suspended-email/SuspendedEmailContent.vue:19
+msgid "It may have been deleted. Try again, or pick another email."
+msgstr "Il a peut-être été supprimé. Réessayez ou choisissez un autre courriel."
+
+#: desk/src/components/Settings/BlockedSenders.vue:5
+msgid "Mails received from these email addresses are held in Suspended emails."
+msgstr "Les courriels reçus de ces adresses sont retenus dans les courriels suspendus."
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:38
+msgid "Mark as spam and block sender"
+msgstr "Marquer comme spam et bloquer l'expéditeur"
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:5
+#, python-brace-format
+msgid "Mark ticket #{0} as spam?"
+msgstr "Marquer le ticket #{0} comme spam ?"
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:73
+#: helpdesk/api/suspended_email.py:290
+msgid "Marked as spam"
+msgstr "Marqué comme spam"
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:72
+msgid "Marked as spam and sender blocked"
+msgstr "Marqué comme spam et expéditeur bloqué"
+
+#: ⁨desk/src/components/Settings/Assignment Rules/AssignmentRulesListView.vue⁩:13
+msgid "No assignment rules found"
+msgstr "Aucune règle d'attribution trouvée"
+
+#: desk/src/components/Settings/BlockedSenders.vue:37
+msgid "No blocked emails"
+msgstr "Aucun courriel bloqué"
+
+#: desk/src/pages/call-logs/CallLogs.vue:69
+msgid "No call logs found"
+msgstr "Aucun journal d'appels trouvé"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:197
+msgid "No email selected"
+msgstr "Aucun courriel sélectionné"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyList.vue:53
+msgid "No field dependencies found"
+msgstr "Aucune dépendance de champ trouvée"
+
+#: desk/src/components/Settings/Holiday/HolidayList.vue:13
+msgid "No holiday lists found"
+msgstr "Aucune liste de jours fériés trouvée"
+
+#: shared/src/EmptyState.vue:23
+msgid "No matching records"
+msgstr "Aucun enregistrement correspondant"
+
+#: desk/src/components/Settings/Sla/SlaPolicyList.vue:13
+msgid "No SLA policies found"
+msgstr "Aucune politique SLA trouvée"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:45
+msgid "No suspended emails"
+msgstr "Aucun courriel suspendu"
+
+#: desk/src/components/Settings/Teams/TeamsList.vue:110
+msgid "No teams found"
+msgstr "Aucune équipe trouvée"
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:18
+#, python-brace-format
+msgid "On blocking the sender {0}, all future emails from the address will go to Suspended emails."
+msgstr "En bloquant l'expéditeur {0}, tous les futurs courriels de cette adresse iront dans les courriels suspendus."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:109
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:110
+msgid "Previous email"
+msgstr "Courriel précédent"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:380
+msgid "Recover"
+msgstr "Récupérer"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:133
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:134
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:173
+msgid "Recover as ticket"
+msgstr "Récupérer comme ticket"
+
+#: desk/src/components/suspended-email/SuspendedEmailContent.vue:196
+msgid "Recover the email to open its attachments."
+msgstr "Récupérez le courriel pour ouvrir ses pièces jointes."
+
+#: desk/src/components/ViewBreadcrumbs.vue:145
+#: desk/src/components/command-palette/commands.ts:103
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:9
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:475
+msgid "Suspended emails"
+msgstr "Courriels suspendus"
+
+#: helpdesk/api/suspended_email.py:285
+msgid "The sender is blocked, so no ticket was created and no reply was sent. Links and attachments are blocked."
+msgstr "L'expéditeur est bloqué : aucun ticket n'a été créé et aucune réponse n'a été envoyée. Les liens et les pièces jointes sont bloqués."
+
+#: desk/src/components/suspended-email/SuspendedEmailContent.vue:160
+msgid "This email has no text."
+msgstr "Ce courriel ne contient aucun texte."
+
+#: helpdesk/api/suspended_email.py:262
+msgid "This email is no longer held."
+msgstr "Ce courriel n'est plus retenu."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:398
+msgid "This email moves to the trash and no ticket is made from it."
+msgstr "Ce courriel est déplacé dans la corbeille et aucun ticket n'en est créé."
+
+#: helpdesk/api/suspended_email.py:306
+msgid "This mail has no sender, so it cannot become a ticket."
+msgstr "Ce courriel n'a pas d'expéditeur : il ne peut pas devenir un ticket."
+
+#: helpdesk/api/suspended_email.py:163
+msgid "This ticket has no received emails to mark as spam."
+msgstr "Ce ticket ne contient aucun courriel reçu à marquer comme spam."
+
+#: helpdesk/api/suspended_email.py:151
+msgid "This ticket no longer exists."
+msgstr "Ce ticket n'existe plus."
+
+#: desk/src/components/ticket/MarkAsSpamDialog.vue:11
+msgid "This ticket will be deleted. Its emails will move to Suspended emails, where you can recover them."
+msgstr "Ce ticket sera supprimé. Ses courriels seront déplacés dans les courriels suspendus, où vous pourrez les récupérer."
+
+#: desk/src/pages/contact/Contact.vue:311
+msgid "Unblock contact"
+msgstr "Débloquer le contact"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:448
+msgid "Unblock sender"
+msgstr "Débloquer l'expéditeur"
+
+#: helpdesk/api/suspended_email.py:89
+msgid "Unnamed file"
+msgstr "Fichier sans nom"
+
+#: desk/src/composables/senderBlock.ts:19
+#, python-brace-format
+msgid "{0} blocked"
+msgstr "{0} bloqué(s)"
+
+#: desk/src/components/Settings/BlockedSenders.vue:103
+#, python-brace-format
+msgid "{0} blocked."
+msgstr "{0} bloqué(s)."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:409
+#, python-brace-format
+msgid "{0} emails successfully deleted"
+msgstr "{0} courriels supprimés avec succès"
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:431
+#, python-brace-format
+msgid "{0} emails successfully recovered"
+msgstr "{0} courriels récupérés avec succès"
+
+#: desk/src/composables/senderBlock.ts:31
+#, python-brace-format
+msgid "{0} unblocked"
+msgstr "{0} débloqué(s)"
+
+#: desk/src/components/Settings/BlockedSenders.vue:115
+#, python-brace-format
+msgid "{0} unblocked."
+msgstr "{0} débloqué(s)."
+
+#: desk/src/components/Settings/SavedReplies/components/ActionValue.vue:1
+msgid "a value"
+msgstr "une valeur"
+
+#: desk/src/components/ListViewBuilder.vue:1
+#, python-brace-format
+msgid "Are you sure you want to delete {0} item(s)?"
+msgstr "Voulez-vous vraiment supprimer {0} élément(s) ?"
+
+#: desk/src/components/Settings/FieldDependency/FieldDependencyCriteria.vue:1
+msgid "child"
+msgstr "enfant"
+
+#: desk/src/components/suspended-email/SuspendedEmailContent.vue:1
+msgid "Couldn't open this email"
+msgstr "Impossible d'ouvrir ce courriel"
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:1
+#, python-brace-format
+msgid "Field `{0}` is internal and cannot be shown to customers."
+msgstr "Le champ `{0}` est interne et ne peut pas être montré aux clients."
+
+#: desk/src/components/Settings/SavedReplies/SavedReplyView.vue:1
+msgid ""
+"Hello {{ contact }}, \n"
+"\n"
+"We are sorry for the inconvenience, we will get back to you soon. \n"
+"\n"
+"Regards, \n"
+"{{ full_name }}"
+msgstr ""
+"Bonjour {{ contact }}, \n"
+"\n"
+"Nous sommes désolés pour le désagrément, nous reviendrons vers vous rapidement. \n"
+"\n"
+"Cordialement, \n"
+"{{ full_name }}"
+
+#: desk/src/pages/contact/Contact.vue:1
+#, python-brace-format
+msgid "Last seen {0}"
+msgstr "Vu pour la dernière fois {0}"
+
+#: desk/src/pages/setup/SetupEmailStep.vue:1
+msgid "Microsoft doesn't let personal Outlook.com mailboxes send email from other apps. Replies go out from your default outgoing account."
+msgstr "Microsoft n'autorise pas les boîtes Outlook.com personnelles à envoyer des courriels depuis d'autres applications. Les réponses partent de votre compte sortant par défaut."
+
+#: desk/src/pages/setup/SetupEmailStep.vue:1
+#, python-brace-format
+msgid "Microsoft doesn't let personal Outlook.com mailboxes send email from other apps. Replies go out from {0}."
+msgstr "Microsoft n'autorise pas les boîtes Outlook.com personnelles à envoyer des courriels depuis d'autres applications. Les réponses partent de {0}."
+
+#: desk/src/components/ticket/TicketMergeModal.vue:1
+#, python-brace-format
+msgid "Pick a ticket below. Everything in #{0} will move into it."
+msgstr "Choisissez un ticket ci-dessous. Tout le contenu de #{0} y sera déplacé."
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue:1
+#, python-brace-format
+msgid "Read from {0} so I can ask questions about it."
+msgstr "Lisez {0} pour que je puisse vous poser des questions à ce sujet."
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1
+#, python-brace-format
+msgid "The selected customer {0} is not linked to the contact {1}."
+msgstr "Le client {0} sélectionné n'est pas lié au contact {1}."
+
+#: desk/src/pages/suspended-email/SuspendedEmails.vue:1
+#, python-brace-format
+msgid "These {0} emails move to the trash and no tickets are made."
+msgstr "Ces {0} courriels iront à la corbeille et aucun ticket ne sera créé."
+
+#: desk/src/pages/home/components/RecentActivity.vue:1
+msgid "Tickets you've recently worked on or viewed"
+msgstr "Tickets sur lesquels vous avez récemment travaillé ou que vous avez consultés"
+
+#: desk/src/components/whatsapp/WhatsAppConversation.vue:1
+msgid "WhatsApp messages"
+msgstr "Messages WhatsApp"
+
+#: desk/src/pages/home/components/RecentFeedback.vue:1
+msgid "You haven't received any feedback yet"
+msgstr "Vous n'avez encore reçu aucun retour"
+
+#: desk/src/components/notifications/NotificationsEmptyState.vue:1
+msgid "You're all caught up"
+msgstr "Vous êtes à jour !"
+
+#: desk/src/components/layouts/TrialCard.vue:1
+#, python-brace-format
+msgid "Your site will be deleted on {0}. Choose a plan to keep it."
+msgstr "Votre site sera supprimé le {0}. Choisissez une offre pour le conserver."
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:1
+#, python-brace-format
+msgid "{0} are successfully hidden from customers in the ticket form."
+msgstr "{0} sont masqués avec succès aux clients dans le formulaire de ticket."
+
+#: desk/src/components/Settings/WhatsApp/AutomatedMessages.vue:1
+#, python-brace-format
+msgid "{0} becomes the number of the new ticket, for example #0042."
+msgstr "{0} deviendra le numéro du nouveau ticket, par exemple #0042."
+
+#: desk/src/components/ticket/SetContactPhoneModal.vue:1
+#, python-brace-format
+msgid "{0} does not have a phone number, set one to call them."
+msgstr "{0} n'a pas de numéro de téléphone : renseignez-en un pour pouvoir l'appeler."
+
+#: desk/src/pages/SearchAgent.vue:1
+#, python-brace-format
+msgid "{0} filter(s) applied"
+msgstr "{0} filtre(s) appliqué(s)"
+
+#: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.py:1
+#, python-brace-format
+msgid "{0} is successfully hidden from customers in the ticket form."
+msgstr "{0} est masqué avec succès aux clients dans le formulaire de ticket."
+
+#: desk/src/components/ticket-agent/timeline/TimelineCommentRow.vue:1
+#, python-brace-format
+msgid "{0} pinned already. Unpin one to pin this."
+msgstr "Déjà {0} épinglé(s). Désépinglez-en un pour épingler celui-ci."
+
+#: desk/src/pages/ticket/TicketAgent.vue:1
+#, python-brace-format
+msgid "{0} updated {1} to {2}"
+msgstr "{0} a changé {1} en {2}"
+
+#: desk/src/components/Settings/BlockedSenders.vue
+msgid "Email Blocklist"
+msgstr "Expéditeurs bloqués"

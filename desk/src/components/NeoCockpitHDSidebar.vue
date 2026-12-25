@@ -112,7 +112,8 @@ const contextNav = computed(() => {
   // catalogue lands, and __() translates what was left in English. A label that was
   // already translated is not a msgid, so __() gives it back unchanged.
   void translationsVersion.value;
-  const currentName = route.name as string;
+  //// Neoffice — the suspended emails are a view of the tickets (upstream's own sidebar maps them the same way).
+  const currentName = route.name === "SuspendedEmails" ? "TicketsAgent" : (route.name as string);
   return [
     {
       items: agentPortalSidebarOptions.map((item: { label: string; to: string }) => ({
