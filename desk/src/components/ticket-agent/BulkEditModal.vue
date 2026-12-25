@@ -36,6 +36,8 @@
 import { globalStore } from "@/stores/globalStore";
 import { getMeta } from "@/stores/meta";
 import { __ } from "@/translation";
+//// Neoffice — the activities a closed ticket leaves open are said, see submit()
+import { tellLeftOpen } from "./work/ticketWork";
 import { getFieldComponent } from "@framework/ui/fields";
 import { Button, call, Combobox, Dialog, toast } from "frappe-ui";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
@@ -81,6 +83,7 @@ let pending: {
   taskId: string;
   toastId: string | number;
   total: number;
+  closed: string[]; //// Neoffice — see submit()
 } | null = null;
 
 const editableFields = computed(() =>
@@ -128,6 +131,9 @@ async function submit() {
   }
 
   const docnames = Array.from(props.selections);
+  //// Neoffice — upstream closes in silence. Closing a ticket on its page asks about the activity behind it; from the list
+  //// nobody is asked and that activity stays open: it is said once the tickets are closed.
+  const closed = fieldname.value === "status" ? docnames : [];
   const total = docnames.length;
   const inBackground = total >= BACKGROUND_THRESHOLD;
   const taskId = `bulk-edit-${Math.random().toString(36).slice(2, 10)}`;
@@ -146,7 +152,7 @@ async function submit() {
     if (inBackground) {
       if (pending) toast.dismiss(pending.toastId);
       const toastId = toast.loading(__("Updating {0} tickets…", total));
-      pending = { taskId, toastId, total };
+      pending = { taskId, toastId, total, closed }; //// Neoffice — closed: see above
       return;
     }
     // The inline path returns the docnames it could not update.
@@ -157,6 +163,7 @@ async function submit() {
     } else {
       toast.success(__("Updated {0} tickets", total));
     }
+    if (closed.length) tellLeftOpen(closed); //// Neoffice — see above
     emit("success");
   } finally {
     loading.value = false;
@@ -170,6 +177,7 @@ function onProgress(data: { percent: number; task_id?: string }) {
   toast.success(__("Updated {0} tickets", pending.total), {
     id: pending.toastId,
   });
+  if (pending.closed.length) tellLeftOpen(pending.closed); //// Neoffice — see submit()
   pending = null;
   emit("success");
 }

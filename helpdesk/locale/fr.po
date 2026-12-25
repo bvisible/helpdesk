@@ -11740,12 +11740,12 @@ msgstr "{0} compte encore du temps : le chronomètre s'arrête."
 #: desk/src/components/ticket-agent/work/TicketWork.vue:130
 #, python-brace-format
 msgid "{0} noted"
-msgstr "{0} noté"
+msgstr "{0} de temps noté"
 
 #: desk/src/components/ticket-agent/work/LogTimeWindow.vue:200
 #, python-brace-format
 msgid "{0} noted."
-msgstr "{0} noté."
+msgstr "{0} de temps noté."
 
 #: desk/src/components/ticket-agent/work/ClosingWindow.vue:56
 #, python-brace-format
@@ -11759,3 +11759,13 @@ msgstr "Une erreur est survenue. Veuillez réessayer."
 #: desk/src/components/ticket-agent/work/ticketWork.ts:193
 msgid "Ticket #{0} is not closed: its activity is not finished."
 msgstr "Le ticket #{0} n'est pas clôturé : son activité n'est pas terminée."
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+#, python-brace-format
+msgid "Activities still open: {0}"
+msgstr "Activités encore ouvertes : {0}"
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue
+#, python-brace-format
+msgid "Activity of another customer: {0}"
+msgstr "Activité d'un autre client : {0}"

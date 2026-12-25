@@ -21,8 +21,8 @@
       :rows="4"
       maxlength="2000"
       :label="
-        current?.people.length
-          ? __('For {0}', current.people.join(', '))
+        current?.colleagues.length
+          ? __('For {0}', current.colleagues.join(', '))
           : __('Message')
       "
       :placeholder="__('The customer called back: he is there from 14:00.')"

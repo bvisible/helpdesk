@@ -28,7 +28,11 @@ export interface Activity {
   date: string | null;
   start: string | null;
   ended: string | null;
+  // whose work it is, when the ticket has become another customer's since
+  other_customer: string | null;
   people: string[];
+  // the same, without whoever reads: who a word to the team goes to
+  colleagues: string[];
   hours: number | null;
   project: string | null;
   project_title: string | null;
@@ -126,6 +130,18 @@ export const customersFor = (query: string) =>
     "neoffice_activity.desktop_support.desktop_support_customers",
     { query }
   ).catch(() => []);
+
+/** Tickets closed from their list: nobody is asked there, so what stays open is said once they are closed. */
+export async function tellLeftOpen(tickets: string[]): Promise<void> {
+  const open = await call<{ ticket: string; title: string }[]>(
+    M + "left_open",
+    { tickets: JSON.stringify(tickets) }
+  ).catch(() => []);
+  if (!open?.length) return;
+  const shown = open.slice(0, 3).map((a) => `#${a.ticket} ${a.title}`);
+  if (open.length > shown.length) shown.push(`+${open.length - shown.length}`);
+  toast.warning(__("Activities still open: {0}", shown.join(", ")));
+}
 
 /** What a window wrote changed the ticket too: its customer, its status, a line of its thread. */
 export function keepWork(work: WorkState): void {

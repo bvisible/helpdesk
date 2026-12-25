@@ -12,6 +12,9 @@
           current.status_label
         }}</span>
       </div>
+      <p v-if="current.other_customer" class="ntw-line ntw-warn">
+        {{ __("Activity of another customer: {0}", current.other_customer) }}
+      </p>
       <p v-if="whereWhen" class="ntw-line">{{ whereWhen }}</p>
       <p v-if="hours" class="ntw-line">{{ hours }}</p>
       <p v-if="current.left_open" class="ntw-line ntw-warn">
@@ -42,7 +45,11 @@
         :disabled="
           !work.may_log || (work.asks_for_activity && !work.may_create)
         "
-        :tooltip="work.why_not_log || undefined"
+        :tooltip="
+          work.why_not_log ||
+          (work.asks_for_activity && work.why_not) ||
+          undefined
+        "
         @click="
           work.asks_for_activity
             ? openWindow('activity', 'time')
