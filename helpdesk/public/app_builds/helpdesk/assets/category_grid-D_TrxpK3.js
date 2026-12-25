@@ -1,0 +1,1 @@
+import{V as e,en as t,ft as n}from"./studioRenderer-UoMx-Zn6.js";var r={props:{categories:Array,columns:Number},setup(){return{t,routes:n,articleCountLabel:e}}};export{r as default};

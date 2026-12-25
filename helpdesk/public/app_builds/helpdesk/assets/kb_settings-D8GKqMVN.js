@@ -1,0 +1,1 @@
+import{Ar as e,kr as t,lt as n}from"./studioRenderer-UoMx-Zn6.js";t();var r={setup(){return n(e(`socket`))}};export{r as default};

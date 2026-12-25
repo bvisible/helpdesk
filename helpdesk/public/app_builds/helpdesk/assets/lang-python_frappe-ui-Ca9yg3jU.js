@@ -1,0 +1,1 @@
+var e={};throw Error(`Could not resolve "@codemirror/lang-python" imported by "frappe-ui". Is it installed?`);export{e as default};
