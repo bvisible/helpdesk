@@ -20,6 +20,12 @@ but nothing promises they will. `legacy` is the archived v0 line.
 | `desk/src/translation.ts` | present | `export const translationsReady` | 2026-12-11: the app mounts once the French catalogue is in (`main.js`); without it a fresh browser paints its first screen in English |
 | `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py` | present | `reply_to=sender_id` | 2026-12-11: the feedback mail leaves from the support mailbox the ticket came from; upstream sends with no sender and the customer's answer lands in an unpolled mailbox |
 | `desk/src/components/NeoCockpitHDSidebar.vue` | present | `openSearchBar\(openPalette\)` | 2026-12-20: the shell's search field opens the desk's answering bar first (group « In Helpdesk », `command-palette/shellGroup.ts`: the tickets the server's search finds and the palette's two rows under them) and the palette answers when the bar does not open; a merge that brings back `openPalette()` alone takes the bar away from the field. ⌘K is still the palette's. The PO carries one entry of ours, « In Helpdesk » (`fr.po`, `main.pot`). |
+| `desk/src/components/ticket-agent/TicketDetailsTab.vue` | present | `<TicketWork />` | 2026-12-25: the activity behind the ticket, its hours and what is done from here (`ticket-agent/work/`, the rules are `neoffice_activity.ticket_work`) |
+| `desk/src/pages/ticket/TicketAgent.vue` | present | `<WorkWindows :ticket-id` | 2026-12-25: the windows of that block; without them its buttons open nothing |
+| `desk/src/pages/ticket/MobileTicketAgent.vue` | present | `<WorkWindows :ticket-id` | 2026-12-25: the same on a phone |
+| `desk/src/components/ticket-agent/TicketHeader.vue` | present | `askBeforeClosing\(` | 2026-12-25: a ticket whose activity still runs (a clock, an appointment, tasks) asks before it closes, from the head… |
+| `desk/src/components/command-palette/ticketCommands.ts` | present | `askBeforeClosing\(` | …and from the palette; a new way to write a ticket's status asks too |
+| `desk/src/components/communication-area/CommunicationArea.vue` | present | `draftedReply` | 2026-12-25: « Tell the customer » opens the reply box on the drafted answer; whoever reads it sends it |
 
 ### Upstream merge of 2026-12-25 on `version-16` — `v16.4.0` (upstream `version-16`)
 
@@ -400,6 +406,7 @@ from the conflict resolution and let the workflow rebuild them from the merged s
 | `desk/src/components/NeoCockpitBridge.vue` | mounts the shared Neoffice chrome (the `frappe-sidebar-react` IIFE bundle) inside the Vue SPA |
 | `desk/src/components/NeoCockpitHDSidebar.vue` | NeoCockpit as the Helpdesk sidebar, with upstream's `Sidebar.vue` as the fallback |
 | `desk/src/components/NeoSuggestReplyDialog.vue` | NORA reply-suggestion dialog (read-only towards the ticket) |
+| `desk/src/components/ticket-agent/work/**` | the activity behind a ticket: the block of the details, its windows, their clock (`clock.check.ts` is run by hand with node), the question before a ticket closes. Draws nothing where `neoffice_activity` is not installed |
 | `CLAUDE.md` | branch/build conventions of this fork for Claude Code sessions |
 | `.github/workflows/build-frontend.yml` | commit-the-build pipeline |
 | `.github/workflows/tests.yml` | fleet CI caller (`bvisible/neoffice-ci`) |

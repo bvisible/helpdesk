@@ -144,6 +144,8 @@
                     <TicketSLA />
                   </div>
                 </template>
+                <!-- //// Neoffice — added: the activity behind the ticket (components/ticket-agent/work) -->
+                <TicketWork class="border-y !px-6" />
                 <div
                   class="flex items-center border-b px-6 py-3 text-base leading-5"
                 >
@@ -253,6 +255,8 @@
       :name="contact.data?.name"
       @onUpdate="() => reloadTicket(props.ticketId)"
     />
+    <!-- //// Neoffice — added: the windows of the ticket's activity (components/ticket-agent/work) -->
+    <WorkWindows :ticket-id="props.ticketId" />
   </div>
 </template>
 
@@ -305,6 +309,10 @@ import AssignTo from "@/components/ticket-agent/AssignTo.vue";
 import SetContactPhoneModal from "@/components/ticket/SetContactPhoneModal.vue";
 import TicketSLA from "@/components/ticket-agent/TicketSLA.vue";
 import TicketTags from "@/components/ticket-agent/TicketTags.vue";
+//// Neoffice — added imports: the activity behind the ticket, its windows, the question before a ticket closes
+import TicketWork from "@/components/ticket-agent/work/TicketWork.vue";
+import WorkWindows from "@/components/ticket-agent/work/WorkWindows.vue";
+import { askBeforeClosing } from "@/components/ticket-agent/work/ticketWork";
 import TicketAgentFields from "@/components/ticket/TicketAgentFields.vue";
 import { parseField } from "@/composables/fieldDependsOn";
 import { setupCustomizations } from "@helpdesk/shared/formScripts";
@@ -524,7 +532,16 @@ const dropdownOptions = computed(() =>
       //// Neoffice — the label is translated, the VALUE (what HD Ticket.status stores) stays raw
       label: statusLabel(o.label_agent),
       value: o.label_agent,
-      onClick: () => ticket.value.setValue.submit({ status: o.label_agent }),
+      //// Neoffice — an activity that still has something running is asked about before its ticket closes (work/)
+      onClick: () => {
+        const asked = ticket.value;
+        askBeforeClosing(
+          String(asked.doc.name),
+          o.label_agent,
+          asked.doc.status,
+          () => asked.setValue.submit({ status: o.label_agent })
+        );
+      },
       icon: () =>
         h(IndicatorIcon, {
           class: o.parsed_color,

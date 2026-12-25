@@ -15,6 +15,9 @@
       @scroll.passive="trimScrollSpacer"
     >
       <div ref="scrollContentRef" class="divide-y-[1px]">
+        <!-- //// Neoffice — added: the activity behind the ticket, its hours and what can be done from here (work/) -->
+        <TicketWork />
+
         <!-- Feedback, only once the contact has rated the ticket -->
         <div v-if="ticket.doc?.feedback_rating">
           <TicketFeedback
@@ -172,6 +175,8 @@ import TicketContact from "./TicketContact.vue";
 import TicketFeedback from "./TicketFeedback.vue";
 import TicketSLA from "./TicketSLA.vue";
 import TicketTags from "./TicketTags.vue";
+//// Neoffice — added import (work/): the activity behind the ticket
+import TicketWork from "./work/TicketWork.vue";
 
 const ticket = inject(TicketSymbol)!;
 const assignees = inject(AssigneeSymbol)!;

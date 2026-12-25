@@ -16,6 +16,8 @@
       :name="ticket.doc?.contact"
       @onUpdate="ticket.reload"
     />
+    <!-- //// Neoffice — added: the windows of the ticket's activity (components/ticket-agent/work) -->
+    <WorkWindows :ticket-id="ticketId" />
   </div>
   <div
     v-else-if="ticket.doc?.name || (!ticket.doc && !ticket.get?.error)"
@@ -55,6 +57,8 @@ import { useActivityTimeline } from "@framework/ui/ActivityTimeline";
 import TicketHeader from "@/components/ticket-agent/TicketHeader.vue";
 import TicketSidebar from "@/components/ticket-agent/TicketSidebar.vue";
 import SetContactPhoneModal from "@/components/ticket/SetContactPhoneModal.vue";
+//// Neoffice — added import: the windows of the ticket's activity
+import WorkWindows from "@/components/ticket-agent/work/WorkWindows.vue";
 import { useActiveViewers } from "@/composables/realtime";
 import {
   reloadTicket,

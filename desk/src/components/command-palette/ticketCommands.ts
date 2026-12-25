@@ -19,6 +19,8 @@ import { __ } from "@/translation";
 import { copyToClipboard } from "@helpdesk/shared/utils";
 import { createListResource, createResource, toast } from "frappe-ui";
 import { priorityOptions, statusOptions } from "./optionCommands";
+//// Neoffice — added import: the question asked before a ticket closes
+import { askBeforeClosing } from "@/components/ticket-agent/work/ticketWork";
 import {
   CONTEXT_WEIGHT,
   FLAT_OPTION_WEIGHT,
@@ -346,11 +348,23 @@ function updateTicket(ticketId: string, changes: Record<string, string>): void {
   // The drill-down already ticks the current value, so picking it again just
   // closes quietly.
   if (current?.[field] === value) return;
-  // Same order as the details tab: tell co-viewers, then write.
-  useNotifyTicketUpdate(ticketId).notifyTicketUpdate(fieldLabel(field), value);
-  ticket.setValue.submit(changes, {
-    onSuccess: () => reloadTicketFeed(ticketId),
-  });
+  //// Neoffice — in a function: a status may be asked about first (below)
+  const write = () => {
+    // Same order as the details tab: tell co-viewers, then write.
+    useNotifyTicketUpdate(ticketId).notifyTicketUpdate(
+      fieldLabel(field),
+      value
+    );
+    ticket.setValue.submit(changes, {
+      onSuccess: () => reloadTicketFeed(ticketId),
+    });
+  };
+  //// Neoffice — an activity that still has something running is asked about before its ticket closes (work/)
+  if (field === "status") {
+    askBeforeClosing(ticketId, value, current?.status as string, write);
+    return;
+  }
+  write();
 }
 
 const addAssignee = createResource({ url: "frappe.desk.form.assign_to.add" });

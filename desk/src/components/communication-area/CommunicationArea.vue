@@ -293,6 +293,8 @@ import { helpdeskExtensions } from "@/components/editor/config";
 import SavedReplyActions from "@/components/SavedReplyActions/SavedReplyActions.vue";
 //// Neoffice — NORA reply suggestion (added component, no upstream equivalent).
 import NeoSuggestReplyDialog from "@/components/NeoSuggestReplyDialog.vue";
+//// Neoffice — added import: the answer « Tell the customer » wrote
+import { draftedReply } from "@/components/ticket-agent/work/ticketWork";
 import { useTyping } from "@/composables/realtime";
 import { useScreenSize } from "@/composables/screen";
 import { getUserEmailInfo } from "@/composables/useUserEmailInfo";
@@ -739,6 +741,27 @@ watch(showEmailBox, (open) => {
   showEmailBox.value = false;
   if (inConversation.value) inlineReplyBoxRef.value?.focus();
 });
+
+//// Neoffice — added: « Tell the customer » on the ticket's activity (ticket-agent/work) wrote an answer: the reply box opens on
+//// it, after anything already typed. It is read again, and sent by whoever pressed the button. A WhatsApp ticket has no
+//// e-mail box: its words go in the message being written there.
+watch(
+  draftedReply,
+  (draft) => {
+    if (draft?.ticket !== props.ticketId) return;
+    draftedReply.value = null;
+    if (props.whatsapp) {
+      const { draft: typed } = props.whatsapp.messages;
+      const words = htmlToText(draft.html).trim();
+      props.whatsapp.messages.setDraft(typed ? `${typed}\n${words}` : words);
+      inlineReplyBoxRef.value?.focus();
+      return;
+    }
+    channel.value = "email";
+    applyNeoSuggestion({ html: draft.html, mode: "append" });
+  },
+  { immediate: true, flush: "post" }
+);
 
 onMounted(() => {
   // Published for the command palette (see modalStates.ts); the WhatsApp box publishes its own.
