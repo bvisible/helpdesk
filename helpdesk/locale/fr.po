@@ -708,7 +708,7 @@ msgstr "Voulez-vous vraiment réinitialiser le contenu ? Le contenu actuel sera 
 #: desk/src/pages/knowledge-base/KnowledgeBaseAgent.vue:114
 #: helpdesk/helpdesk/doctype/hd_article_feedback/hd_article_feedback.json
 msgid "Article"
-msgstr ""
+msgstr "Article"
 
 #: desk/src/pages/knowledge-base/Article.vue:524
 msgid "Article body cannot be set as empty."
@@ -1160,7 +1160,7 @@ msgstr "Bouton"
 
 #: desk/src/components/ticket/ExportModal.vue:15
 msgid "CSV"
-msgstr ""
+msgstr "CSV"
 
 #: desk/src/pages/call-logs/CallLogDetailModal.vue:8
 msgid "Call Details"
@@ -1653,7 +1653,7 @@ msgstr "Connectez votre e-mail de support"
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.js:43
 #: helpdesk/helpdesk/report/ticket_summary/ticket_summary.py:72
 msgid "Contact"
-msgstr ""
+msgstr "Contact"
 
 #. Label of a HTML field in DocType 'HD Customer'
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json
@@ -1909,7 +1909,7 @@ msgstr ""
 #: desk/src/components/layouts/Sidebar.vue:404
 #: desk/src/pages/knowledge-base/Article.vue:663
 msgid "Danger"
-msgstr ""
+msgstr "Danger"
 
 #: desk/src/components/layouts/layoutSettings.ts:17
 #: desk/src/pages/dashboard/Dashboard.vue:574
@@ -2104,7 +2104,7 @@ msgstr "Supprimer {0}"
 #: helpdesk/helpdesk/doctype/hd_ticket_type/hd_ticket_type.json
 #: helpdesk/helpdesk/web_form/tickets/tickets.json
 msgid "Description"
-msgstr ""
+msgstr "Description"
 
 #. Label of a Text Editor field in DocType 'HD Ticket Template'
 #: helpdesk/helpdesk/doctype/hd_ticket_template/hd_ticket_template.json
@@ -2699,7 +2699,7 @@ msgstr "Chaque semaine"
 #: desk/src/components/ticket/ExportModal.vue:11
 #: desk/src/components/ticket/ExportModal.vue:19
 msgid "Excel"
-msgstr ""
+msgstr "Excel"
 
 #: desk/src/components/Settings/Telephony/ExotelSettings.vue:4
 #: desk/src/components/Settings/Telephony/Telephony.vue:96
@@ -3530,7 +3530,7 @@ msgstr "J'ai compris, ajouter des conditions"
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1144
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1243 helpdesk/utils.py:203
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. Label of a Data field in DocType 'HD Desk Account Request'
 #: helpdesk/helpdesk/doctype/hd_desk_account_request/hd_desk_account_request.json
@@ -3616,7 +3616,7 @@ msgstr "Ignorer les restrictions"
 #: helpdesk/helpdesk/doctype/hd_agent/hd_agent.json
 #: helpdesk/helpdesk/doctype/hd_customer/hd_customer.json
 msgid "Image"
-msgstr ""
+msgstr "Image"
 
 #: desk/src/components/Settings/General/components/Branding.vue:83
 msgid "Image removed successfully."
@@ -7563,7 +7563,7 @@ msgstr "Analyse de recherche de tickets"
 #: helpdesk/api/dashboard.py:307 helpdesk/api/dashboard.py:478
 #: helpdesk/api/dashboard.py:512 helpdesk/api/dashboard.py:551
 msgid "Tickets"
-msgstr ""
+msgstr "Tickets"
 
 #: desk/src/pages/home/components/PendingTickets.vue:242
 msgid "Tickets approaching or breached SLA"
@@ -7794,7 +7794,7 @@ msgstr "Numéro Twilio"
 #: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:1202
 #: helpdesk/helpdesk/doctype/hd_view/hd_view.json helpdesk/utils.py:327
 msgid "Type"
-msgstr ""
+msgstr "Type"
 
 #: desk/src/pages/ticket/TicketCustomer.vue:56
 msgid "Type a message"
@@ -8540,7 +8540,7 @@ msgstr ""
 #: desk/src/components/knowledge-base/CategoryFolder.vue:23
 #: helpdesk/public/desk/assets/KnowledgeBaseCustomer-6f0981f6.js:1
 msgid "{0} articles"
-msgstr ""
+msgstr "{0} articles"
 
 #: desk/src/utils.ts:115
 msgid "{0} d"
@@ -14458,3 +14458,487 @@ msgstr "Une erreur est survenue. Veuillez réessayer."
 #: desk/src/components/ticket-agent/work/ticketWork.ts:193
 msgid "Ticket #{0} is not closed: its activity is not finished."
 msgstr "Le ticket #{0} n'est pas clôturé : son activité n'est pas terminée."
+
+#: studio/helpdesk/composables/useReplyComposer.ts
+msgid "Could not send the message"
+msgstr "Impossible d'envoyer le message"
+
+#: studio/helpdesk/composables/useTicketDetails.ts
+msgid "On hold"
+msgstr "En pause"
+
+#: studio/helpdesk/composables/useTicketDetails.ts
+msgid "Request received"
+msgstr "Demande reçue"
+
+#: studio/helpdesk/composables/useTicketDetails.ts
+msgid "Skipped"
+msgstr "Ignoré"
+
+#: studio/helpdesk/composables/useTicketDetails.ts
+msgid "{0} late"
+msgstr "{0} de retard"
+
+#: studio/helpdesk/composables/useTicketDetails.ts
+msgid "{0} today"
+msgstr "{0} aujourd'hui"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue
+msgid "1 article"
+msgstr "1 article"
+
+#: studio/helpdesk/stores/settings/profile.ts
+msgid "Profile updated"
+msgstr "Profil mis à jour"
+
+#: studio/helpdesk/stores/settings/profile.ts
+msgid "Photo updated"
+msgstr "Photo mise à jour"
+
+#: studio/helpdesk/stores/settings/profile.ts
+msgid "Photo removed"
+msgstr "Photo supprimée"
+
+#: studio/helpdesk/stores/settings/organization.ts
+msgid "Member removed"
+msgstr "Membre retiré"
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue
+msgid "Cancel invitation"
+msgstr "Annuler l'invitation"
+
+#: studio/helpdesk/stores/settings/organization.ts
+msgid "Invitation cancelled"
+msgstr "Invitation annulée"
+
+#: studio/helpdesk/stores/settings/organization.ts
+msgid "Logo updated"
+msgstr "Logo mis à jour"
+
+#: studio/helpdesk/stores/settings/organization.ts
+msgid "Logo removed"
+msgstr "Logo supprimé"
+
+#: studio/helpdesk/stores/settings/roles.ts
+msgid "Member"
+msgstr "Membre"
+
+#: studio/helpdesk/stores/settings/index.ts
+msgid "Timeline"
+msgstr "Chronologie"
+
+#: studio/helpdesk/stores/settings/index.ts
+msgid "Chat"
+msgstr "Chat"
+
+#: studio/helpdesk/studio_page/category/category.ts
+msgid "Last updated on {0}"
+msgstr "Dernière mise à jour le {0}"
+
+#: studio/helpdesk/studio_page/category/category.json
+msgid "Articles show up here as they are published."
+msgstr "Les articles apparaissent ici dès leur publication."
+
+#: studio/helpdesk/studio_page/category/category.json
+msgid "No articles in this category"
+msgstr "Aucun article dans cette catégorie"
+
+#: studio/helpdesk/studio_page/category/category.json
+msgid "Check your connection and reload the page."
+msgstr "Vérifiez votre connexion et rechargez la page."
+
+#: studio/helpdesk/studio_page/category/category.json
+msgid "Could not load this category"
+msgstr "Impossible de charger cette catégorie"
+
+#: studio/helpdesk/studio_page/category/category.json
+msgid "It may have moved, or you may need to sign in to see it."
+msgstr "Elle a peut-être été déplacée, ou vous devez vous connecter pour la voir."
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue
+msgid "Search articles"
+msgstr "Rechercher des articles"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "How can we help?"
+msgstr "Comment pouvons-nous vous aider ?"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "Our help articles are on the way. In the meantime, our support team is happy to help directly."
+msgstr "Nos articles d'aide arrivent bientôt. En attendant, notre équipe d'assistance se fera un plaisir de vous aider directement."
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "View my tickets"
+msgstr "Voir mes tickets"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "View all"
+msgstr "Tout voir"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "Featured"
+msgstr "En vedette"
+
+#: studio/helpdesk/components/knowledge_base/PortalSectionBar.vue
+msgid "Articles"
+msgstr "Articles"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "View all categories"
+msgstr "Voir toutes les catégories"
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "New articles appear here as they're published."
+msgstr "Les nouveaux articles apparaissent ici dès leur publication."
+
+#: studio/helpdesk/studio_page/public_kb/public_kb.json
+msgid "No articles yet"
+msgstr "Aucun article pour le moment"
+
+#: studio/helpdesk/studio_page/ticket/ticket.json
+msgid "Close details"
+msgstr "Fermer les détails"
+
+#: studio/helpdesk/studio_page/ticket/ticket.json
+msgid "Related help"
+msgstr "Aide associée"
+
+#: studio/helpdesk/studio_page/ticket/ticket.json
+msgid "It may have been removed, or you may not have access to it."
+msgstr "Il a peut-être été supprimé, ou vous n'y avez pas accès."
+
+#: studio/helpdesk/studio_page/article/article.json
+msgid "It may have moved, or you may need to sign in to read it."
+msgstr "Il a peut-être été déplacé, ou vous devez vous connecter pour le lire."
+
+#: studio/helpdesk/studio_page/article/article.json
+msgid "Article not found"
+msgstr "Article introuvable"
+
+#: studio/helpdesk/studio_page/categories/categories.json
+msgid "Search categories"
+msgstr "Rechercher des catégories"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue
+msgid "Try a different search."
+msgstr "Essayez une autre recherche."
+
+#: shared/src/settings/SettingsFormSkeleton.vue
+msgid "Loading"
+msgstr "Chargement"
+
+#: studio/helpdesk/components/ui/PortalSkeleton.vue
+msgid "Security"
+msgstr "Sécurité"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue
+msgid "1 ticket"
+msgstr "1 ticket"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue
+msgid "{0} tickets"
+msgstr "{0} tickets"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue
+msgid "1 member"
+msgstr "1 membre"
+
+#: studio/helpdesk/components/settings/PortalOrganizationList.vue
+msgid "{0} members"
+msgstr "{0} membres"
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue
+msgid "Member actions"
+msgstr "Actions du membre"
+
+#: studio/helpdesk/components/settings/PortalMemberList.vue
+msgid "Invited {0} by {1}"
+msgstr "Invité {0} par {1}"
+
+#: studio/helpdesk/components/settings/PortalChangePassword.vue
+msgid "Change password"
+msgstr "Modifier le mot de passe"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue
+msgid "Attachments"
+msgstr "Pièces jointes"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue
+msgid "Cancel upload"
+msgstr "Annuler l'envoi"
+
+#: studio/helpdesk/components/ticket/PortalAttachments.vue
+msgid "Add more"
+msgstr "Ajouter"
+
+#: studio/helpdesk/components/ticket/PortalChatList.vue
+msgid "Conversation"
+msgstr "Conversation"
+
+#: studio/helpdesk/components/ticket/PortalEmailContent.vue
+msgid "Show quoted text"
+msgstr "Afficher le texte cité"
+
+#: studio/helpdesk/components/ticket/PortalChatBubble.vue
+msgid "Not delivered"
+msgstr "Non envoyé"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleBody.vue
+msgid "Copy link to {0}"
+msgstr "Copier le lien vers {0}"
+
+#: shared/src/utils.ts
+msgid "Link copied"
+msgstr "Lien copié"
+
+#: shared/src/utils.ts
+msgid "{0} min read"
+msgstr "{0} min de lecture"
+
+#: studio/helpdesk/components/knowledge_base/PortalCategoryByline.vue
+msgid "By {0}"
+msgstr "Par {0}"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSearch.vue
+msgid "Recently viewed"
+msgstr "Consultés récemment"
+
+#: studio/helpdesk/components/knowledge_base/PortalTableOfContents.vue
+msgid "On this page"
+msgstr "Sur cette page"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue
+msgid "Open in ChatGPT"
+msgstr "Ouvrir dans ChatGPT"
+
+#: studio/helpdesk/components/knowledge_base/PortalCopyForLLM.vue
+msgid "Open in Claude"
+msgstr "Ouvrir dans Claude"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleFeedback.vue
+msgid "Was this article helpful?"
+msgstr "Cet article vous a-t-il été utile ?"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue
+msgid "Knowledge base"
+msgstr "Base de connaissances"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue
+msgid "Collapse {0}"
+msgstr "Replier {0}"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue
+msgid "Expand {0}"
+msgstr "Déplier {0}"
+
+#: studio/helpdesk/components/knowledge_base/PortalArticleSidebar.vue
+msgid "Show {0} more"
+msgstr "Voir les {0} autres"
+
+#: studio/helpdesk/components/knowledge_base/PortalInfiniteScroll.vue
+msgid "Try again"
+msgstr "Réessayer"
+
+#: shared/src/settings/FooterColumns.vue
+msgid "Links"
+msgstr "Liens"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppContent.vue
+msgid "Photo"
+msgstr "Photo"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppContent.vue
+msgid "Video"
+msgstr "Vidéo"
+
+#: studio/helpdesk/components/whatsapp/PortalWhatsAppContent.vue
+msgid "Document"
+msgstr "Document"
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Organization"
+msgstr "Organisation"
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Portal Settings"
+msgstr "Paramètres du portail"
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Switch between light, dark, or system theme."
+msgstr "Choisissez le thème clair, sombre ou celui du système."
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Replies will show as a timeline, or as a chat with your own messages on the right."
+msgstr "Les réponses s'affichent en chronologie, ou en chat avec vos propres messages à droite."
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Conversation layout"
+msgstr "Présentation des échanges"
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Invite people"
+msgstr "Inviter des personnes"
+
+#: studio/helpdesk/studio_components/kb_settings.json
+msgid "Invite people to your organization."
+msgstr "Invitez des personnes dans votre organisation."
+
+#: studio/helpdesk/studio_components/header.json
+msgid "Log in"
+msgstr "Se connecter"
+
+#: studio/helpdesk/studio_components/category_grid.json
+msgid "Browse articles in this category"
+msgstr "Parcourir les articles de cette catégorie"
+
+#: shared/src/themeMenu.ts
+msgid "Dark Mode"
+msgstr "Mode sombre"
+
+#: shared/src/utils.ts
+msgid "1 year"
+msgstr "1 an"
+
+#: shared/src/utils.ts
+msgid "{0} years"
+msgstr "{0} ans"
+
+#: shared/src/utils.ts
+msgid "1 month"
+msgstr "1 mois"
+
+#: shared/src/utils.ts
+msgid "{0} months"
+msgstr "{0} mois"
+
+#: shared/src/utils.ts
+msgid "1 day"
+msgstr "1 jour"
+
+#: shared/src/IconPicker.vue
+msgid "Choose an icon"
+msgstr "Choisissez une icône"
+
+#: shared/src/IconPicker.vue
+msgid "Custom"
+msgstr "Personnalisé"
+
+#: shared/src/IconPicker.vue
+msgid "Icons"
+msgstr "Icônes"
+
+#: shared/src/IconPicker.vue
+msgid "No icons found"
+msgstr "Aucune icône trouvée"
+
+#: shared/src/AvatarRow.vue
+msgid "Save name"
+msgstr "Enregistrer le nom"
+
+#: shared/src/EmptyState.vue
+msgid "Create one to get started."
+msgstr "Créez-en un pour commencer."
+
+#: shared/src/EmptyState.vue
+msgid "Documentation"
+msgstr "Documentation"
+
+#: shared/src/settings/FooterColumns.vue
+msgid "Drag to reorder"
+msgstr "Glisser pour réorganiser"
+
+#: shared/src/settings/FooterColumns.vue
+msgid "Add link"
+msgstr "Ajouter un lien"
+
+#: shared/src/settings/FooterColumns.vue
+msgid "Add column"
+msgstr "Ajouter une colonne"
+
+#: shared/src/settings/PortalPermissionsForm.vue
+msgid "Access"
+msgstr "Accès"
+
+#: shared/src/settings/pinnedListText.ts
+msgid "Add category"
+msgstr "Ajouter une catégorie"
+
+#: shared/src/settings/FooterLinkDialog.vue
+msgid "Contact sales"
+msgstr "Contacter les ventes"
+
+#: shared/src/settings/FooterLinkDialog.vue
+msgid "https://example.com/contact"
+msgstr "https://example.com/contact"
+
+#: shared/src/settings/FooterLinkDialog.vue
+msgid "URL"
+msgstr "URL"
+
+#: shared/src/settings/FooterLinkDialog.vue
+msgid "Open in new tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+#: shared/src/settings/FooterSettings.vue
+msgid "Copyright"
+msgstr "Copyright"
+
+#: shared/src/settings/FooterSettings.vue
+msgid "Social links"
+msgstr "Réseaux sociaux"
+
+#: shared/src/settings/KnowledgeBaseForm.vue
+msgid "Subtitle"
+msgstr "Sous-titre"
+
+#: shared/src/settings/KnowledgeBaseForm.vue
+msgid "Home page"
+msgstr "Page d'accueil"
+
+#: shared/src/settings/KnowledgeBaseForm.vue
+msgid "Header"
+msgstr "En-tête"
+
+#: shared/src/settings/KnowledgeBaseForm.vue
+msgid "Footer"
+msgstr "Pied de page"
+
+#: shared/src/settings/FooterLinkDialog.vue
+msgid "Edit link"
+msgstr "Modifier le lien"
+
+#: shared/src/settings/FooterLinkDialog.vue
+msgid "Done"
+msgstr "Terminé"
+
+#: shared/src/settings/BannerPicker.vue
+msgid "Banner"
+msgstr "Bandeau"
+
+#: shared/src/settings/BannerPicker.vue
+msgid "None"
+msgstr "Aucun"
+
+#: shared/src/settings/tableRows.ts
+msgid "Move up"
+msgstr "Monter"
+
+#: shared/src/settings/tableRows.ts
+msgid "Move down"
+msgstr "Descendre"
+
+#: shared/src/settings/categoryAccess.ts
+msgid "Mixed"
+msgstr "Mixte"
+
+#: shared/src/settings/PinnedListDialog.vue
+msgid "Clear search"
+msgstr "Effacer la recherche"
+
+#: shared/src/settings/PinnedListDialog.vue
+msgid "Unpin {0}"
+msgstr "Détacher {0}"
+
+#: shared/src/settings/PinnedListDialog.vue
+msgid "No matches"
+msgstr "Aucun résultat"
