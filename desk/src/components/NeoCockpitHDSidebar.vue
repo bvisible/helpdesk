@@ -60,6 +60,7 @@ import { call } from "frappe-ui";
 import SettingsModal from "@/components/Settings/SettingsModal.vue";
 import { setActiveSettingsTab, showSettingsModal } from "@/components/Settings/settingsModal";
 import ShortcutsModal from "@/components/modals/ShortcutsModal.vue";
+import { useShortcut } from "@helpdesk/shared/shortcuts";
 
 import { agentPortalSidebarOptions, showShortcutsModal } from "@/components/layouts/layoutSettings";
 import { useAuthStore } from "@/stores/auth";
@@ -126,6 +127,15 @@ const contextNav = computed(() => {
       })),
     },
   ];
+});
+
+//// Neoffice — the settings' own key (⌘ ,), which the palette and the list of shortcuts announce: upstream listens for it in the
+//// Sidebar.vue the cockpit replaces, so it did nothing. An agent only, as there; the fallback
+//// Sidebar has its own.
+onMounted(() => {
+  useShortcut({ key: ",", meta: true }, () => {
+    if (!failed.value && group.here()) showSettingsModal.value = !showSettingsModal.value;
+  });
 });
 
 //// Neoffice — the bar first, the palette when it does not open (a customer has no bar, a failed load, an older cockpit bundle).

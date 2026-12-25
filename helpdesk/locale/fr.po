@@ -14191,3 +14191,15 @@ msgstr "{0} a changé {1} en {2}"
 #: desk/src/components/Settings/BlockedSenders.vue
 msgid "Email Blocklist"
 msgstr "Expéditeurs bloqués"
+
+#: desk/src/components/command-palette/paletteTypes.ts
+msgid "Recent tickets"
+msgstr "Tickets récents"
+
+#: desk/src/components/command-palette/paletteTypes.ts
+msgid "Ticket list"
+msgstr "Liste des tickets"
+
+#: desk/src/components/command-palette/savedReplyCommands.ts
+msgid "Saved Reply"
+msgstr "Réponse enregistrée"
