@@ -1,1 +1,0 @@
-import{Ar as e,kr as t,lt as n}from"./studioRenderer-C-4EvvoW.js";t();var r={setup(){return n(e(`socket`))}};export{r as default};
