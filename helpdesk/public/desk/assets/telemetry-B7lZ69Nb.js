@@ -1,1 +1,0 @@
-import{a2 as r}from"./index-BwY15h-7.js";function o(a,t={data:{}}){const{capture:e}=r();e(a,t.data)}export{o as c};
