@@ -1,0 +1,1 @@
+import{dt as e,en as t,ft as n}from"./studioRenderer-C-4EvvoW.js";function r(){return{t,routes:n,brandName:e().brandName}}export{r as t};

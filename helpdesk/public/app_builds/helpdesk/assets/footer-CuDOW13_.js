@@ -1,0 +1,1 @@
+import{t as e}from"./useKnowledgeBaseHeader-g2voJM3o.js";import{dt as t}from"./studioRenderer-C-4EvvoW.js";var n={setup(){let{brandLogo:n,brandName:r}=t();return{footer:e,brandLogo:n,brandName:r}}};export{n as default};
