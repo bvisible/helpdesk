@@ -180,7 +180,13 @@
                   <span class="px-1 leading-none text-sm text-ink-gray-5">
                     &middot;
                     <!-- //// Neoffice — upstream printed the doctype name minus its "HD " prefix, in English; translated at display, with a literal msgid for the comment doctype (same pass as 71a5669d9). item.doctype stays the identity compared in the script -->
-                    {{ item.doctype == "Communication" ? __("Email") : item.doctype == "HD Ticket Comment" ? __("Ticket Comment") : __(item.doctype.replace("HD ", "")) }}
+                    {{
+                      item.doctype == "Communication"
+                        ? __("Email")
+                        : item.doctype == "HD Ticket Comment"
+                        ? __("Ticket Comment")
+                        : __(item.doctype.replace("HD ", ""))
+                    }}
                   </span>
                   <span class="px-1 leading-none text-sm text-ink-gray-5">
                     &middot; #{{ getTicketNumber(item) }}
@@ -451,7 +457,8 @@ function getTicketNumber(item: SearchResultItem) {
 
 function formatDate(date: number | string) {
   if (!date) return "";
-  let FORMAT = "MMM D, YYYY hh:mm A";
+  //// Neoffice — "lll" is upstream's "MMM D, YYYY h:mm A" in English, and the order of the language elsewhere
+  let FORMAT = "lll";
   try {
     // Handle Unix timestamp (seconds) - use dayjs.unix()
     if (typeof date === "number") {

@@ -11769,3 +11769,19 @@ msgstr "Activités encore ouvertes : {0}"
 #, python-brace-format
 msgid "Activity of another customer: {0}"
 msgstr "Activité d'un autre client : {0}"
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue
+msgid "added tag"
+msgstr "a ajouté l'étiquette"
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue
+msgid "added tags"
+msgstr "a ajouté les étiquettes"
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue
+msgid "removed tag"
+msgstr "a retiré l'étiquette"
+
+#: desk/src/components/ticket-agent/timeline/TicketTimeline.vue
+msgid "removed tags"
+msgstr "a retiré les étiquettes"

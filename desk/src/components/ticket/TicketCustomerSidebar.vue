@@ -3,7 +3,9 @@
     <!-- Ticket ID -->
     <div class="flex items-center justify-between border-b px-5 py-3">
       <!-- //// Neoffice — wrapped in __(): upstream showed this string in English on every non-English site -->
-      <span class="cursor-copy text-md-semibold">{{ __("Ticket details") }}</span>
+      <span class="cursor-copy text-md-semibold">{{
+        __("Ticket details")
+      }}</span>
     </div>
     <!-- user info and sla info -->
     <div class="flex flex-col gap-4 pt-0 px-5 py-3 border-b">
@@ -194,7 +196,8 @@ const ticketBasicInfo = computed(() => [
 
 function storedStamp(field) {
   if (field.fieldtype === "Date")
-    return dayjs(field.raw).format("ddd, MMM D, YYYY");
+    //// Neoffice — "ll" is upstream's "MMM D, YYYY" in English, and the order of the language elsewhere
+    return dayjs(field.raw).format("ddd, ll");
   if (field.fieldtype === "Datetime")
     return dayjs(field.raw).format(dateTooltipFormat);
   return "";

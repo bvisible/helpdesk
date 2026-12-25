@@ -106,7 +106,8 @@ export function getBrowserTimezone() {
   return Intl.DateTimeFormat().resolvedOptions().timeZone;
 }
 
-export const dateTooltipFormat = "ddd, MMM D, YYYY h:mm A";
+//// Neoffice — "llll" is upstream's "ddd, MMM D, YYYY h:mm A" in English, and the order of the language elsewhere
+export const dateTooltipFormat = "llll";
 
 export function errorMessage(title, message) {
   toast.error(message);

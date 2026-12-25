@@ -22,6 +22,8 @@ import { telemetryPlugin } from "@framework/ui";
 import { isCustomerPortal } from "@/utils";
 //// Neoffice — translationsReady added: the app mounts once the catalogue is there (see below).
 import { translationPlugin, translationsReady } from "./translation";
+//// Neoffice — the dates of the app in the reader's language (see dateLocale.ts).
+import { setDateLocale } from "./dateLocale";
 import CircleAlert from "~icons/lucide/circle-alert";
 import { initSocket } from "./socket";
 
@@ -77,6 +79,8 @@ const bootLang = window.lang || window.frappe?.boot?.lang;
 if (bootLang) {
   document.documentElement.lang = bootLang;
 }
+//// Neoffice — before anything renders a date.
+setDateLocale(bootLang);
 
 const pinia = createPinia();
 const app = createApp(App);
@@ -104,6 +108,8 @@ if (import.meta.env.DEV) {
     }
     if (window.dir) document.documentElement.dir = window.dir;
     if (window.lang) document.documentElement.lang = window.lang;
+    //// Neoffice — on a dev server the language only comes with this answer.
+    setDateLocale(window.lang);
     socket = initSocket();
     app.config.globalProperties.$socket = socket;
     //// Neoffice — mounted once the catalogue is there (bounded wait, translation.ts):

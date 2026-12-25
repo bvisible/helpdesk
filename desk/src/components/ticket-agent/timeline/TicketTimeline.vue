@@ -327,9 +327,26 @@ function withTagNamesBold(activity: LogActivity): LogActivity {
     ...activity,
     data: {
       ...activity.data,
+      //// Neoffice — the names are read in the stored English above, then only the verbs are shown translated
+      text: inReadersWords(text),
       assignees: [...(activity.data.assignees ?? []), ...names],
     },
   };
+}
+
+//// Neoffice — the server stores "added tags a, b & removed tag c" in English (tags.py), and so do the rows already in
+//// the database; upstream shows it as it is. Only a verb at the start or after " & " is one: a tag may hold any word.
+function inReadersWords(text: string): string {
+  const verbs: Record<string, string> = {
+    "added tag": __("added tag"),
+    "added tags": __("added tags"),
+    "removed tag": __("removed tag"),
+    "removed tags": __("removed tags"),
+  };
+  return text.replace(
+    /(^| & )((?:added|removed) tags?)(?= )/g,
+    (_match, start, verb) => start + verbs[verb]
+  );
 }
 
 function withEmailFixups(activity: EmailActivity): EmailActivity {
