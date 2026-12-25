@@ -83,7 +83,6 @@
 </template>
 
 <script setup lang="ts">
-import { useDevice } from "@/composables";
 import { __ } from "@/translation";
 import { Button } from "frappe-ui";
 import {
@@ -118,7 +117,8 @@ const emit = defineEmits<{ close: []; primary: []; secondary: [] }>();
 
 const leaving = ref(false);
 // in a text of several lines ↵ goes to the next line: the button says the key that sends it from there
-const { isMac } = useDevice();
+// read here: the helper that says it has another name and another place on each version
+const isMac = /mac|iphone|ipad/i.test(navigator.platform);
 const inText = ref(false);
 const isText = (at: EventTarget | null) =>
   (at as HTMLElement | null)?.tagName === "TEXTAREA";
