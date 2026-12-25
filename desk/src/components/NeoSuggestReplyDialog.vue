@@ -108,6 +108,7 @@ import {
   createResource,
 } from "frappe-ui";
 import { onMounted, ref, watch } from "vue";
+import { __ } from "@/translation";
 
 const props = defineProps({
   ticketId: {

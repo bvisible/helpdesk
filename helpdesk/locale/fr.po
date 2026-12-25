@@ -11319,3 +11319,85 @@ msgstr "{0} résultats"
 #: desk/src/components/NeoCockpitHDSidebar.vue:145
 msgid "In Helpdesk"
 msgstr "Dans Helpdesk"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:213
+#, python-brace-format
+msgid "#{0} will be closed, and the customer will get an email saying so. You can't undo this."
+msgstr "Le ticket #{0} sera fermé et le client recevra un e-mail pour le signaler. Cette action est irréversible."
+
+#: desk/src/components/AvailabilityPanel.vue:235
+#, python-brace-format
+msgid "Back to {0} {1}."
+msgstr "Retour à {0} {1}."
+
+#: desk/src/components/AvailabilityPanel.vue:50
+msgid "Clear after"
+msgstr "Effacer après"
+
+#: desk/src/components/command-palette/availabilityCommands.ts:54
+#: desk/src/components/command-palette/availabilityCommands.ts:69
+#: desk/src/components/command-palette/availabilityCommands.ts:76
+msgid "Clear status after"
+msgstr "Effacer le statut après"
+
+#: desk/src/components/EmptyState.vue:118
+msgid "Create a new one using the Create button."
+msgstr "Créez-en un nouveau avec le bouton Créer."
+
+#: desk/src/components/ticket/TicketMergeModal.vue:201
+#, python-brace-format
+msgid "Everything in #{0} (messages, comments and files) will move into #{1}."
+msgstr "Tout le contenu de #{0} (messages, commentaires et fichiers) sera déplacé dans #{1}."
+
+#: shared/src/themeMenu.ts:24
+msgid "Light Mode"
+msgstr "Mode clair"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:99
+#, python-brace-format
+msgid "Merge into #{0}"
+msgstr "Fusionner dans #{0}"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:61
+msgid "Move into ticket"
+msgstr "Déplacer dans le ticket"
+
+#: desk/src/components/customer/NewCustomerDialog.vue:87
+msgid "name@company.com"
+msgstr "nom@entreprise.com"
+
+#: desk/src/components/contact/EditContactDialog.vue:59
+msgid "name@example.com"
+msgstr "nom@exemple.com"
+
+#: helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py:903
+#, python-brace-format
+msgid "New reply on {0} (#{1})"
+msgstr "Nouvelle réponse sur {0} (#{1})"
+
+#: desk/src/components/ticket/TicketMergeModal.vue:100
+msgid "Pick a ticket"
+msgstr "Choisissez un ticket"
+
+#: desk/src/components/ticket-agent/TicketDetailsTab.vue:329
+#, python-brace-format
+msgid "Set {0}..."
+msgstr "Définir {0}..."
+
+#: shared/src/themeMenu.ts:26
+msgid "System Default"
+msgstr "Par défaut du système"
+
+#: desk/src/stores/statusExpiry.ts:72
+#, python-brace-format
+msgid "tomorrow at {0}"
+msgstr "demain à {0}"
+
+#: desk/src/components/Settings/InviteAgents.vue:13
+msgid "user1@example.com, user2@example.com, ..."
+msgstr "utilisateur1@exemple.com, utilisateur2@exemple.com, ..."
+
+#: shared/src/utils.ts:112
+#, python-brace-format
+msgid "{0}m {1}s"
+msgstr "{0} min {1} s"

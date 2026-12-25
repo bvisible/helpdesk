@@ -29,6 +29,8 @@
        //// « Paramètres » entries and every « manage » link set showSettingsModal and nothing opened (seen on
        //// osiris on 2026-11-13). The fallback Sidebar mounts its own, hence the same v-if as the palette. -->
   <SettingsModal v-if="!failed" v-model="showSettingsModal" />
+  <!-- //// Neoffice — same reason: the palette's « Keyboard shortcuts » opened nothing, its window lives in Sidebar.vue. -->
+  <ShortcutsModal v-if="!failed" v-model="showShortcutsModal" />
 </template>
 
 <script setup lang="ts">
@@ -56,10 +58,12 @@ import { call } from "frappe-ui";
 //// Neoffice — the settings window, mounted here while the cockpit replaces Sidebar.vue (see the template)
 import SettingsModal from "@/components/Settings/SettingsModal.vue";
 import { showSettingsModal } from "@/components/Settings/settingsModal";
+import ShortcutsModal from "@/components/modals/ShortcutsModal.vue";
 
 import {
   agentPortalSidebarOptions,
   customerPortalSidebarOptions,
+  showShortcutsModal,
 } from "@/components/layouts/layoutSettings";
 import { isCustomerPortal } from "@/utils";
 import { useRouter, useRoute } from "vue-router";

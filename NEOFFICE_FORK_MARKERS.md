@@ -21,6 +21,28 @@ but nothing promises they will. `legacy` is the archived v0 line.
 | `helpdesk/helpdesk/doctype/hd_ticket/hd_ticket.py` | present | `reply_to=sender_id` | 2026-12-11: the feedback mail leaves from the support mailbox the ticket came from; upstream sends with no sender and the customer's answer lands in an unpolled mailbox |
 | `desk/src/components/NeoCockpitHDSidebar.vue` | present | `openSearchBar\(openPalette\)` | 2026-12-20: the shell's search field opens the desk's answering bar first (group « In Helpdesk », `command-palette/shellGroup.ts`: the tickets the server's search finds and the palette's two rows under them) and the palette answers when the bar does not open; a merge that brings back `openPalette()` alone takes the bar away from the field. ⌘K is still the palette's. The PO carries one entry of ours, « In Helpdesk » (`fr.po`, `main.pot`). |
 
+### Upstream merge of 2026-12-25 — `v15.3.1` (upstream `version-15`)
+
+**Merged**: `upstream/version-15` at `4d85375e4` (tag `v15.3.1`), 36 commits on top of `v15.3.0`. 3 conflicted files.
+`version-15-hotfix` is one commit ahead (`af5e088e7`, the token of upstream's own release workflow): nothing to take.
+
+What upstream changed that matters to us:
+
+- A saved reply is rendered in a bare Jinja sandbox: the ticket's and the agent's fields only, no `frappe` object. A
+  saved reply that called a method of the site now shows an error instead of its result.
+- `show_outside_hours_banner` asks whether the caller may read the ticket; the export of tickets is a POST.
+- An attachment of a reply keeps its own name; an encoded mail attached to a bounce is decoded before it is read.
+- The assignment rule of a team is disabled while the team has no agent, and kept when its deletion is refused.
+- The custom field `Tag-color` is not created where Frappe's own Tag has a `color` (Frappe 16).
+
+Decisions taken in this merge:
+
+- `TicketMergeModal.vue`: upstream's rewritten window; only the title of the dialog keeps our `__()`.
+- `overrides/email_account.py`: both imports (`automatic_sender` is ours, `ENCODINGS` theirs).
+- `main.pot`: merged entry by entry (`po_merge3.py`: 1 840 upstream, 359 ours only).
+- `NeoCockpitHDSidebar.vue`: the shortcuts window is mounted, like the settings window: the palette's « Keyboard
+  shortcuts » opened nothing, because that window lives in the `Sidebar.vue` the cockpit replaces.
+
 ### Upstream merge of 2026-12-11 — `v15.3.0` (upstream `version-15`)
 
 **Merged**: `upstream/version-15` at `c7ea71d7e` (tag `v15.3.0`), 79 commits on top of `v15.1.0`. 15 conflicted
