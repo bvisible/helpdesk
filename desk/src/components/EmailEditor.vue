@@ -873,6 +873,8 @@ onBeforeUnmount(() => {
 
 defineExpose({
   addToReply,
+  //// Neoffice — added: a drafted answer goes above the signature, after what was already typed (TicketWork's « Tell the customer »)
+  applyNeoSuggestion,
   editor,
   isUploading,
   submitMail,

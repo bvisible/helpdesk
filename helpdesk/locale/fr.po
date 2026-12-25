@@ -11500,3 +11500,258 @@ msgstr "Liste des tickets"
 #: desk/src/components/command-palette/savedReplyCommands.ts
 msgid "Saved Reply"
 msgstr "Réponse enregistrée"
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:9
+msgid "An activity of another team"
+msgstr "Une activité d'une autre équipe"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:72
+msgid "At the customer's"
+msgstr "Chez le client"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:235
+msgid "at the customer's, appointment to choose"
+msgstr "chez le client, rendez-vous à choisir"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:234
+msgid "at the workshop, appointment to choose"
+msgstr "à l'atelier, rendez-vous à choisir"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:171
+#, python-brace-format
+msgid "Beyond the pack: {0}, to invoice."
+msgstr "Au-delà du pack : {0}, à facturer."
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:10
+msgid "Choose the appointment"
+msgstr "Choisir le rendez-vous"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:253
+msgid "Choose the customer"
+msgstr "Choisir le client"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:255
+msgid "Choose the project"
+msgstr "Choisir le projet"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:239
+msgid "chosen with the appointment"
+msgstr "choisi avec le rendez-vous"
+
+#: desk/src/components/ticket-agent/work/WorkWindow.vue:27
+msgid "Close (Esc)"
+msgstr "Fermer (Échap)"
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:7
+msgid "End everything"
+msgstr "Tout terminer"
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:6
+msgid "End the activity too?"
+msgstr "Terminer aussi l'activité ?"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:43
+msgid "Ends at"
+msgstr "À"
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:119
+#, python-brace-format
+msgid "finished {0}"
+msgstr "terminée {0}"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:142
+msgid "Given free"
+msgstr "Offert"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:147
+#, python-brace-format
+msgid "Hour pack · {0} left"
+msgstr "Pack d'heures · reste {0}"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:247
+#, python-brace-format
+msgid "Hour pack, {0} left"
+msgstr "Pack d'heures, reste {0}"
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:133
+#, python-brace-format
+msgid "hour pack, {0} left"
+msgstr "pack d'heures, reste {0}"
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:49
+#, python-brace-format
+msgid "Its appointment, {0}, is given up."
+msgstr "Son rendez-vous ({0}) est annulé."
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:8
+msgid "Keep the activity open"
+msgstr "Garder l'activité ouverte"
+
+#: desk/src/components/ticket-agent/work/WorkWindow.vue:44
+msgid "Leave anyway"
+msgstr "Quitter quand même"
+
+#: desk/src/components/ticket-agent/work/LinkActivityWindow.vue:6
+msgid "Link the activity"
+msgstr "Lier l'activité"
+
+#: desk/src/components/ticket-agent/work/LinkActivityWindow.vue:5
+msgid "Link to an open activity"
+msgstr "Lier à une activité ouverte"
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:19
+msgid "No activity for this ticket."
+msgstr "Aucune activité pour ce ticket."
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:50
+msgid "No customer by this name."
+msgstr "Aucun client de ce nom."
+
+#: desk/src/components/ticket-agent/work/LinkActivityWindow.vue:23
+msgid "No open activity for this customer."
+msgstr "Aucune activité ouverte pour ce client."
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:130
+msgid "no time noted"
+msgstr "aucun temps noté"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:7
+msgid "Note the time"
+msgstr "Noter le temps"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:7
+#, python-brace-format
+msgid "Note {0}"
+msgstr "Noter {0}"
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:55
+msgid "One task is still open: it is cancelled."
+msgstr "Une tâche est encore ouverte : elle est annulée."
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:222
+#, python-brace-format
+msgid "open since {0}"
+msgstr "ouvert depuis {0}"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:68
+msgid "Payment of the hours"
+msgstr "Paiement des heures"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:233
+msgid "remote, no appointment"
+msgstr "à distance, sans rendez-vous"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:254
+msgid "Say what is to be done"
+msgstr "Indiquer ce qu'il faut faire"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:37
+msgid "Search for a customer"
+msgstr "Chercher un client"
+
+#: desk/src/components/ticket-agent/work/LinkActivityWindow.vue:20
+msgid "Search in the open activities"
+msgstr "Chercher dans les activités ouvertes"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:108
+#, python-brace-format
+msgid "See the {0} open projects"
+msgstr "Voir les {0} projets ouverts"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:33
+msgid "Starts at"
+msgstr "De"
+
+#: desk/src/components/ticket-agent/work/TeamWindow.vue:26
+msgid "The customer called back: he is there from 14:00."
+msgstr "Le client a rappelé : on peut passer dès 14:00."
+
+#: desk/src/components/ticket-agent/work/TeamWindow.vue:11
+msgid "The customer does not see it."
+msgstr "Le client ne le voit pas."
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:167
+msgid "The end is before the start."
+msgstr "La fin est avant le début."
+
+#: desk/src/components/ticket-agent/work/LinkActivityWindow.vue:29
+msgid "The open activities of this customer"
+msgstr "Les activités ouvertes de ce client"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:93
+#, python-brace-format
+msgid "The same project: « {0} »"
+msgstr "Le même projet : « {0} »"
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:72
+msgid "The ticket and its activity are closed."
+msgstr "Le ticket et son activité sont fermés."
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:73
+msgid "The ticket is closed, its activity stays open."
+msgstr "Le ticket est fermé, son activité reste ouverte."
+
+#: desk/src/components/ticket-agent/work/LinkActivityWindow.vue:107
+msgid "The ticket is linked to the activity."
+msgstr "Le ticket est lié à l'activité."
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:168
+msgid "This time has not happened yet."
+msgstr "Cette plage n'est pas encore passée."
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:16
+msgid "Ticket closed, activity still open"
+msgstr "Ticket fermé, activité encore ouverte"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue:243
+msgid "to choose"
+msgstr "à choisir"
+
+#: desk/src/components/ticket-agent/work/WorkWindow.vue:40
+msgid "What was typed is not kept."
+msgstr "Ce qui a été saisi ne sera pas conservé."
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:166
+msgid "Write the time like this: 10:15."
+msgstr "Écrivez l'heure ainsi : 10:15."
+
+#: desk/src/components/ticket-agent/work/TeamWindow.vue:6
+msgid "Write to the team"
+msgstr "Écrire à l'équipe"
+
+#: desk/src/components/ticket-agent/work/TeamWindow.vue:55
+msgid "Written on the activity."
+msgstr "Écrit sur l'activité."
+
+#: desk/src/components/ticket-agent/work/TeamWindow.vue:54
+#, python-brace-format
+msgid "Written on the activity. People told: {0}."
+msgstr "Écrit sur l'activité. Personnes informées : {0}."
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:46
+#, python-brace-format
+msgid "{0} is still counting time: the clock stops."
+msgstr "{0} compte encore du temps : le chronomètre s'arrête."
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue:130
+#, python-brace-format
+msgid "{0} noted"
+msgstr "{0} noté"
+
+#: desk/src/components/ticket-agent/work/LogTimeWindow.vue:200
+#, python-brace-format
+msgid "{0} noted."
+msgstr "{0} noté."
+
+#: desk/src/components/ticket-agent/work/ClosingWindow.vue:56
+#, python-brace-format
+msgid "{0} tasks are still open: they are cancelled."
+msgstr "{0} tâches sont encore ouvertes : elles sont annulées."
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts:152
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur est survenue. Veuillez réessayer."
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts:193
+msgid "Ticket #{0} is not closed: its activity is not finished."
+msgstr "Le ticket #{0} n'est pas clôturé : son activité n'est pas terminée."

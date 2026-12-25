@@ -127,6 +127,8 @@
 <script setup lang="ts">
 import { CommentTextEditor, EmailEditor, TypingIndicator } from "@/components";
 import { CommentIcon, EmailIcon } from "@/components/icons/";
+//// Neoffice — added import: the answer « Tell the customer » wrote
+import { draftedReply } from "@/components/ticket-agent/work/ticketWork";
 import { useDevice } from "@/composables";
 import { useScreenSize } from "@/composables/screen";
 import { useShortcut } from "@helpdesk/shared/shortcuts";
@@ -228,6 +230,20 @@ watch(
       commentTextEditorRef.value?.editor?.commands?.focus();
     }
   }
+);
+
+//// Neoffice — added: « Tell the customer » on the ticket's activity (ticket-agent/work) wrote an answer: the reply box opens on
+//// it, after anything already typed. It is read again, and sent by whoever pressed the button.
+watch(
+  [draftedReply, emailEditorRef],
+  ([draft, editor]) => {
+    if (!editor || draft?.ticket !== props.ticketId) return;
+    draftedReply.value = null;
+    showCommentBox.value = false;
+    showEmailBox.value = true;
+    editor.applyNeoSuggestion({ html: draft.html, mode: "append" });
+  },
+  { immediate: true, flush: "post" }
 );
 
 useShortcut("r", () => {

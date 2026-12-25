@@ -125,6 +125,8 @@ import { useRoute, useRouter } from "vue-router";
 import LucideMerge from "~icons/lucide/merge";
 import { IndicatorIcon } from "../icons";
 import TicketSubjectModal from "./TicketSubjectModal.vue";
+//// Neoffice — added import: the question asked before a ticket closes
+import { askBeforeClosing } from "./work/ticketWork";
 const { isAdmin } = useAuthStore();
 const { $dialog } = globalStore();
 
@@ -161,9 +163,19 @@ const statusDropdown = computed(() => {
     label: statusLabel(o.label_agent),
     value: o.label_agent,
     onClick: () => {
-      notifyTicketUpdate("Status", o.label_agent);
       if (ticket.value.doc.status === o.label_agent) return;
-      ticket.value.setValue.submit({ status: o.label_agent });
+      //// Neoffice — an activity that still has something running is asked about before its ticket closes (work/); whoever
+      //// looks at the ticket is told once it is really written, no longer before.
+      const asked = ticket.value;
+      askBeforeClosing(
+        String(asked.doc.name),
+        o.label_agent,
+        asked.doc.status,
+        () => {
+          notifyTicketUpdate("Status", o.label_agent);
+          asked.setValue.submit({ status: o.label_agent });
+        }
+      );
     },
     icon: () =>
       h(IndicatorIcon, {
