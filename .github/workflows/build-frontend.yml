@@ -79,6 +79,10 @@ jobs:
           uv venv -q --python 3.14 "$RUNNER_TEMP/frappe-env"
           uv pip install -q --python "$RUNNER_TEMP/frappe-env/bin/python" -e "$frappe"
           (cd "$frappe/studio/frontend" && yarn install --frozen-lockfile)
+          # Its live messages read the port from the bench's own file (six levels up). The port is used only when the page itself is
+          # served on a port, which is a developer's bench: a site behind nginx never reads it.
+          mkdir -p "$GITHUB_WORKSPACE/../../sites"
+          echo '{"socketio_port": 9000}' > "$GITHUB_WORKSPACE/../../sites/common_site_config.json"
           rm -rf helpdesk/public/app_builds
           PYTHONPATH="$GITHUB_WORKSPACE" "$RUNNER_TEMP/frappe-env/bin/python" -c \
             "from frappe.studio.build import build_standard_apps; build_standard_apps(['helpdesk'])"
