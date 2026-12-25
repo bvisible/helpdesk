@@ -90,7 +90,8 @@ export interface CommentExtras {
 // mirrors MAX_PINNED_COMMENTS in helpdesk/extends/comment.py, which enforces it
 const MAX_PINNED_COMMENTS = 5;
 // same as the framework's timeline, so every row's time reads alike
-const TOOLTIP_DATE_FORMAT = "ddd, MMM D, YYYY h:mm A";
+//// Neoffice — "llll" is upstream's "ddd, MMM D, YYYY h:mm A" in English, and the order of the language elsewhere
+const TOOLTIP_DATE_FORMAT = "llll";
 
 const props = defineProps<{
   activity: CommentActivity;

@@ -242,7 +242,8 @@ function getCallLogDetail(row, log, columns = []) {
     };
   } else if (["modified", "creation"].includes(row)) {
     return {
-      label: dayjs(log[row]).format("ddd, MMM D, YYYY h:mm a"),
+      //// Neoffice — "llll" is "ddd, MMM D, YYYY h:mm A" in English, and the order of the language elsewhere
+      label: dayjs(log[row]).format("llll"),
       timeAgo: timeAgo(log[row]),
     };
   }
