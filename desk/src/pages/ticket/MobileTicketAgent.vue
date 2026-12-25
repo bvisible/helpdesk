@@ -8,7 +8,8 @@
         <div class="absolute end-0 pe-2">
           <Dropdown :options="dropdownOptions">
             <template #default="{ open }">
-              <Button :label="ticket.doc.status">
+              <!-- //// Neoffice — statusLabel(), as the desktop's header does: the phone showed the raw status ("Closed") -->
+              <Button :label="statusLabel(ticket.doc.status)">
                 <template #prefix>
                   <IndicatorIcon
                     :class="
