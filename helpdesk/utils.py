@@ -122,6 +122,9 @@ def get_customers(user: str = "", contact: str = "", get_roles=False):
         .select(HDCustomer.name, HDCustomerMember.is_manager)
         .distinct()
     ).run(as_dict=True)
+    # //// Neoffice — whoever asks, for themselves or by their contact, without the customers that took them off: _is_taken_off()
+    asker = user or frappe.session.user
+    query = [d for d in query if not _is_taken_off(d.get("name"), asker)]
     customers = [d.get("name") for d in query]
     if get_roles:
         customers = [
@@ -129,6 +132,29 @@ def get_customers(user: str = "", contact: str = "", get_roles=False):
         ]
 
     return tuple(customers)
+
+
+# //// Neoffice — added function. The merchant takes a buyer off the portal users of an ERPNext Customer, and neoffice_theme
+# //// (users.py) writes who on that Customer, one address per line. The buyer's contact stays a member of the mirrored HD
+# //// Customer, for the agents: read by the person, it kept every ticket of the company open to a member who manages it.
+def _is_taken_off(hd_customer: str, user: str) -> bool:
+    field = "neo_portal_taken_back"
+    if not frappe.db.exists("DocType", "Customer") or not frappe.get_meta(
+        "Customer"
+    ).has_field(field):
+        return False
+    customer = frappe.db.get_value("HD Customer", hd_customer, "erpnext_customer")
+    if not customer:
+        return False
+    taken_off = (frappe.db.get_value("Customer", customer, field) or "").splitlines()
+    if not taken_off or user.strip().lower() in taken_off:
+        return bool(taken_off)
+    # //// Neoffice — nor by another address of the same contact: the theme, which writes the field, knows the person.
+    if "neoffice_theme" not in frappe.get_installed_apps():
+        return False
+    from neoffice_theme.users import portal_access_taken_back
+
+    return portal_access_taken_back(customer, user)
 
 
 def extract_mentions(html):
