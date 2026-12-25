@@ -14443,12 +14443,12 @@ msgstr "{0} compte encore du temps : le chronomètre s'arrête."
 #: desk/src/components/ticket-agent/work/TicketWork.vue:130
 #, python-brace-format
 msgid "{0} noted"
-msgstr "{0} noté"
+msgstr "{0} de temps noté"
 
 #: desk/src/components/ticket-agent/work/LogTimeWindow.vue:200
 #, python-brace-format
 msgid "{0} noted."
-msgstr "{0} noté."
+msgstr "{0} de temps noté."
 
 #: desk/src/components/ticket-agent/work/ClosingWindow.vue:56
 #, python-brace-format
@@ -14946,3 +14946,13 @@ msgstr "Détacher {0}"
 #: shared/src/settings/PinnedListDialog.vue
 msgid "No matches"
 msgstr "Aucun résultat"
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+#, python-brace-format
+msgid "Activities still open: {0}"
+msgstr "Activités encore ouvertes : {0}"
+
+#: desk/src/components/ticket-agent/work/TicketWork.vue
+#, python-brace-format
+msgid "Activity of another customer: {0}"
+msgstr "Activité d'un autre client : {0}"
