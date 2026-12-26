@@ -10,6 +10,7 @@ from pathlib import Path
 
 import frappe
 from babel.messages.pofile import read_po
+from frappe.desk.form import assign_to
 from frappe.desk.form.activity import get_activity_timeline
 from frappe.tests.utils import FrappeTestCase
 
@@ -29,6 +30,19 @@ const { tagSentence } = await import(process.argv[1]);
 const [text, author, verbs] = JSON.parse(process.argv[2]);
 process.stdout.write(tagSentence(text, author, verbs));
 """
+SHOW_THE_ASSIGNMENT = """
+const { assignmentSentence } = await import(process.argv[1]);
+const [text, subtype, words] = JSON.parse(process.argv[2]);
+const translate = (message, args) => (words[message] ?? message).replace(/{(\\d+)}/g, (_match, i) => args[i]);
+process.stdout.write(JSON.stringify(assignmentSentence(text, subtype, translate)));
+"""
+# the words of the French catalogue for the sentences of neoffice_theme and of frappe, which this app does not hold
+ASSIGNMENTS = {
+    "{0} gave {1} this task: {2}": "{0} a confié cette tâche à {1} : {2}",
+    "{0} assigned {1}: {2}": "{0} a assigné {1}: {2}",
+    "Assignment of {0} removed by {1}": "Affectation de {0} supprimée par {1}",
+    "Assignment for {0} {1}": "Affectation pour {0} {1}",
+}
 # the formats of three languages, as the locales of dayjs give them, and the labels the rail writes with them
 LANGUAGES = {
     "en": {"LT": "h:mm A", "LL": "MMMM D, YYYY"},
@@ -82,6 +96,13 @@ def shown(text, author, verbs):
     """The text as the feed shows it."""
     rule = TIMELINE / "tagSentence.js"
     return run_by_node(RUN_THE_FEEDS_RULE, rule, [text, author, verbs])
+
+
+def assignment(text, subtype="assigned", words=ASSIGNMENTS):
+    """The words the feed shows for a row of assignment, and the names it puts in bold."""
+    rule = TIMELINE / "assignmentSentence.js"
+    said = json.loads(run_by_node(SHOW_THE_ASSIGNMENT, rule, [text, subtype, words]))
+    return said["text"], said["people"]
 
 
 def short_dates(language, *labels):
@@ -151,6 +172,72 @@ class TestTheTicketFeedSpeaksTheReadersLanguage(FrappeTestCase):
             self.assertIn(f'"{verb}": __("{verb}")', feed)
         self.assertEqual(set(french_verbs()), VERBS)
 
+    def test_who_gave_the_ticket_is_said_in_the_readers_words(self):
+        """The row keeps the words of whoever gave the work: a French agent read "gave … this task"."""
+        self.assertEqual(
+            assignment("Ann Roe gave Bob Day this task: Assignment for HD Ticket 0385"),
+            (
+                "Ann Roe a confié cette tâche à Bob Day : Affectation pour HD Ticket 0385",
+                ["Ann Roe", "Bob Day"],
+            ),
+        )
+        self.assertEqual(
+            assignment(
+                "Assignment of Bob Day removed by Ann Roe", "assignment_completed"
+            ),
+            (
+                "Affectation de Bob Day supprimée par Ann Roe",
+                ["Bob Day", "Ann Roe"],
+            ),
+        )
+        # a title is the text of a person, a sentence of ours quoted in it included
+        self.assertEqual(
+            assignment("Ann assigned Bob: Eve gave Al this task: Assignment for later"),
+            (
+                "Ann a assigné Bob: Eve gave Al this task: Assignment for later",
+                ["Ann", "Bob"],
+            ),
+        )
+
+    def test_a_sentence_stored_in_another_language_is_shown_as_it_is(self):
+        stored = "Ann Roe a confié cette tâche à Bob Day : Affectation pour HD Ticket 7"
+        self.assertEqual(assignment(stored), (stored, []))
+        liked = "Ann gave Bob this task: x"
+        self.assertEqual(assignment(liked, "like"), (liked, []))
+
+    def test_the_feed_knows_the_sentences_the_server_stores(self):
+        """Given, then taken back: the server's own rows (the sentences of the site's ToDo, frappe's or neoffice_theme's)."""
+        create_agent(AGENT_EMAIL)
+        agent, name = frappe.db.get_value(
+            "User", {"email": AGENT_EMAIL}, ["name", "full_name"]
+        )
+        ticket = make_ticket().name
+        language, frappe.local.lang = frappe.local.lang, "en"
+        self.addCleanup(setattr, frappe.local, "lang", language)
+        given = {"doctype": "HD Ticket", "name": ticket}
+        assign_to.add({**given, "assign_to": [agent]})
+        assign_to.remove("HD Ticket", ticket, agent)
+        feed = get_activity_timeline("HD Ticket", ticket, ["log"])["activities"]
+        rows = [row["data"] for row in feed if "assign" in row["data"]["subtype"]]
+        self.assertEqual(
+            [row["subtype"] for row in rows], ["assigned", "assignment_completed"]
+        )
+        for row in rows:
+            text, people = assignment(row["text"], row["subtype"], {})
+            self.assertEqual(text, row["text"])
+            self.assertTrue(people, row["text"])
+        self.assertIn(name, assignment(rows[0]["text"], words={})[1])
+
+    def test_the_feed_shows_an_assignment_by_that_rule(self):
+        feed = (TIMELINE / "TicketTimeline.vue").read_text()
+        self.assertIn(
+            ':activity="withReadersAssignment(withTagNamesBold(activity))"', feed
+        )
+        self.assertRegex(
+            feed,
+            r"assignmentSentence\(\s*activity\.data\?\.text \?\? \"\",\s*activity\.data\?\.subtype,\s*__\s*\)",
+        )
+
     def test_the_language_of_the_dates_is_set_before_the_first_screen(self):
         main = (SRC / "main.js").read_text()
         self.assertIn("setDateLocale(bootLang);", main)
@@ -160,7 +247,7 @@ class TestTheTicketFeedSpeaksTheReadersLanguage(FrappeTestCase):
         locale = (SRC / "dateLocale.ts").read_text()
         for language in ("de", "fr", "it"):
             self.assertIn(f'import "dayjs/esm/locale/{language}";', locale)
-        # the calendar of frappe-ui names its columns from Sunday
+        # no column of a calendar moves
         self.assertIn("weekStart: 0", locale)
 
     def test_the_rail_writes_a_date_in_the_order_of_the_language(self):
