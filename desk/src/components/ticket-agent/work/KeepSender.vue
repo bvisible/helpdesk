@@ -30,7 +30,7 @@
       />
       <PhoneField
         v-model="person.phone"
-        size="md"
+        size="lg"
         variant="outline"
         :label="__('Phone')"
       />
