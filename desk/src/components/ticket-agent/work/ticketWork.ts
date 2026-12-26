@@ -54,12 +54,23 @@ export interface OpenProject {
   ticket_subject: string | null;
 }
 
+export interface SuggestedCustomer {
+  name: string;
+  customer_name: string;
+  // why the instance thinks of them; absent for one that was searched
+  reason?: "contact" | "email" | "phone" | "name" | "domain";
+  // the sender's address leads to them alone
+  sure?: boolean;
+}
+
 export interface WorkState {
   ticket: string;
   subject: string;
   customer: string | null;
   customer_name: string | null;
-  suggested_customers: { name: string; customer_name: string }[];
+  // who wrote the ticket, and whose it may be, the surest first
+  sender?: { name: string | null; email: string | null };
+  suggested_customers: SuggestedCustomer[];
   activities: Activity[];
   current: string | null;
   // its hours have nowhere to go yet: « Note time » opens an activity first
@@ -126,10 +137,21 @@ export const lookAt = (ticket: string, customer: string) =>
   ask<WorkState>("state", { ticket, customer });
 
 export const customersFor = (query: string) =>
-  call<{ name: string; customer_name: string }[]>(
+  call<SuggestedCustomer[]>(
     "neoffice_activity.desktop_support.desktop_support_customers",
     { query }
   ).catch(() => []);
+
+export function whySuggested(found: SuggestedCustomer | null): string {
+  const why = {
+    contact: __("The customer of the ticket's contact"),
+    email: __("This customer has the sender's address"),
+    phone: __("This customer has the number of the message"),
+    name: __("This customer has somebody of that name"),
+    domain: __("An address of the same company"),
+  };
+  return (found?.reason && why[found.reason]) || "";
+}
 
 /** Tickets closed from their list: nobody is asked there, so what stays open is said once they are closed. */
 export async function tellLeftOpen(tickets: string[]): Promise<void> {

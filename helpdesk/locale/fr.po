@@ -11785,3 +11785,31 @@ msgstr "a retiré l'étiquette"
 #: desk/src/components/ticket-agent/timeline/TicketTimeline.vue
 msgid "removed tags"
 msgstr "a retiré les étiquettes"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue
+msgid "Written by {0}"
+msgstr "Écrit par {0}"
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+msgid "The customer of the ticket's contact"
+msgstr "Le client de son contact"
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+msgid "This customer has the sender's address"
+msgstr "Ce client a l'adresse de l'expéditeur"
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+msgid "This customer has the number of the message"
+msgstr "Ce client a le numéro de téléphone indiqué dans le message"
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+msgid "This customer has somebody of that name"
+msgstr "Ce client a quelqu'un de ce nom"
+
+#: desk/src/components/ticket-agent/work/ticketWork.ts
+msgid "An address of the same company"
+msgstr "Une adresse de la même entreprise"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue
+msgid "This person is at no customer yet. Search for the customer by name."
+msgstr "Cette personne n'est encore chez aucun client. Cherchez le client par son nom."
