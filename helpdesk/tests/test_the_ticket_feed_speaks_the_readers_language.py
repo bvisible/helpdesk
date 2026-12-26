@@ -217,6 +217,8 @@ class TestTheTicketFeedSpeaksTheReadersLanguage(FrappeTestCase):
         given = {"doctype": "HD Ticket", "name": ticket}
         assign_to.add({**given, "assign_to": [agent]})
         assign_to.remove("HD Ticket", ticket, agent)
+        # read by the agent: Frappe 16 hides these rows from whoever has the role of a customer, and Administrator has them all
+        frappe.set_user(agent)
         feed = get_activity_timeline("HD Ticket", ticket, ["log"])["activities"]
         rows = [row["data"] for row in feed if "assign" in row["data"]["subtype"]]
         self.assertEqual(
