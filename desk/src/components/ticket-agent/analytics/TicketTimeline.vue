@@ -116,6 +116,8 @@
 </template>
 
 <script setup lang="ts">
+//// Neoffice — the dates of the rail follow the order of the reader's language; see shortDates.js
+import { readersShortDates } from "@/dateLocale";
 import { __ } from "@/translation";
 import { dayjsLocal, Tooltip } from "frappe-ui";
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
@@ -395,7 +397,8 @@ function getOverdueTailSegments(
     kind: "node",
     colorClass: TODAY,
     tooltip: [],
-    label: getLabel(__("Today"), dayjsLocal().format("MMM D")),
+    //// Neoffice — upstream: "MMM D" in every language
+    label: getLabel(__("Today"), dayjsLocal().format(readersShortDates().day)),
   });
   return result;
 }
@@ -501,9 +504,9 @@ function getDayTitle(
   at: ReturnType<typeof dayjsLocal>,
   previousYear: number
 ): string {
-  return at.year() === previousYear
-    ? at.format("MMM D")
-    : at.format("MMM D, YYYY");
+  //// Neoffice — upstream: "MMM D" and "MMM D, YYYY" in every language
+  const { day, dayAndYear } = readersShortDates();
+  return at.year() === previousYear ? at.format(day) : at.format(dayAndYear);
 }
 
 function getConnectorLine(
@@ -547,8 +550,12 @@ function getEventNode(event: TimelineEvent, dayTitle?: string): RailNode {
     kind: "node",
     colorClass: isSlowest ? RED : colorClass,
     tooltip: getEventTooltip(event, isSlowest),
+    //// Neoffice — upstream: "h:mm a" in every language
     label: dayTitle
-      ? { title: dayTitle, subtitle: dayjsLocal(event.at).format("h:mm a") }
+      ? {
+          title: dayTitle,
+          subtitle: dayjsLocal(event.at).format(readersShortDates().time),
+        }
       : undefined,
   };
 }
@@ -653,19 +660,20 @@ function getHoldSegments(
 function hideRepeatedDates(segments: RailSegment[]): void {
   let previousDay = "";
   let previousYear = String(dayjsLocal().year());
+  //// Neoffice — upstream finds the date back in the English order only: "26 déc. 04:43" was never shortened
+  const { aDay, aMoment, comma } = readersShortDates();
   for (const segment of segments) {
     if (segment.kind !== "node" || !segment.label) continue;
     if (!segment.label.isMilestone) {
-      const [, day, year] =
-        segment.label.title?.match(/^(\w{3} \d{1,2})(?:, (\d{4}))?$/) ?? [];
+      //// Neoffice — aDay, aMoment and comma: the order of the language, where upstream wrote the English one
+      const [, day, year] = segment.label.title?.match(aDay) ?? [];
       previousDay = day || segment.label.title || previousDay;
       if (year) previousYear = year;
       continue;
     }
+    //// Neoffice — aMoment: see above
     const [, prefix, day, year, time] =
-      segment.label.subtitle?.match(
-        /^(.*?)(\w{3} \d{1,2})(?:, (\d{4}))?, (.+)$/
-      ) ?? [];
+      segment.label.subtitle?.match(aMoment) ?? [];
     if (!day || !time) {
       // a bare date like the Today marker still breaks the run
       previousDay = segment.label.subtitle || previousDay;
@@ -678,9 +686,10 @@ function hideRepeatedDates(segments: RailSegment[]): void {
       continue;
     }
     previousDay = day;
+    //// Neoffice — comma: see above
     segment.label.subtitle = isNewYear
-      ? `${prefix}${day}, ${year}, ${time}`
-      : `${prefix}${day}, ${time}`;
+      ? `${prefix}${day}${comma}${year}${comma}${time}`
+      : `${prefix}${day}${comma}${time}`;
   }
 }
 
@@ -744,9 +753,10 @@ function formatDateTime(timestamp?: string | null): string | undefined;
 function formatDateTime(timestamp?: string | null): string | undefined {
   if (!timestamp) return undefined;
   const at = dayjsLocal(timestamp);
-  return at.year() === dayjsLocal().year()
-    ? at.format("MMM D, h:mm a")
-    : at.format("MMM D, YYYY, h:mm a");
+  //// Neoffice — upstream: "MMM D, h:mm a" and "MMM D, YYYY, h:mm a" in every language
+  const { day, dayAndYear, time, comma } = readersShortDates();
+  const isThisYear = at.year() === dayjsLocal().year();
+  return at.format(`${isThisYear ? day : dayAndYear}${comma}${time}`);
 }
 
 // the first label is centered under its dot but its left edge must sit on the

@@ -29,6 +29,19 @@ const { tagSentence } = await import(process.argv[1]);
 const [text, author, verbs] = JSON.parse(process.argv[2]);
 process.stdout.write(tagSentence(text, author, verbs));
 """
+# the formats of three languages, as the locales of dayjs give them, and the labels the rail writes with them
+LANGUAGES = {
+    "en": {"LT": "h:mm A", "LL": "MMMM D, YYYY"},
+    "fr": {"LT": "HH:mm", "LL": "D MMMM YYYY"},
+    "de": {"LT": "HH:mm", "LL": "D. MMMM YYYY"},
+}
+FIND_THE_DATES = """
+const { shortDates } = await import(process.argv[1]);
+const [formats, labels] = JSON.parse(process.argv[2]);
+const { aMoment, aDay, ...written } = shortDates(formats ?? undefined);
+const found = labels.map((label) => (label.match(aDay) ?? label.match(aMoment) ?? []).slice(1));
+process.stdout.write(JSON.stringify({ written, found }));
+"""
 
 
 def stored_rows(ticket):
@@ -57,14 +70,24 @@ def french_verbs():
         }
 
 
-def shown(text, author, verbs):
-    """The text as the feed shows it: its own rule, run by node."""
-    rule = (TIMELINE / "tagSentence.js").as_uri()
-    row = json.dumps([text, author, verbs])
-    command = ["--input-type=module", "-e", RUN_THE_FEEDS_RULE, rule, row]
+def run_by_node(script, rule, given):
+    """What a rule of the screen, a file without an import, answers."""
+    command = ["--input-type=module", "-e", script, rule.as_uri(), json.dumps(given)]
     return subprocess.run(
         [shutil.which("node"), *command], capture_output=True, text=True, check=True
     ).stdout
+
+
+def shown(text, author, verbs):
+    """The text as the feed shows it."""
+    rule = TIMELINE / "tagSentence.js"
+    return run_by_node(RUN_THE_FEEDS_RULE, rule, [text, author, verbs])
+
+
+def short_dates(language, *labels):
+    """How the rail of the Analytics tab writes a date in a language, and what it finds back in a label."""
+    given = [LANGUAGES[language], labels]
+    return json.loads(run_by_node(FIND_THE_DATES, SRC / "shortDates.js", given))
 
 
 class TestTheTicketFeedSpeaksTheReadersLanguage(FrappeTestCase):
@@ -139,3 +162,64 @@ class TestTheTicketFeedSpeaksTheReadersLanguage(FrappeTestCase):
             self.assertIn(f'import "dayjs/esm/locale/{language}";', locale)
         # the calendar of frappe-ui names its columns from Sunday
         self.assertIn("weekStart: 0", locale)
+
+    def test_the_rail_writes_a_date_in_the_order_of_the_language(self):
+        english = {"day": "MMM D", "dayAndYear": "MMM D, YYYY"}
+        self.assertEqual(
+            short_dates("en")["written"], {**english, "time": "h:mm a", "comma": ", "}
+        )
+        for language, day in (("fr", "D MMM"), ("de", "D. MMM")):
+            self.assertEqual(
+                short_dates(language)["written"],
+                {
+                    "day": day,
+                    "dayAndYear": f"{day} YYYY",
+                    "time": "HH:mm",
+                    "comma": " ",
+                },
+            )
+
+    def test_the_rail_finds_the_date_of_a_label_back(self):
+        """A label drops the day the one before it said: the rail looks for it in the text it wrote."""
+        french = short_dates(
+            "fr", "échéance 28 déc. 18:00", "2 mai 2025 09:05", "26 déc.", "en attente"
+        )
+        self.assertEqual(
+            french["found"],
+            [
+                ["échéance ", "28 déc.", None, "18:00"],
+                ["", "2 mai", "2025", "09:05"],
+                ["26 déc.", None],
+                [],
+            ],
+        )
+        german = short_dates("de", "seit 3. Dez. 18:00")
+        self.assertEqual(german["found"], [["seit ", "3. Dez.", None, "18:00"]])
+        english = short_dates("en", "due Jul 17, 10:02 am", "Dec 26, 2025")
+        self.assertEqual(
+            english["found"], [["due ", "Jul 17", None, "10:02 am"], ["Dec 26", "2025"]]
+        )
+
+    def test_no_label_of_the_rail_keeps_the_english_order(self):
+        rail = SRC / "components" / "ticket-agent" / "analytics" / "TicketTimeline.vue"
+        written = [
+            line.strip()
+            for line in rail.read_text().splitlines()
+            if re.search(r"MMM D|h:mm", line) and not line.strip().startswith("//")
+            # compared with one another, never shown
+            and not re.match(r"\s*(let previousDay|const day) = ", line)
+        ]
+        self.assertEqual(written, [])
+
+    def test_the_buttons_of_the_editor_are_named_in_the_readers_words(self):
+        """frappe-ui shows the name of an item as the tooltip of its button, in English: named() translates it."""
+        source = (SRC / "components" / "editor" / "config.ts").read_text()
+        toolbars = re.findall(
+            r"export const (\w+Toolbar): MenuItem\[\] = (named\()?", source
+        )
+        names = ("fullToolbar", "ticketToolbar", "commentToolbar")
+        self.assertEqual(dict(toolbars), dict.fromkeys(names, "named("))
+        self.assertIn("=> readersToolbar(items, __);", source)
+        package = Path(frappe.get_app_path("frappe")).parent / "ui" / "src"
+        [path] = re.findall(r'"@framework/ui/(.+/readersToolbar\.js)"', source)
+        self.assertTrue((package / path).is_file(), path)
