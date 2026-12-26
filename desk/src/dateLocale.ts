@@ -15,8 +15,8 @@ export function setDateLocale(language?: string) {
   const locale = (language ?? "").split("-")[0].toLowerCase();
   if (!LOCALES.includes(locale)) return;
   dayjs.locale(locale);
-  // The week still starts on Sunday, as it does without a locale: the calendar of our frappe-ui writes S M T W T F S
-  // above a grid it lays out with startOf("week"), so a week from Monday would put every day under the wrong letter.
+  // The week still starts on Sunday, as it does without a locale: no column of a calendar moves. (The letters above the
+  // columns are read off the days since our patch of frappe-ui, desk/patches; upstream writes S M T W T F S in any case.)
   dayjs.updateLocale(locale, { weekStart: 0 });
 }
 

@@ -101,7 +101,13 @@
           :key="index"
           :text="tooltip"
         >
-          <NumberCard v-bind="card" />
+          <NumberCard v-bind="card">
+            <!-- //// Neoffice — frappe-ui writes "No data" as it is, and leaves this slot to the app: the same two lines, translated -->
+            <template #empty>
+              <div class="text-3xl-semibold text-ink-gray-4">—</div>
+              <div class="text-sm text-ink-gray-5">{{ __("No data") }}</div>
+            </template>
+          </NumberCard>
         </Tooltip>
       </div>
       <div
@@ -210,6 +216,8 @@
 
 <script setup lang="ts">
 import { useScreenSize } from "@/composables/screen";
+//// Neoffice — the period of the calendar in the order of the reader's language
+import { readersShortDates } from "@/dateLocale";
 import { useAuthStore } from "@/stores/auth";
 import { __ } from "@/translation";
 import { Link } from "@framework/ui";
@@ -600,19 +608,15 @@ function formatter(range: string) {
     return preset.value;
   }
   let [from, to] = range.split(",");
-  return `${formatRange(from)} to ${formatRange(to)}`;
+  //// Neoffice — a dash: upstream's "to" was English for everybody
+  return `${formatRange(from)} – ${formatRange(to)}`;
 }
 
+//// Neoffice — upstream writes "Dec 26" ("en-US") in every language: "26 déc." for a French reader, the year when it is another
 function formatRange(date: string) {
-  const dateObj = new Date(date);
-  return dateObj.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year:
-      dateObj.getFullYear() === new Date().getFullYear()
-        ? undefined
-        : "numeric",
-  });
+  const { day, dayAndYear } = readersShortDates();
+  const read = dayjs(date);
+  return read.format(read.isSame(dayjs(), "year") ? day : dayAndYear);
 }
 
 watch(

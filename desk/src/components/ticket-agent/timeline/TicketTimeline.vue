@@ -28,7 +28,10 @@
 
         <!-- reuse the framework row, bolding tag names alongside the actor -->
         <template #item-log="{ activity }">
-          <LogItem :activity="withTagNamesBold(activity)" />
+          <!-- //// Neoffice — and the sentence of an assignment in the reader's words -->
+          <LogItem
+            :activity="withReadersAssignment(withTagNamesBold(activity))"
+          />
         </template>
 
         <template #item-comment="{ activity }">
@@ -172,6 +175,8 @@ import { useRoute, useRouter } from "vue-router";
 import LucideSplit from "~icons/lucide/split";
 import { glideToRow } from "./glideToRow";
 import PinnedCommentsBar from "./PinnedCommentsBar.vue";
+//// Neoffice — "Ann gave Bob this task: …", stored in the words of whoever gave it, in the reader's
+import { assignmentSentence } from "./assignmentSentence";
 //// Neoffice — the stored sentence of a tag row, in the reader's words
 import { tagSentence } from "./tagSentence";
 import TimelineCommentRow, { CommentExtras } from "./TimelineCommentRow.vue";
@@ -334,6 +339,18 @@ function withTagNamesBold(activity: LogActivity): LogActivity {
       assignees: [...(activity.data.assignees ?? []), ...names],
     },
   };
+}
+
+//// Neoffice — the people are bold as upstream has them: its own look-up reads the sentence in the reader's language only
+function withReadersAssignment(activity: LogActivity): LogActivity {
+  const { text, people } = assignmentSentence(
+    activity.data?.text ?? "",
+    activity.data?.subtype,
+    __
+  );
+  if (!people.length) return activity;
+  const assignees = [...(activity.data.assignees ?? []), ...people];
+  return { ...activity, data: { ...activity.data, text, assignees } };
 }
 
 //// Neoffice — each verb whole, so that the catalogue holds it; looked up per row, once the catalogue is there

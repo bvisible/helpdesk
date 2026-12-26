@@ -527,6 +527,8 @@ def get_team_chart_data(
             {"type": "category", "title": _("Team")},
             _("Tickets"),
             "count",
+            # //// Neoffice — the tooltip names the series after its column ("Count") without this
+            seriesConfig={"count": {"label": _("Count")}},
         )
 
 
@@ -564,6 +566,8 @@ def get_ticket_type_chart_data(
             {"type": "category", "title": _("Type")},
             _("Tickets"),
             "count",
+            # //// Neoffice — the tooltip names the series after its column ("Count") without this
+            seriesConfig={"count": {"label": _("Count")}},
         )
 
 
@@ -601,6 +605,8 @@ def get_ticket_priority_chart_data(
             {"type": "category", "title": _("Priority")},
             _("Tickets"),
             "count",
+            # //// Neoffice — the tooltip names the series after its column ("Count") without this
+            seriesConfig={"count": {"label": _("Count")}},
         )
 
 
@@ -649,6 +655,8 @@ def get_pie_chart_config(
         "subtitle": subtitle,
         "category": category_column,
         "value": value_column,
+        # //// Neoffice — the word under the total: frappe-ui writes the name of the column ("Count") without it
+        "centerLabel": _("Count"),
     }
 
 
