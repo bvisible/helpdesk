@@ -11987,3 +11987,14 @@ msgstr ""
 msgid "© 2026 Your company"
 msgstr ""
 
+#: desk/src/components/ticket-agent/work/KeepSender.vue
+msgid "Add this person to the customer's contacts"
+msgstr ""
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue
+msgid "Give the person's name"
+msgstr ""
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue
+msgid "Give an e-mail address or a phone number"
+msgstr ""

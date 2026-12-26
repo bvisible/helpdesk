@@ -65,6 +65,7 @@
           }}
         </p>
       </div>
+      <KeepSender v-if="mayKeep" v-model="person" :sender="work.sender" />
     </div>
 
     <FormControl
@@ -156,7 +157,9 @@ import { __ } from "@/translation";
 import { watchDebounced } from "@vueuse/core";
 import { Button, FormControl, toast } from "frappe-ui";
 import { RadioGroupItem, RadioGroupRoot } from "reka-ui";
-import { computed, ref } from "vue";
+import { computed, ref, watch } from "vue";
+import { phoneNumbersAreAcceptable } from "../../frappe-ui/PhoneControl/phoneGuard";
+import KeepSender from "./KeepSender.vue";
 import WorkChoice from "./WorkChoice.vue";
 import WorkWindow from "./WorkWindow.vue";
 import {
@@ -165,6 +168,7 @@ import {
   customersFor,
   dayText,
   goToTheDoor,
+  hasTheSender,
   hoursText,
   keepWork,
   lookAt,
@@ -172,6 +176,7 @@ import {
   whySuggested,
   workWindow,
   type OpenProject,
+  type SenderContact,
   type SuggestedCustomer,
   type WorkState,
 } from "./ticketWork";
@@ -236,6 +241,16 @@ async function choose(found: SuggestedCustomer, byHand = true) {
 // the one customer the sender's address leads to; another is searched for in the same field
 const sure = props.work.suggested_customers.find((one) => one.sure);
 if (!props.work.customer && sure) choose(sure, false);
+// whoever wrote it may be added to the contacts of the customer chosen, unless they are one of them
+const person = ref<SenderContact | null>(null);
+const mayKeep = computed(
+  () =>
+    !!props.work.may_add_contact &&
+    !!customer.value &&
+    !hasTheSender(props.work, customer.value)
+);
+const added = computed(() => (mayKeep.value ? person.value : null));
+watch(person, () => (touched.value = true), { deep: true });
 // his open projects and his prepaid hours are on their way: nothing is created before they are on the screen
 const looking = computed(() => !!customer.value && !looked.value);
 
@@ -288,6 +303,10 @@ const said = computed(() => {
   if (!props.work.may_create) return props.work.why_not || "";
   if (looking.value) return "";
   if (!known.value) return __("Choose the customer");
+  if (added.value && !added.value.name.trim())
+    return __("Give the person's name");
+  if (added.value && !(added.value.email.trim() || added.value.phone.trim()))
+    return __("Give an e-mail address or a phone number");
   if (!title.value.trim()) return __("Say what is to be done");
   if (asks.value && !project.value) return __("Choose the project");
   return "";
@@ -297,7 +316,7 @@ const ready = computed(
 );
 
 async function create() {
-  if (busy.value) return;
+  if (busy.value || !phoneNumbersAreAcceptable()) return;
   busy.value = true;
   const made = await ask<{
     activity: string | null;
@@ -309,6 +328,8 @@ async function create() {
     place: place.value,
     customer: customer.value,
     project: chosen.value?.name || null,
+    // an instance whose activities are older than this window does not know the word
+    ...(added.value ? { person: added.value } : {}),
   });
   busy.value = false;
   if (!made) return;
