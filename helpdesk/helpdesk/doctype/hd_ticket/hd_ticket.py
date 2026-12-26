@@ -444,8 +444,39 @@ class HDTicket(Document, CustomerEditController):
         if email_id:
             if not self.contact:
                 contact = frappe.db.get_value("Contact", {"email_id": email_id})
+                # //// Neoffice — upstream knows a contact by their main address only: whoever writes from another one of
+                # //// theirs was a stranger, and their ticket nobody's.
+                if not contact:
+                    contact = frappe.db.get_value(
+                        "Contact Email",
+                        {"email_id": email_id, "parenttype": "Contact"},
+                        "parent",
+                    )
                 if contact:
                     self.contact = contact
+                    # //// Neoffice — read by set_customer
+                    self.flags.contact_of_address = email_id
+
+    # //// Neoffice — added method. Several contacts can have one address (an accountant's, in each of the companies they
+    # //// work for). Upstream takes the first that has it, and the ticket, with its hours, went to that contact's customer
+    # //// whatever it was about.
+    def _is_address_of_several_customers(self):
+        address = self.flags.contact_of_address
+        # get(): before validation, a field nobody gave is not there yet on Frappe 16
+        if not address or self.get("via_customer_portal"):
+            return False
+        contacts = {
+            *frappe.get_all("Contact", {"email_id": address}, pluck="name"),
+            *frappe.get_all(
+                "Contact Email",
+                {"email_id": address, "parenttype": "Contact"},
+                pluck="parent",
+            ),
+        }
+        customers = {
+            name for contact in contacts for name in get_customers(contact=contact)
+        }
+        return len(customers) > 1
 
     def set_customer(self):
         # For existing tickets, only validate if customer value has changed
@@ -472,6 +503,9 @@ class HDTicket(Document, CustomerEditController):
 
         # Auto-set customer only for new tickets
         if self.is_new() and self.contact:
+            # //// Neoffice — an address of two customers names neither: the agent chooses
+            if self._is_address_of_several_customers():
+                return
             if len(contact_customers) == 1:
                 self.customer = contact_customers[0]
             elif (

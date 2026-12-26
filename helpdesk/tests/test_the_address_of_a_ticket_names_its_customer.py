@@ -1,0 +1,61 @@
+# //// Neoffice — added file (no upstream equivalent). The customer a ticket gets when it is born, from the address it was
+# //// written from: any address of a contact, and nobody's when the address is at two customers.
+
+import frappe
+from frappe.tests.held_commits import HeldCommits
+from frappe.tests.utils import FrappeTestCase
+
+from helpdesk.test_utils import add_contact_in_customer, create_customer, make_ticket
+
+WORK = "essais+hd-sender-work@neoemail.ch"
+HOME = "essais+hd-sender-home@neoemail.ch"
+
+
+class TestTheAddressOfATicketNamesItsCustomer(HeldCommits, FrappeTestCase):
+    def setUp(self):
+        frappe.db.set_single_value("HD Settings", "auto_set_customer_from_contact", 1)
+        self.bakery, self.garage = (
+            create_customer(f"ZZ HD Sender {which}").name
+            for which in ("Bakery", "Garage")
+        )
+
+    def a_contact(self, name, customer, *addresses):
+        contact = frappe.get_doc({"doctype": "Contact", "first_name": name})
+        for i, address in enumerate(addresses):
+            contact.append("email_ids", {"email_id": address, "is_primary": i == 0})
+        contact.insert(ignore_permissions=True)
+        add_contact_in_customer(frappe.get_doc("HD Customer", customer), contact.name)
+        return contact.name
+
+    def written_from(self, address, **more):
+        """As the mailbox makes one."""
+        ticket = make_ticket(
+            subject="The invoice no longer leaves", raised_by=address, **more
+        )
+        return ticket.contact, ticket.customer
+
+    def test_the_main_address_of_a_contact(self):
+        contact = self.a_contact("ZZ Marie", self.bakery, WORK, HOME)
+        self.assertEqual(self.written_from(WORK), (contact, self.bakery))
+
+    def test_another_address_of_the_same_contact(self):
+        contact = self.a_contact("ZZ Marie", self.bakery, WORK, HOME)
+        self.assertEqual(self.written_from(HOME), (contact, self.bakery))
+
+    def test_an_address_two_customers_share_names_neither(self):
+        """An accountant has a contact at each of the companies they work for: which one it is about is for the agent."""
+        self.a_contact("ZZ Marie", self.bakery, WORK)
+        self.a_contact("ZZ Marie at the garage", self.garage, WORK)
+        contact, customer = self.written_from(WORK)
+        self.assertTrue(contact)
+        self.assertFalse(customer)
+
+    def test_two_contacts_of_one_customer_still_name_it(self):
+        self.a_contact("ZZ Marie", self.bakery, WORK)
+        self.a_contact("ZZ Marie again", self.bakery, WORK)
+        self.assertEqual(self.written_from(WORK)[1], self.bakery)
+
+    def test_a_contact_chosen_for_the_ticket_names_their_own(self):
+        self.a_contact("ZZ Marie", self.bakery, WORK)
+        chosen = self.a_contact("ZZ Marie at the garage", self.garage, WORK)
+        self.assertEqual(self.written_from(WORK, contact=chosen), (chosen, self.garage))

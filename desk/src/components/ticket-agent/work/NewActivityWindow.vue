@@ -38,6 +38,12 @@
         :label="__('Customer')"
         :placeholder="__('Search for a customer')"
       />
+      <p v-if="wroteIt" class="naw-muted">
+        {{ __("Written by {0}", wroteIt) }}
+      </p>
+      <p v-if="customer && whySuggested(chosenCustomer)" class="naw-muted">
+        {{ whySuggested(chosenCustomer) }}
+      </p>
       <div v-if="!customer || searching" class="naw-found">
         <button
           v-for="found in customers"
@@ -47,9 +53,16 @@
           @click="choose(found)"
         >
           {{ found.customer_name }}
+          <small v-if="whySuggested(found)">{{ whySuggested(found) }}</small>
         </button>
-        <p v-if="search && !customers.length" class="naw-muted">
-          {{ __("No customer by this name.") }}
+        <p v-if="!customers.length" class="naw-muted">
+          {{
+            sought
+              ? __("No customer by this name.")
+              : __(
+                  "This person is at no customer yet. Search for the customer by name."
+                )
+          }}
         </p>
       </div>
     </div>
@@ -156,8 +169,10 @@ import {
   keepWork,
   lookAt,
   openWindow,
+  whySuggested,
   workWindow,
   type OpenProject,
+  type SuggestedCustomer,
   type WorkState,
 } from "./ticketWork";
 
@@ -177,6 +192,7 @@ const search = ref("");
 const searching = ref(false);
 const customer = ref<string | null>(null);
 const customers = ref(props.work.suggested_customers);
+const sought = ref(""); // the words these customers answer
 const looked = ref<WorkState | null>(null);
 const facts = computed(() => looked.value || props.work);
 
@@ -189,16 +205,24 @@ watchDebounced(
     const found = words.trim()
       ? await customersFor(words)
       : props.work.suggested_customers;
-    if (words === search.value) customers.value = found;
+    if (words !== search.value) return;
+    customers.value = found;
+    sought.value = words.trim();
   },
   { debounce: 250 }
 );
 const chosenName = ref("");
-async function choose(found: { name: string; customer_name: string }) {
-  touched.value = true;
+const chosenCustomer = ref<SuggestedCustomer | null>(null);
+const wroteIt = computed(() => {
+  const { name, email } = props.work.sender || {};
+  return [...new Set([name, email].filter(Boolean))].join(" · ");
+});
+async function choose(found: SuggestedCustomer, byHand = true) {
+  if (byHand) touched.value = true;
   searching.value = false;
   looked.value = project.value = null;
   customer.value = found.name;
+  chosenCustomer.value = found;
   search.value = chosenName.value = found.customer_name;
   const answer = await lookAt(props.work.ticket, found.name);
   // another one was chosen, or searched for, while the instance answered
@@ -209,6 +233,9 @@ async function choose(found: { name: string; customer_name: string }) {
     searching.value = true;
   }
 }
+// the one customer the sender's address leads to; another is searched for in the same field
+const sure = props.work.suggested_customers.find((one) => one.sure);
+if (!props.work.customer && sure) choose(sure, false);
 // his open projects and his prepaid hours are on their way: nothing is created before they are on the screen
 const looking = computed(() => !!customer.value && !looked.value);
 
@@ -314,6 +341,11 @@ async function create() {
   font-size: 14px;
   text-align: start;
   border-radius: 8px;
+}
+.naw-line small {
+  display: block;
+  font-size: 13px;
+  color: var(--ink-gray-6);
 }
 .naw-line:hover,
 .naw-line:focus-visible {
