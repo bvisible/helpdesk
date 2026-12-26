@@ -12,7 +12,12 @@
 -->
 <template>
   <div :class="['space-y-1.5', $attrs.class as string]">
-    <label v-if="label" :for="id" class="block w-fit text-base text-ink-gray-5">
+    <!-- The label and the sizes are those of frappe-ui's own fields (InputLabeling/FormLabel.vue, TextInput.vue), beside which it stands. -->
+    <label
+      v-if="label"
+      :for="id"
+      class="block w-fit text-sm leading-tighter text-ink-gray-6"
+    >
       {{ label }}
       <span v-if="required" class="text-ink-red-6">*</span>
     </label>
@@ -73,7 +78,7 @@ const props = withDefaults(
     autofocus?: boolean;
     // The name of the country the field starts in ("Switzerland"), as the site's default_country gives it.
     defaultCountry?: string;
-    size?: "sm" | "md";
+    size?: "sm" | "md" | "lg";
     variant?: "subtle" | "outline";
   }>(),
   {
@@ -117,7 +122,11 @@ function startCountry(): string {
 }
 
 const inputClass = computed(() => {
-  const height = props.size === "md" ? "h-8" : "h-7";
+  const size = {
+    sm: "h-7 rounded-4 text-base pe-2.5",
+    md: "h-8 rounded-4 text-base pe-2.5",
+    lg: "h-10 rounded-5 text-lg pe-3",
+  }[props.size];
   const look = props.disabled
     ? props.variant === "outline"
       ? "border-outline-gray-2 bg-surface-gray-1 text-ink-gray-5"
@@ -129,14 +138,14 @@ const inputClass = computed(() => {
           "border-outline-gray-2 bg-surface-base text-ink-gray-8 hover:border-outline-gray-3 hover:shadow-sm focus:border-outline-gray-4 focus:shadow-sm",
       }[props.variant];
   return [
-    "w-full rounded-4 border pe-2.5 text-base transition-colors placeholder:text-ink-gray-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3",
-    height,
+    "w-full border transition-colors placeholder:text-ink-gray-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-3",
+    size,
     look,
   ].join(" ");
 });
 
 const descriptionClasses = computed(() => [
-  props.size === "md" ? "text-p-base" : "text-p-xs",
+  props.size === "sm" ? "text-p-xs" : "text-p-base",
   "text-ink-gray-5",
 ]);
 
