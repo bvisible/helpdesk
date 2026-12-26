@@ -5,7 +5,13 @@ import frappe
 from frappe.tests.held_commits import HeldCommits
 from frappe.tests.utils import FrappeTestCase
 
-from helpdesk.test_utils import add_contact_in_customer, create_customer, make_ticket
+from helpdesk.helpdesk.doctype.hd_ticket.api import new
+from helpdesk.test_utils import (
+    add_contact_in_customer,
+    create_contact,
+    create_customer,
+    make_ticket,
+)
 
 WORK = "essais+hd-sender-work@neoemail.ch"
 HOME = "essais+hd-sender-home@neoemail.ch"
@@ -49,6 +55,33 @@ class TestTheAddressOfATicketNamesItsCustomer(HeldCommits, FrappeTestCase):
         contact, customer = self.written_from(WORK)
         self.assertTrue(contact)
         self.assertFalse(customer)
+
+    def test_on_the_portal_the_customer_is_the_one_of_who_is_signed_in(self):
+        """Nobody chooses for them there: the address two customers share leaves the ticket to their contact's own."""
+        self.a_contact("ZZ Marie", self.bakery, WORK)
+        self.a_contact("ZZ Marie at the garage", self.garage, WORK)
+        portal = (
+            {"source": "Portal"}
+            if frappe.get_meta("HD Ticket").has_field("source")
+            else {"via_customer_portal": 1}
+        )
+        contact, customer = self.written_from(WORK, **portal)
+        self.assertTrue(contact)
+        self.assertIn(customer, (self.bakery, self.garage))
+
+    def test_on_the_portal_a_contact_of_two_customers_is_asked_which_one(self):
+        contact = create_contact("ZZ Marie", WORK)["contact"]
+        for customer in (self.bakery, self.garage):
+            add_contact_in_customer(frappe.get_doc("HD Customer", customer), contact)
+        self.addCleanup(frappe.set_user, "Administrator")
+        frappe.set_user(WORK)
+        asked = {
+            "subject": "The invoice no longer leaves",
+            "description": "Since this morning",
+        }
+        with self.assertRaises(frappe.ValidationError):
+            new(dict(asked))
+        self.assertEqual(new({**asked, "customer": self.garage}).customer, self.garage)
 
     def test_two_contacts_of_one_customer_still_name_it(self):
         self.a_contact("ZZ Marie", self.bakery, WORK)
