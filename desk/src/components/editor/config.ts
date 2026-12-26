@@ -27,7 +27,8 @@ import {
   RichTextKit,
   Separator,
   Strike,
-  commentToolbar,
+  //// Neoffice — renamed: it is exported below with its names translated
+  commentToolbar as frappeUiCommentToolbar,
   type CommandMenuItem,
   type MentionSuggestionItem,
   type MenuItem,
@@ -35,6 +36,10 @@ import {
 import type { MaybeRefOrGetter } from "vue";
 //// Neoffice — added: __() import for the wraps below
 import { __ } from "@/translation";
+//// Neoffice — frappe-ui names its buttons in English for every reader: named() gives their tooltips in the reader's words
+import { readersToolbar } from "@framework/ui/components/Composer/toolbar/readersToolbar.js";
+
+const named = (items: MenuItem[]): MenuItem[] => readersToolbar(items, __);
 
 /** Helpdesk's additions on top of the kit, shared by every editor and composer. */
 export const helpdeskExtensions = [
@@ -91,7 +96,8 @@ export const InsertCodeBlock: CommandMenuItem = {
 };
 
 /** Full toolbar mirroring the v0 `textEditorMenuButtons`. */
-export const fullToolbar: MenuItem[] = [
+//// Neoffice — named(): the tooltips are in the reader's language
+export const fullToolbar: MenuItem[] = named([
   HeadingGroup,
   Separator,
   Bold,
@@ -117,13 +123,14 @@ export const fullToolbar: MenuItem[] = [
   HorizontalRule,
   Separator,
   ClearFormatting,
-];
+]); //// Neoffice — closes named()
 
 /**
  * Curated toolbar for the new-ticket / base editor (ports the v0 `fixedMenu`).
  * Kept compact so the toolbar + Discard/Submit fit on one row.
  */
-export const ticketToolbar: MenuItem[] = [
+//// Neoffice — named(): the tooltips are in the reader's language
+export const ticketToolbar: MenuItem[] = named([
   Paragraph,
   HeadingGroup,
   Separator,
@@ -139,7 +146,8 @@ export const ticketToolbar: MenuItem[] = [
   Blockquote,
   InlineCode,
   ClearFormatting,
-];
+]); //// Neoffice — closes named()
 
 /** Compact bubble/inline toolbar for comment display + inline editing. */
-export { commentToolbar };
+//// Neoffice — upstream exports it as frappe-ui wrote it, in English
+export const commentToolbar: MenuItem[] = named(frappeUiCommentToolbar);

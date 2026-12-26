@@ -7,6 +7,7 @@ import { dayjs } from "frappe-ui";
 import "dayjs/esm/locale/de";
 import "dayjs/esm/locale/fr";
 import "dayjs/esm/locale/it";
+import { shortDates } from "./shortDates.js";
 
 const LOCALES = ["de", "fr", "it"];
 
@@ -17,4 +18,9 @@ export function setDateLocale(language?: string) {
   // The week still starts on Sunday, as it does without a locale: the calendar of our frappe-ui writes S M T W T F S
   // above a grid it lays out with startOf("week"), so a week from Monday would put every day under the wrong letter.
   dayjs.updateLocale(locale, { weekStart: 0 });
+}
+
+// "26 déc. 04:43" for a French reader, "Dec 26, 4:43 am" for an English one.
+export function readersShortDates() {
+  return shortDates(dayjs.Ls[dayjs.locale()]?.formats);
 }
