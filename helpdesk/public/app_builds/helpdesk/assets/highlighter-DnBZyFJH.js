@@ -1,0 +1,1 @@
+import{Bt as e,zt as t}from"./studioRenderer-CRnixiFr.js";var n=t(e);export{n as highlighter};

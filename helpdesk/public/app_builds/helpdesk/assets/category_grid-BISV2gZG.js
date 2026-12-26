@@ -1,1 +1,0 @@
-import{V as e,en as t,ft as n}from"./studioRenderer-UJET4ZCb.js";var r={props:{categories:Array,columns:Number},setup(){return{t,routes:n,articleCountLabel:e}}};export{r as default};

@@ -1,1 +1,0 @@
-import{W as e,ft as t}from"./studioRenderer-UJET4ZCb.js";var n={props:{articles:Array},setup(){return{routes:t,prefetchOnHover:e}}};export{n as default};

@@ -1,0 +1,1 @@
+import{dt as e,en as t,ft as n}from"./studioRenderer-CRnixiFr.js";function r(){return{t,routes:n,brandName:e().brandName}}export{r as t};
