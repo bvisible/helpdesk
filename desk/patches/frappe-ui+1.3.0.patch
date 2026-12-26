@@ -1,0 +1,44 @@
+diff --git a/node_modules/frappe-ui/src/components/DatePicker/CalendarPanel.vue b/node_modules/frappe-ui/src/components/DatePicker/CalendarPanel.vue
+index 1012ab9..3f1e4ef 100644
+--- a/node_modules/frappe-ui/src/components/DatePicker/CalendarPanel.vue
++++ b/node_modules/frappe-ui/src/components/DatePicker/CalendarPanel.vue
+@@ -42,7 +42,7 @@
+         />
+         <Button
+           v-if="todayLabel && !hideToday"
+-          :label="todayLabel"
++          :label="todayWord"
+           variant="ghost"
+           class="text-xs"
+           @click="emit('today')"
+@@ -202,8 +202,7 @@ import { computed, nextTick, ref, watch } from 'vue'
+ import type { Dayjs } from 'dayjs/esm'
+ import { Button } from '../Button'
+ import { documentDir } from '../../utils/document'
+-import { WEEKDAYS } from '../../utils/weekdays'
+-import { months } from './utils'
++import { dayjs } from '../../utils/dayjs' //// Neoffice — see `months` below
+ import type {
+   CalendarPanelCell,
+   CalendarPanelExposed,
+@@ -418,8 +417,19 @@ function focusInitialCell() {
+ 
+ defineExpose<CalendarPanelExposed>({ focusInitialCell })
+ 
++//// Neoffice — upstream writes "Dec", "S M T W T F S" and "Today" here as they are, and takes no prop for them: every date
++//// field showed them in English. Months and days follow the locale of dayjs; the letter of a column is read off the day
++//// below it, so that it can name no other. "Today" goes through the `__` of the app. To remove the day frappe-ui does it.
++const months = computed(() =>
++  Array.from({ length: 12 }, (_, month) =>
++    dayjs(new Date(2024, month, 1)).format('MMM'),
++  ),
++)
++const todayWord = computed(
++  () => (globalThis as any).__?.(props.todayLabel) ?? props.todayLabel,
++)
+ const weekdays = computed(
+-  () => props.weeks[0]?.map(({ date }) => WEEKDAYS[date.day()]) ?? [],
++  () => props.weeks[0]?.map(({ date }) => date.format('dddd')) ?? [],
+ )
+ 
+ function ariaSelected(cell: CalendarPanelCell): 'true' | 'false' {
