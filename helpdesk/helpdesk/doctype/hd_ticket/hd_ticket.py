@@ -462,8 +462,9 @@ class HDTicket(Document, CustomerEditController):
     # //// whatever it was about.
     def _is_address_of_several_customers(self):
         address = self.flags.contact_of_address
-        # get(): before validation, a field nobody gave is not there yet on Frappe 16
-        if not address or self.get("via_customer_portal"):
+        # The portal knows who is signed in. In the app of Frappe 16, `source` took the place of `via_customer_portal`
+        from_portal = self.get("via_customer_portal") or self.get("source") == "Portal"
+        if not address or from_portal:
             return False
         contacts = {
             *frappe.get_all("Contact", {"email_id": address}, pluck="name"),
