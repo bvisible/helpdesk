@@ -63,14 +63,26 @@ export interface SuggestedCustomer {
   sure?: boolean;
 }
 
+export interface Sender {
+  name: string | null;
+  email: string | null;
+  // the number of their message, while the ticket has no customer
+  phone?: string | null;
+}
+
+// whoever wrote the ticket, as a contact of the customer chosen for it
+export type SenderContact = Record<"name" | "email" | "phone", string>;
+
 export interface WorkState {
   ticket: string;
   subject: string;
   customer: string | null;
   customer_name: string | null;
   // who wrote the ticket, and whose it may be, the surest first
-  sender?: { name: string | null; email: string | null };
+  sender?: Sender;
   suggested_customers: SuggestedCustomer[];
+  // the ticket has no customer yet, and this agent may add a contact to the one that is chosen
+  may_add_contact?: boolean;
   activities: Activity[];
   current: string | null;
   // its hours have nowhere to go yet: « Note time » opens an activity first
@@ -141,6 +153,13 @@ export const customersFor = (query: string) =>
     "neoffice_activity.desktop_support.desktop_support_customers",
     { query }
   ).catch(() => []);
+
+/** The sender is among this customer's contacts already, or their address is noted there. */
+export const hasTheSender = (work: WorkState, customer: string) =>
+  work.suggested_customers.some(
+    ({ name, reason }) =>
+      name === customer && (reason === "contact" || reason === "email")
+  );
 
 export function whySuggested(found: SuggestedCustomer | null): string {
   const why = {

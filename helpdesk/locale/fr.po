@@ -11813,3 +11813,15 @@ msgstr "Une adresse de la même entreprise"
 #: desk/src/components/ticket-agent/work/NewActivityWindow.vue
 msgid "This person is at no customer yet. Search for the customer by name."
 msgstr "Cette personne n'est encore chez aucun client. Cherchez le client par son nom."
+
+#: desk/src/components/ticket-agent/work/KeepSender.vue
+msgid "Add this person to the customer's contacts"
+msgstr "Ajouter cette personne aux contacts du client"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue
+msgid "Give the person's name"
+msgstr "Indiquez le nom de la personne"
+
+#: desk/src/components/ticket-agent/work/NewActivityWindow.vue
+msgid "Give an e-mail address or a phone number"
+msgstr "Indiquez une adresse e-mail ou un numéro de téléphone"
