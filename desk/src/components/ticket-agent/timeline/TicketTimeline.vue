@@ -172,6 +172,8 @@ import { useRoute, useRouter } from "vue-router";
 import LucideSplit from "~icons/lucide/split";
 import { glideToRow } from "./glideToRow";
 import PinnedCommentsBar from "./PinnedCommentsBar.vue";
+//// Neoffice — the stored sentence of a tag row, in the reader's words
+import { tagSentence } from "./tagSentence";
 import TimelineCommentRow, { CommentExtras } from "./TimelineCommentRow.vue";
 
 const props = defineProps<{
@@ -328,25 +330,21 @@ function withTagNamesBold(activity: LogActivity): LogActivity {
     data: {
       ...activity.data,
       //// Neoffice — the names are read in the stored English above, then only the verbs are shown translated
-      text: inReadersWords(text),
+      text: tagSentence(text, activity.author?.fullname, tagVerbs()),
       assignees: [...(activity.data.assignees ?? []), ...names],
     },
   };
 }
 
-//// Neoffice — the server stores "added tags a, b & removed tag c" in English (tags.py), and so do the rows already in
-//// the database; upstream shows it as it is. Only a verb at the start or after " & " is one: a tag may hold any word.
-function inReadersWords(text: string): string {
-  const verbs: Record<string, string> = {
+//// Neoffice — each verb whole, so that the catalogue holds it; looked up per row, once the catalogue is there
+function tagVerbs(): Record<string, string> {
+  return {
     "added tag": __("added tag"),
     "added tags": __("added tags"),
     "removed tag": __("removed tag"),
     "removed tags": __("removed tags"),
   };
-  return text.replace(
-    /(^| & )((?:added|removed) tags?)(?= )/g,
-    (_match, start, verb) => start + verbs[verb]
-  );
+  //// Neoffice — the verbs are swapped in tagSentence.js, which the server test runs
 }
 
 function withEmailFixups(activity: EmailActivity): EmailActivity {
