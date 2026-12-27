@@ -427,8 +427,34 @@ def download_corpus():
         pass  # someone else holds the lock and is fetching the same corpus
 
 
+# //// Neoffice — the three corpora are looked for on the disk before NLTK is
+# //// loaded. This runs at every tick of the scheduler, in the background worker,
+# //// which keeps what its jobs load: NLTK, with the scipy, scikit-learn and
+# //// pandas it takes along where they are installed, was 150 MB of it, for files
+# //// the server had had for months. Only ~/nltk_data is looked in, where NLTK
+# //// puts them for an ordinary account: anywhere else, or with an archive
+# //// missing or cut short, NLTK is asked, as upstream does.
+# //// To offer upstream.
+def _corpora_are_on_disk() -> bool:
+    from pathlib import Path
+    from zipfile import is_zipfile
+
+    place = Path("~/nltk_data").expanduser()
+    return all(
+        is_zipfile(place / corpus)
+        for corpus in (
+            "taggers/averaged_perceptron_tagger_eng.zip",
+            "tokenizers/punkt_tab.zip",
+            "corpora/brown.zip",
+        )
+    )
+
+
 @filelock("helpdesk_corpus_download", timeout=1, is_global=True)
 def _download_corpus():
+    if _corpora_are_on_disk():  # //// Neoffice — see above
+        return
+
     from nltk import data, download
 
     try:
