@@ -394,7 +394,10 @@ class HDTicket(Document, CustomerEditController):
         address = self.flags.contact_of_address
         # The portal knows who is signed in. In the app of Frappe 16, `source` took the place of `via_customer_portal`
         from_portal = self.get("via_customer_portal") or self.get("source") == "Portal"
-        if not address or from_portal:
+        # //// `nobody_to_ask`: set by our apps on a ticket made of what somebody wrote elsewhere (a message of the website,
+        # //// a conversation with the shop's assistant). It says « portal » for no acknowledgement to leave, but nobody is
+        # //// in front of the form to choose: refused, the request was lost. As for a mail, the agent chooses.
+        if not address or (from_portal and not self.flags.nobody_to_ask):
             return False
         contacts = {
             *frappe.get_all("Contact", {"email_id": address}, pluck="name"),
