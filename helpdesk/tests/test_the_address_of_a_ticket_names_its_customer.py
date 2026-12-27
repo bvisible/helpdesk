@@ -3,6 +3,7 @@
 
 import frappe
 from frappe.tests.held_commits import HeldCommits
+from frappe.tests.roles import as_role
 from frappe.tests.utils import FrappeTestCase
 
 from helpdesk.helpdesk.doctype.hd_ticket.api import new
@@ -38,6 +39,17 @@ class TestTheAddressOfATicketNamesItsCustomer(HeldCommits, FrappeTestCase):
         ticket = make_ticket(
             subject="The invoice no longer leaves", raised_by=address, **more
         )
+        return ticket.contact, ticket.customer
+
+    def made_of_what_they_wrote(self, address, by):
+        """As the team makes one of a message of the website, or the shop's assistant of a conversation."""
+        ticket = make_ticket(
+            subject="The shutter is stuck", raised_by=address, save=False
+        )
+        ticket.update({"via_customer_portal": 1, "source": "Portal"})
+        ticket.flags.nobody_to_ask = True
+        with as_role(by):
+            ticket.insert(ignore_permissions=True)
         return ticket.contact, ticket.customer
 
     def test_the_main_address_of_a_contact(self):
@@ -82,6 +94,30 @@ class TestTheAddressOfATicketNamesItsCustomer(HeldCommits, FrappeTestCase):
         with self.assertRaises(frappe.ValidationError):
             new(dict(asked))
         self.assertEqual(new({**asked, "customer": self.garage}).customer, self.garage)
+
+    def test_a_request_nobody_can_be_asked_about_is_made_and_the_agent_chooses(self):
+        contact = create_contact("ZZ Marie", WORK)["contact"]
+        for customer in (self.bakery, self.garage):
+            add_contact_in_customer(frappe.get_doc("HD Customer", customer), contact)
+        # who clicks at the office is no agent; at the shop it is the person themselves, signed in
+        for by in ("sales_user", WORK):
+            with self.subTest(by=by):
+                self.assertEqual(
+                    self.made_of_what_they_wrote(WORK, by), (contact, None)
+                )
+
+    def test_a_request_from_an_address_two_customers_share_names_neither(self):
+        self.a_contact("ZZ Marie", self.bakery, WORK)
+        self.a_contact("ZZ Marie at the garage", self.garage, WORK)
+        contact, customer = self.made_of_what_they_wrote(WORK, "sales_user")
+        self.assertTrue(contact)
+        self.assertFalse(customer)
+
+    def test_a_request_of_a_contact_of_one_customer_still_names_it(self):
+        contact = self.a_contact("ZZ Marie", self.bakery, WORK)
+        self.assertEqual(
+            self.made_of_what_they_wrote(WORK, "sales_user"), (contact, self.bakery)
+        )
 
     def test_two_contacts_of_one_customer_still_name_it(self):
         self.a_contact("ZZ Marie", self.bakery, WORK)
