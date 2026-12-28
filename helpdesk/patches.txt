@@ -71,6 +71,9 @@ helpdesk.patches.keep_agent_roles_on_shadowed_doctypes
 # //// skips per-record errors and no-ops if the erpnext_customer column is absent
 # //// (3890d1177 "feat(customers): HD Customer mirrors the ERP customer, instead of ignoring it")
 helpdesk.patches.mirror_erpnext_customers
+# //// Neoffice — after upstream's move_contact_dynamic_link_to_hd_customer and our mirror above: the links they copied into
+# //// the members of the HD Customer leave the contacts, where a reader saw their customer twice (28.12.2026)
+helpdesk.patches.contacts_drop_their_old_helpdesk_link
 # //// Neoffice — clears `select` from the Custom DocPerm rows of HD Agent that the JSON alone cannot reach
 # //// (cfa160f5a "fix(agents): the agent list was enumerable by any portal account")
 helpdesk.patches.agents_are_not_a_public_directory
