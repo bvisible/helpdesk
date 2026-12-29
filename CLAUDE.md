@@ -7,7 +7,7 @@
 # Git Configuration
 
 ## Branche de production
-- **Branche:** `version-15`
+- **Branche:** `version-16`
 - **Remote:** `origin` (bvisible)
 
 ## Build pipeline (commit-the-build)
@@ -16,7 +16,7 @@
 
 ### Comment ça marche
 
-1. Modif d'un fichier source (`desk/...`) en local → `git commit` → `git push origin version-15`. **Ne pas builder localement.**
+1. Modif d'un fichier source (`desk/...`) en local → `git commit` → `git push origin version-16`. **Ne pas builder localement.**
 2. Le workflow `.github/workflows/build-frontend.yml` détecte le push, lance `yarn build` sur ubuntu-latest (~1-2 min) et commit les artefacts back avec un commit `[skip-build] frontend artifacts for <SHA>` (par `github-actions[bot]`).
 3. Sur les instances clients, le pipeline d'update fait `git pull` (ramène ton commit + le commit du bot). Quand `bench build --app helpdesk` tourne, il appelle `yarn build` à la racine — **le `package.json` voit les artefacts déjà présents et skip vite** (gate). Plus d'OOM-kill.
 
@@ -44,4 +44,4 @@ FORCE_REBUILD=1 yarn build
 - ⚠️ Frontend dans `desk/` (pas `frontend/`), artefacts dans `public/desk/`, SPA HTML dans `www/helpdesk/index.html` (sub-folder).
 - **socket.ts**: pattern window-fallback (sync, `window.socketio_port || "9000"`) — `export const socket = initSocket()` top-level oblige à garder sync.
 - **telemetry.ts**: import `posthog.js` retiré (commit `86671e31`).
-- App pas installée par défaut sur Osiris. Sur nouvelles instances, elle est dans `Required App` (install_order 90).
+- App installée sur Horus et sur chaque instance : elle est dans `Required App` (install_order 90).
