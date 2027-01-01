@@ -143,8 +143,11 @@ def make_new_sla():
 
 def make_holiday_list():
     if not frappe.db.exists("HD Service Holiday List", TEST_HOLIDAY_LIST_NAME):
-        # from_date = first date of current year
-        from_date = datetime(datetime.today().year, 1, 1).date()
+        # //// Neoffice — upstream starts the list on 1 January of the current year, but the
+        # //// tests add holidays on the Monday of the current week, which falls in the previous
+        # //// year during the first days of January (red CI on 2027-01-01, #4183). Start one year
+        # //// earlier. Remove when upstream widens the range.
+        from_date = datetime(datetime.today().year - 1, 1, 1).date()
         to_date = datetime(datetime.today().year + 1, 1, 15).date()
         frappe.get_doc(
             {
